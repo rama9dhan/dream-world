@@ -477,7 +477,7 @@ export class TaplakGunung extends MiniGame {
     const chips = (this.mode === 'team' ? ['A', 'B'].map((tm) => {
       const names = this.parts.filter((q) => q.team === tm).map((q) => q.name).join(' + ');
       return `<div class="mg-chip ${p.team === tm ? 'on' : ''} team-${tm}"><b>${names}</b><span>${this.T('boxShort')} ${Math.min(this.teamBox[tm], this.lastBox)}/${this.lastBox}</span></div>`;
-    }) : this.parts.map((q) => `<div class="mg-chip ${q === p ? 'on' : ''} ${q.isPlayer ? 'me' : ''}"><b>${q.name}</b><span>${this.T('boxShort')} ${Math.min(q.box, this.lastBox)}/${this.lastBox}${this.mode === 'solo' ? ` · ${'♥'.repeat(Math.max(0, q.lives))}` : ''}</span></div>`)).join('');
+    }) : this.parts.map((q) => `<div class="mg-chip ${q === p ? 'on' : ''} ${q.isPlayer ? 'me' : ''}"><b>${q.name}</b><span>${this.T('boxShort')} ${Math.min(q.box, this.lastBox)}/${this.lastBox}${this.mode === 'solo' && !this.tutorial && q.lives < 20 ? ` · ${'♥'.repeat(Math.max(0, q.lives))}` : ''}</span></div>`)).join('');
     top.innerHTML = `<div class="mg-title">${this.T('name')}</div><div class="mg-chips">${chips}</div>`;
     if (!full) return;
     const prompt = this.hud.querySelector('.mg-prompt');
