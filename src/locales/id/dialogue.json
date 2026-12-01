@@ -1,0 +1,75 @@
+{
+  "dialogue": {
+    "ep01": {
+      "__dev_hello": [["system", "(NPC hasil spawn developer. Dia melambai dengan sopan.)"]],
+      "sup_noCard": [["supervisor", "Ah. Kamu sudah bangun."], ["supervisor", "Ambil dulu kartu identitasmu di Resepsionis. Di sini kita nggak ngobrol tanpa nama."]],
+      "sup_intro": [
+        ["supervisor", "Karyawan 014. Selamat datang di Departemen Mimpi."],
+        ["supervisor", "Setiap malam, orang-orang ninggalin sesuatu waktu mereka bangun. Fragmen."],
+        ["supervisor", "Kita yang memilahnya, supaya nggak ada yang nyasar ke tempat yang salah."],
+        ["supervisor", "Terminalmu sudah siap. Enam fragmen. Ikuti buku panduannya persis."]
+      ],
+      "sup_waiting": [["supervisor", "Terminalmu sudah nunggu. Buku panduannya jelas banget, kok."]],
+      "sup_after": [["supervisor", "Enam dari enam. Kamu lebih cepat dari terakhir kali."], ["supervisor", "...Maksudku, dari karyawan sebelumnya."], ["supervisor", "Istirahat sebentar. Sapa Wren sana."]],
+      "sup_idle": [["supervisor", "Ada apa, 014? Nggak ada? Bagus."]],
+      "sup_door": [["supervisor", "Pintu itu bagian dari gedung ini, 014."], ["supervisor", "Dari dulu memang bagian dari gedung ini."]],
+      "wren_early": [["coworker", "Oh — hai. Maaf. Hari pertama, ya?"], ["coworker", "Jangan sampai aku ganggu kamu. Mereka ngawasin angkanya."]],
+      "wren_hint": [
+        ["coworker", "Udah selesai? ...Oke. Dengerin."],
+        ["coworker", "Kalau ada yang kerasa aneh di sini, jangan dicuekin. Berhenti, terus perhatiin baik-baik."],
+        ["coworker", "Jamnya, misalnya. Coba deh... lihat jamnya.", "focus"]
+      ],
+      "wren_repeat": [["coworker", "Udah selesai? ...Oke. Dengerin."], ["system", "Kamu pernah dengar kalimat ini. Kata per kata, sama persis."]],
+      "wren_sorry": [["coworker", "Aku udah ngomong itu, ya? Aku... kadang gitu. Maaf."]],
+      "wren_door": [["coworker", "Pintu itu tadi pagi belum ada. Iya, kan?"]],
+      "obs_sup_wait": [["supervisor", "Silakan. Lihat lewat kaca itu. Ruangan ini memang buat itu."]],
+      "obs_sup_end": [
+        ["supervisor", "Setiap shift, harus ada yang mengamati. Setiap shift, harus ada yang diamati."],
+        ["supervisor", "Kamu sadar soal jam. Soal foto. Soal Wren. Kebanyakan orang nggak pernah sadar."],
+        ["supervisor", "Makanya kali ini kamu ada di atas sini, 014."],
+        ["supervisor", "Besok kamu mulai lagi jam 9:14. Kamu nggak bakal ingat semua ini. Tapi berkasnya akan ingat."]
+      ]
+    },
+    "ep02": {
+      "__dev_hello": [["system", "(NPC hasil spawn developer. Dia melambai kayak udah kenal kamu dari lama.)"]],
+      "mbah_intro": [
+        ["mbah", "Lho, lho! Ya ampun, kamu udah gede, Le!"],
+        ["mbah", "Lama banget nggak kelihatan. Dimakan kota, ya?"],
+        ["mbah", "Sini, jajan dulu. Kerupuknya masih yang dulu, kok."]
+      ],
+      "mbah_buy_hint": [["mbah", "Kerupuknya di gerobak, Nak. Ambil aja."]],
+      "mbah_buy": [["mbah", "Nih, kerupuk. Harganya masih sama kayak dulu — gratis, buat kamu."], ["mbah", "Anak-anak lagi di lapangan. Udah dari kapan tahu nungguin kamu."]],
+      "mbah_kids": [["mbah", "Anak-anak ada di lapangan, deket kotak-kotak yang dicat itu."]],
+      "mbah_congklak_invite": [["mbah", "Duduk, duduk. Ayo main congklak, kayak dulu."]],
+      "mbah_congklak": [["mbah", "Sini, duduk. Mbah belum pernah kalah congklak sejak... ya. Sejak kamu."], ["mbah", "Aturannya masih sama. Jangan curang, Mbah lihat, lho."]],
+      "mbah_win": [["mbah", "Hah! Ternyata kamu belum lupa. Bagus, bagus."], ["mbah", "Bayu dari tadi nyariin kamu. Katanya mau pamer gasing baru."]],
+      "mbah_lose": [["mbah", "Hehe. Mbah masih jago, kan."], ["mbah", "Mau lagi? Mbah punya waktu semalaman. Mbah selalu punya waktu semalaman."]],
+      "mbah_idle": [["mbah", "Lihat langitnya. Oranyenya ya segitu-gitu aja, dari Mbah masih kecil."]],
+      "dimas_hungry": [["dimas", "Woy! Kamu balik! Tapi kita laper nih. Beliin kerupuk dulu di Mbah Sum, ya?"]],
+      "kids_invite": [
+        ["dimas", "Akhirnya! Kita kurang satu orang buat Taplak Gunung."],
+        ["putri", "Masih ingat aturannya, kan? Jangan nginjek garis!"],
+        ["dimas", "Ambil gacomu. Pecahan genteng keberuntungan yang biasa."]
+      ],
+      "dimas_ready": [["dimas", "Siap? Ayo main taplak!"]],
+      "dimas_rules": [
+        ["dimas", "Lempar gaco ke kotak 1, terus lompat. Kotak tunggal pakai satu kaki, kotak berpasangan pakai dua kaki."],
+        ["dimas", "Kotak yang ada gaconya dilompatin. Putar balik di gunung, ambil gaconya pas balik."],
+        ["dimas", "Nginjek garis, salah kaki, atau gaconya meleset — gantian sama yang lain."]
+      ],
+      "dimas_win": [["dimas", "Gila! Kamu masih juara gang ini!"], ["putri", "Mbah Sum pengen main congklak sama kamu. Dia udah latihan, lho."]],
+      "dimas_lose": [["dimas", "Haha! Karatan! Ayo, satu ronde lagi!"]],
+      "dimas_idle": [["dimas", "Menurutmu lampu jalannya bakal nyala nggak, sih?"]],
+      "putri_early": [["putri", "Kata Dimas, kamu pergi ke tempat yang jauuuh banget. Emang jauh?"]],
+      "putri_idle": [["putri", "Aku gambar kamu di mural, lho! Kamu yang lagi main layangan."]],
+      "bayu_early": [["bayu", "Gasingku paling kuat sekampung. Mau lihat? Nanti. Habis kamu kalah main congklak."]],
+      "bayu_gasing": [["bayu", "Baskomnya udah siap. Gasing yang terakhir muter, dia yang menang!"], ["bayu", "Lilit yang kencang, lempar yang keras. Terus tabrakin ke punyaku — kalau berani."]],
+      "bayu_win": [["bayu", "Waduh... gasingku goyang. Kamu menang. Beneran."], ["bayu", "Besok main lagi, ya? Kita ada di sini. Kita selalu ada di sini."]],
+      "bayu_lose": [["bayu", "Hah! Kelamaan. Tanding ulang kapan aja."]],
+      "bayu_idle": [["bayu", "Gasingku kucat merah biar kelihatan lebih cepat. Dan berhasil."]],
+      "sari_idle": [["sari", "Di sini ada sinyal, tapi semua pesan yang kukirim nyampenya kemarin."]],
+      "raka_stairs": [["raka", "Tangga itu. Kamu pernah sampai ke atas?"], ["raka", "Aku juga belum. Belum ada yang pernah. Tapi tiap sore, selalu ada yang nyoba."]],
+      "raka_idle": [["raka", "Baterai HP-ku udah bertahun-tahun stuck di 14%."]]
+    }
+  }
+}

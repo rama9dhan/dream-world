@@ -1,0 +1,70 @@
+{
+  "common": {
+    "loadingTitle": "DEPARTEMEN MIMPI",
+    "loading": "menyiapkan shift kamu…",
+    "yes": "Iya",
+    "no": "Nggak",
+    "on": "NYALA",
+    "off": "MATI",
+    "close": "Tutup",
+    "back": "Kembali",
+    "play": "Main",
+    "later": "Nanti aja",
+    "verbs": {
+      "talk": "Ngobrol", "take": "Ambil", "read": "Baca", "use": "Pakai", "look": "Lihat", "call": "Panggil",
+      "open": "Buka", "sit": "Duduk", "drink": "Minum", "ring": "Bunyikan", "knock": "Ketuk", "pet": "Elus",
+      "kick": "Tendang", "listen": "Dengar", "buy": "Beli", "play": "Main", "noteAnomaly": "Catat anomali"
+    },
+    "errors": {
+      "levelMissing": "Level itu belum ada.",
+      "minigameMissing": "Mini-game itu belum terdaftar.",
+      "minigameWorld": "Mini-game ini nggak bisa dimainkan di sini.",
+      "webgl": "WEBGL TIDAK TERSEDIA"
+    }
+  },
+  "characters": {
+    "player": "KAMU",
+    "supervisor": "ATASAN",
+    "coworker": "WREN",
+    "receptionist": "RESEPSIONIS",
+    "mbah": "MBAH SUM",
+    "dimas": "DIMAS",
+    "putri": "PUTRI",
+    "bayu": "BAYU",
+    "sari": "SARI",
+    "raka": "RAKA",
+    "pakRT": "PAK RT"
+  },
+  "hud": {
+    "objective": "MISI",
+    "focus": "FOKUS",
+    "menu": "Menu",
+    "sound": "Suara",
+    "inventory": "Berkas kasus",
+    "focusMode": "Mode fokus",
+    "touch": "Kontrol sentuh",
+    "received": "Dapat:",
+    "levelComplete": "LEVEL SELESAI",
+    "anomalyNoted": "ANOMALI DICATAT",
+    "tryFocus": "Bentar — coba pakai <b>Mode Fokus</b> {key}",
+    "pressToContinue": "TEKAN {key} UNTUK LANJUT"
+  },
+  "inventory": {
+    "title": "KARYAWAN 014 — BERKAS KASUS",
+    "items": "BARANG",
+    "notes": "HAL-HAL YANG JANGGAL",
+    "empty": "Belum ada apa-apa.",
+    "noNotes": "Nggak ada. Kayaknya."
+  },
+  "puzzle": {
+    "errors": "SALAH:",
+    "select": "PILIH SATU FRAGMEN.",
+    "exit": "KELUAR TERMINAL",
+    "fragment": "FRAGMEN",
+    "look": "LIHAT LEBIH DEKAT",
+    "filed": "DIARSIPKAN:",
+    "allFiled": "SEMUA FRAGMEN SUDAH DIARSIPKAN.\nTERIMA KASIH, KARYAWAN 014.",
+    "misfiled": "SALAH ARSIP. CEK LAGI BUKU PANDUAN.",
+    "lookCloser": "LIHAT LEBIH DEKAT."
+  }
+}

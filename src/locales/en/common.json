@@ -1,0 +1,70 @@
+{
+  "common": {
+    "loadingTitle": "DREAM DEPARTMENT",
+    "loading": "preparing your shift…",
+    "yes": "Yes",
+    "no": "No",
+    "on": "ON",
+    "off": "OFF",
+    "close": "Close",
+    "back": "Back",
+    "play": "Play",
+    "later": "Later",
+    "verbs": {
+      "talk": "Talk", "take": "Take", "read": "Read", "use": "Use", "look": "Look", "call": "Call",
+      "open": "Open", "sit": "Sit", "drink": "Drink", "ring": "Ring", "knock": "Knock", "pet": "Pet",
+      "kick": "Kick", "listen": "Listen", "buy": "Buy", "play": "Play", "noteAnomaly": "Note anomaly"
+    },
+    "errors": {
+      "levelMissing": "That level doesn't exist (yet).",
+      "minigameMissing": "That mini-game isn't registered.",
+      "minigameWorld": "This mini-game can't be played here.",
+      "webgl": "WEBGL UNAVAILABLE"
+    }
+  },
+  "characters": {
+    "player": "YOU",
+    "supervisor": "SUPERVISOR",
+    "coworker": "WREN",
+    "receptionist": "RECEPTIONIST",
+    "mbah": "GRANNY SUM",
+    "dimas": "DIMAS",
+    "putri": "PUTRI",
+    "bayu": "BAYU",
+    "sari": "SARI",
+    "raka": "RAKA",
+    "pakRT": "MR. RT"
+  },
+  "hud": {
+    "objective": "OBJECTIVE",
+    "focus": "FOCUS",
+    "menu": "Menu",
+    "sound": "Sound",
+    "inventory": "Case file",
+    "focusMode": "Focus mode",
+    "touch": "Touch controls",
+    "received": "Received:",
+    "levelComplete": "LEVEL COMPLETE",
+    "anomalyNoted": "ANOMALY NOTED",
+    "tryFocus": "Hold on — try <b>Focus Mode</b> {key}",
+    "pressToContinue": "PRESS {key} TO CONTINUE"
+  },
+  "inventory": {
+    "title": "EMPLOYEE 014 — CASE FILE",
+    "items": "ITEMS",
+    "notes": "THINGS THAT ARE WRONG",
+    "empty": "Nothing yet.",
+    "noNotes": "Nothing. Probably."
+  },
+  "puzzle": {
+    "errors": "ERRORS:",
+    "select": "SELECT A FRAGMENT.",
+    "exit": "EXIT TERMINAL",
+    "fragment": "FRAGMENT",
+    "look": "LOOK CLOSER",
+    "filed": "FILED:",
+    "allFiled": "ALL FRAGMENTS FILED.\nTHANK YOU, EMPLOYEE 014.",
+    "misfiled": "MISFILED. CONSULT THE MANUAL.",
+    "lookCloser": "LOOK CLOSER."
+  }
+}

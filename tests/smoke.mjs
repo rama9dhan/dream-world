@@ -1,0 +1,20 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+const url = 'http://localhost:4173/';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
+page.on('pageerror', (e) => errors.push('PAGEERROR: ' + e.message));
+await page.goto(url);
+await page.waitForTimeout(4000);
+await page.screenshot({ path: './shots/01_menu.png' });
+await page.click('[data-a="new"]');
+await page.waitForTimeout(4500);
+await page.screenshot({ path: './shots/02_crt.png' });
+// advance CRT
+await page.keyboard.press('KeyE'); await page.waitForTimeout(300);
+await page.keyboard.press('KeyE'); await page.waitForTimeout(1200);
+await page.screenshot({ path: './shots/03_play.png' });
+console.log('state', await page.evaluate(() => JSON.stringify(window.__game.state.serialize())));
+console.log(errors.slice(0, 20).join('\n'));
+await browser.close();

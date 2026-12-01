@@ -1,0 +1,215 @@
+{
+  "gameplay": {
+    "generic": {
+      "seatTaken": "Someone's already sitting there.",
+      "feelsOff": "…something about it feels off.",
+      "chair": { "label": "Chair", "lines": ["A chair. Still a little warm."] },
+      "plant": { "label": "Plant", "lines": ["The leaves are dusty but very alive.", "It leans toward you. Plants don't do that.", "Plastic? No. Real. Probably."] },
+      "filingCabinet": { "label": "Filing cabinet", "lines": ["Locked. Every drawer, every time.", "The labels are in a filing system you almost recognise.", "Something inside shifts when you touch it."] },
+      "waterCooler": { "label": "Water cooler", "lines": ["The water tastes like the morning you can't quite remember.", "Cold. Clear. The bubble never comes up."] },
+      "trashBin": { "label": "Trash bin", "lines": ["Crumpled paper. Every sheet says 'again'.", "Empty. Someone empties it before it's full."] },
+      "coatRack": { "label": "Coat rack", "lines": ["A teal coat. Same teal as your lanyard.", "None of these coats belong to anyone who works here."] },
+      "framedPrint": { "label": "Framed print", "lines": ["A sun sitting slightly too low over the horizon.", "Company art. It was chosen to be forgotten."] },
+      "deskPod": { "label": "Desk", "lines": ["Someone else's desk. A mug that says WORLD'S OKAYEST.", "A sticky note: DON'T LOOK AWAY.", "The keyboard is warm. Nobody is sitting here."] },
+      "receptionCounter": { "label": "Reception bell", "lines": ["Ding. Nobody comes. Somebody always comes.", "The bell echoes longer than it should."] },
+      "supervisorDesk": { "label": "Supervisor's desk", "lines": ["Very tidy. Not one paper out of place.", "The in-tray is full of forms with your number on them."] },
+      "wallClock": { "label": "Clock", "lines": ["Tick. Tick. Tick."] },
+      "archiveRow": { "label": "Archive shelves", "lines": ["Thousands of drawers. Most are labelled with numbers lower than yours.", "Dust, paper, and something like rain.", "A drawer is labelled 014-B. And 014-C. And 014-CCC."] },
+      "hiddenDoor": { "label": "Door", "lines": ["Knock knock. No answer, but the knocking keeps going after you stop.", "It's locked from the side you came from."] },
+      "railing": { "label": "Railing", "lines": ["Cold metal. Don't lean too far."] },
+      "archiveDesk": { "label": "Desk", "lines": ["A desk with a terminal. The chair is turned toward you."] },
+      "bench": { "label": "Bench", "lines": ["A wooden bench. Carved initials: yours?"] },
+      "house": { "label": "House", "lines": ["You knock. A TV is on somewhere inside. Nobody answers.", "Smells like fried tempeh and mosquito coils.", "Someone inside laughs, like they heard a joke you missed."] },
+      "cart": { "label": "Food cart", "lines": ["Meatball soup. Nobody's selling, but the steam keeps rising.", "A plastic stool is pushed under it. Same stool, every evening."] },
+      "lantern": { "label": "Lantern", "lines": ["Warm orange glass. Moths circle but never land.", "It's been lit since before you got here."] },
+      "mural": { "label": "Mural", "lines": ["Painted by the kids from the corner house. You helped with the flowers.", "The paint is fresh. The mural is older than you."] },
+      "palm": { "label": "Palm tree", "lines": ["Coconut palm. Nobody is allowed to stand under it during wind season.", "The fronds rustle without wind."] },
+      "potPlant": { "label": "Potted plant", "lines": ["Grandma's plants. Watered every afternoon, without fail.", "A paint-can pot. It still says 'WHITE GLOSS'."] },
+      "bicycle": { "label": "Bicycle", "lines": ["Somebody's old bike. The bell still rings.", "The tyres are flat. They were always flat."] },
+      "sandals": { "label": "Flip-flops", "lines": ["Flip-flops by the door. Someone is home.", "One blue, one red. Classic."] },
+      "cat": { "label": "Cat", "lines": ["Purrs like an old motorbike.", "It blinks slowly at you. That means it likes you.", "It doesn't belong to anyone. It belongs to the alley."] },
+      "ball": { "label": "Ball", "lines": ["A plastic ball."] },
+      "stairs": { "label": "Stairs", "lines": ["You count the steps. You lose count at a number that doesn't exist.", "The top of the stairs is always one step further away.", "You've never seen anyone come down these stairs."] },
+      "stream": { "label": "Stream", "lines": ["A small canal. Paper boats, every afternoon.", "The water runs uphill for a moment. Then it doesn't."] },
+      "lampPost": { "label": "Street lamp", "lines": ["The lamp buzzes like an office ceiling light."] },
+      "bridge": { "label": "Bridge", "lines": ["Three planks. You used to be scared to cross."] },
+      "stool": { "label": "Stool", "lines": ["A little plastic stool."] },
+      "jerrycan": { "label": "Water jerrycan", "lines": ["Green jerrycan. Full. Heavy."] },
+      "radio": { "label": "Radio", "lines": ["An old song from a station that stopped broadcasting years ago.", "The announcer reads out the time: 5:47. It is always 5:47."] },
+      "table": { "label": "Table", "lines": ["A glass of sweet tea, still warm. Nobody's drinking it."] }
+    },
+    "ep01": {
+      "places": { "office": "MAIN OFFICE", "archive": "ARCHIVE", "observation": "OBSERVATION" },
+      "world": {
+        "screen_hello": ["GOOD MORNING,", "EMPLOYEE 014.", "", "> READY_"],
+        "screen_pending": ["", " FRAGMENTS", " PENDING: 0"],
+        "screen_filing": ["FILING...", "██████░░░", "", "DO NOT LOOK", "AWAY"],
+        "screen_archive": ["ARCHIVE", "ACCESS:", "> ____"],
+        "screen_observe": ["SUBJECT 014", "SHIFT 1 / ∞", "", "STATUS: OK"],
+        "nameplate": "SUPERVISOR",
+        "directory_board": ["SUBLEVEL 9", "RECEPTION ...... ◀", "MAIN OFFICE .... ◀", "BREAK ROOM ..... —", "ARCHIVE ........ —", "OBSERVATION .... "],
+        "sign_room9": "ROOM 9",
+        "sign_observation": "OBSERVATION",
+        "sign_archive": "ARCHIVE"
+      },
+      "stages": {
+        "wake": "LEVEL 01 — WAKE UP",
+        "assignment": "LEVEL 02 — FIRST ASSIGNMENT",
+        "wrong": "LEVEL 03 — SOMETHING IS WRONG",
+        "records": "LEVEL 04 — HIDDEN RECORDS",
+        "observation": "LEVEL 05 — OBSERVATION"
+      },
+      "objectives": {
+        "find_card": "Collect your employee ID card at Reception",
+        "meet_supervisor": "Report to your Supervisor",
+        "classify": "Process the dream fragments at your terminal",
+        "report_back": "Report back to your Supervisor",
+        "talk_coworker": "Say hello to Wren, your coworker",
+        "anomalies": "Notice what is wrong",
+        "door": "Open the door that was not there",
+        "records": "Find your records in the archive",
+        "terminal": "Use the archive terminal",
+        "observe": "Go into the Observation Room",
+        "talk_sup_end": "Talk to the Supervisor"
+      },
+      "items": {
+        "id_card": { "name": "Employee ID — 014", "desc": "Your photo is slightly out of focus. The issue date is tomorrow." },
+        "memo": { "name": "Welcome Memo", "desc": "Four rules. The last line says \"again\"." },
+        "record": { "name": "Record 014-∞", "desc": "Your file. It has more pages than it should." }
+      },
+      "anomalies": {
+        "clock": "The clock is stuck at 9:14, but the second hand keeps moving.",
+        "photo": "The photograph on the Supervisor's desk changed.",
+        "repeat": "Wren said the exact same sentence twice."
+      },
+      "crt": {
+        "wake": ["GOOD MORNING, EMPLOYEE 014.", "YOUR FIRST SHIFT IS ABOUT TO BEGIN.", "", "PLEASE COLLECT YOUR IDENTIFICATION AT RECEPTION."],
+        "noCard": ["IDENTIFICATION REQUIRED.", "", "THIS TERMINAL DOES NOT KNOW YOUR NAME YET."],
+        "idle": ["ASSIGNMENT COMPLETE.", "SIX OF SIX FRAGMENTS FILED.", "", "THANK YOU, EMPLOYEE 014.", "YOU ALWAYS DO SO WELL."],
+        "doorAppeared": ["FACILITY NOTICE:", "", "A DOOR HAS ALWAYS BEEN HERE."],
+        "archive_locked": ["ARCHIVE TERMINAL", "", "THREE RECORDS ARE OUT OF PLACE.", "RETURN THEM BY READING THEM."],
+        "archive_granted": ["RECORDS RECONCILED.", "", "OBSERVATION ROOM: ACCESS GRANTED.", "", "PLEASE DO NOT TAP ON THE GLASS."],
+        "obs_monitor": ["SUBJECT: EMPLOYEE 014", "SHIFT: 1 OF ∞", "", "ANOMALIES NOTICED: 3", "RESULT: PROMISING.", "", "BEGIN AGAIN AT 9:14."]
+      },
+      "documents": {
+        "welcome": { "title": "WELCOME TO THE DREAM DEPARTMENT", "body": ["Sublevel 9 — Processing", "", "1. Collect your identification.", "2. Report to your supervisor.", "3. Do not take fragments home.", "4. If you remember a dream that is not yours, report it to your supervisor.", "", "We are glad you are here. Again."], "stamp": "RECEIVED" },
+        "directory": { "title": "FLOOR DIRECTORY — SUBLEVEL 9", "body": ["RECEPTION ............ HERE", "MAIN OFFICE .......... HERE", "BREAK ROOM ........... CLOSED FOR REFILING", "ARCHIVE .............. AUTHORIZED STAFF", "OBSERVATION .......... ", "", "(Someone scratched out the last line, then wrote it back in.)"] },
+        "rec_a": { "title": "RECORD 014-A — FIRST SHIFT", "body": ["Employee arrived 9:14.", "Collected identification without being asked twice.", "Classified six of six fragments.", "", "Noticed the clock.", "", "Note: promising."], "stamp": "FILED" },
+        "rec_b": { "title": "RECORD 014-B — FIRST SHIFT", "body": ["Employee arrived 9:14.", "Collected identification.", "Classified six of six fragments. Faster.", "", "Noticed the clock. Noticed the photo.", "Asked the coworker if she was repeating herself.", "", "Note: very promising."], "stamp": "FILED" },
+        "rec_c": { "title": "RECORD 014-CCXII — FIRST SHIFT", "body": ["Employee arrived 9:14.", "", "Employee found the archive.", "Employee is reading this record.", "", "Note: please proceed to Observation.", "We would like you to see something."], "stamp": "PENDING" }
+      },
+      "notes": {
+        "clock": "An office clock. 9:14.",
+        "photo_before": "A framed photo of an empty office chair. Strange thing to frame.",
+        "photo_after": "A framed photo. Something about it bothers you.",
+        "elevator": "The elevator has one button. It is already pressed.",
+        "window": "There is a sky out there. The elevator said Sublevel 9.",
+        "cardigan": "Someone left a cardigan on this chair. It is still warm.",
+        "plant": "The soil is bone dry. The plant is thriving anyway.",
+        "classified": "Assignment complete. Report back to your Supervisor.",
+        "cab_empty": "Empty. A label inside reads: 'SEE 014'.",
+        "archive_lamp": "The only warm light down here. Someone left it on for you.",
+        "records_done": "Three records. All of them me. All of them my first shift.",
+        "obs_window": "That's the Main Office. That's my desk. Someone is sitting at it.",
+        "obs_window_again": "They're still typing. They haven't looked up once."
+      },
+      "narration": {
+        "archive_in": ["The corridor behind the door is longer than the building.", "At the end of it: an archive. It smells like rain on paper."],
+        "obs_reveal": ["The person at your desk wears your lanyard.", "They stop typing for a moment — exactly when you stop breathing."]
+      },
+      "interact": {
+        "id_card": { "label": "ID card", "inspect": "A laminated card clipped to a teal lanyard. The name field just says 014." },
+        "memo": { "label": "Welcome memo", "inspect": "A typed memo on company letterhead." },
+        "terminal": { "label": "Your terminal", "inspect": "A beige terminal. The keys are worn exactly where your fingers rest." },
+        "clock": { "label": "Wall clock", "inspect": "An office clock. 9:14.", "focus": "The second hand is moving. The time is not. It was 9:14 when you woke up, too." },
+        "photo": { "label": "Photograph", "inspect": "A framed photo on the Supervisor's desk.", "focus": "The chair in the photograph is not empty anymore. The person in it wears your lanyard." },
+        "elevator": { "label": "Elevator", "inspect": "The panel reads SUBLEVEL 9." },
+        "directory": { "label": "Floor directory", "inspect": "A felt letter board." },
+        "window": { "label": "Window", "inspect": "A very blue sky." },
+        "cardigan": { "label": "Empty desk", "inspect": "A cardigan on the back of a chair." },
+        "plant": { "label": "Plant", "inspect": "A potted plant." },
+        "hidden_door": { "label": "Door", "inspect": "A plain door. No handle on this side — until you reach for it." },
+        "cab_a": { "label": "Cabinet 014-A", "inspect": "A drawer is already open. A red label: 014-A." },
+        "cab_b": { "label": "Cabinet 014-B", "inspect": "A red label: 014-B." },
+        "cab_c": { "label": "Cabinet 014-C", "inspect": "A red label. The number keeps going past the edge of the label." },
+        "cab_empty": { "label": "Cabinet", "inspect": "An old cabinet." },
+        "archive_terminal": { "label": "Archive terminal", "inspect": "A terminal waiting for an answer." },
+        "obs_door": { "label": "Observation door", "inspect": "OBSERVATION. The handle is warm." },
+        "archive_lamp": { "label": "Desk lamp", "inspect": "A green desk lamp." },
+        "obs_window": { "label": "Observation window", "inspect": "A long window looking down onto an office floor." },
+        "obs_monitor": { "label": "Monitor", "inspect": "A monitor with a live readout." }
+      },
+      "markings": {
+        "m1": "IT WAS 9:14\nYESTERDAY TOO",
+        "m2": "DON'T SIT\nDOWN YET",
+        "m3": "014 WAS HERE  →",
+        "m4": "LOOK AT\nTHE PHOTO",
+        "m5": "SHE REPEATS",
+        "m6": "YOU'VE BEEN\nHERE BEFORE",
+        "m7": "READ ALL\nTHREE",
+        "m8": "DON'T TAP\nTHE GLASS"
+      },
+      "puzzles": {
+        "dream_classification": {
+          "title": "DREAM FRAGMENT CLASSIFICATION",
+          "manual": ["EMPLOYEE MANUAL §3.1", "1. If it should not exist, file it under SHOULD NOT EXIST.", "2. Otherwise, if it has a name, file it under HAS A NAME.", "3. Everything else casts a shadow.", "Look closer before filing. Fragments lie."],
+          "categories": { "shadow": "CASTS A SHADOW", "name": "HAS A NAME", "void": "SHOULD NOT EXIST" },
+          "fragments": {
+            "umbrella": { "title": "Umbrella", "desc": "A red umbrella, half open.", "closer": "Its shadow lies beneath it, exactly as it should." },
+            "key": { "title": "Key", "desc": "A brass key on a paper tag.", "closer": "The tag reads ROOM 9 in neat pencil." },
+            "stairs": { "title": "Stairs", "desc": "A short flight of stairs.", "closer": "The top step leads back to the bottom step." },
+            "balloon": { "title": "Balloon", "desc": "A yellow balloon on a string.", "closer": "Someone wrote MIRA on it in marker. It casts a shadow too." },
+            "chair": { "title": "Chair", "desc": "A wooden chair under a lamp.", "closer": "The shadow falls toward the lamp, not away from it." },
+            "boat": { "title": "Paper boat", "desc": "A folded paper boat.", "closer": "An ordinary shadow. You are sure you have folded this before." }
+          }
+        }
+      },
+      "endings": {
+        "complete": { "lines": "SHIFT 1 OF ∞ — COMPLETE.\nTHE CLOCK SAYS 9:14.", "title": "END OF EPISODE 01", "sub": "Somewhere in the archive, a new record is being written. Episode 02 is open." }
+      }
+    },
+    "ep02": {
+      "places": { "kampung": "THE OLD\nNEIGHBORHOOD" },
+      "world": { "sign_kios": "GROCERY · STALL", "sign_mbah": "GRANNY SUM'S STALL", "sign_jajan": "SNACKS", "sign_bakso": "MEATBALL SOUP" },
+      "stages": { "arrive": "LEVEL 01 — THE OLD NEIGHBORHOOD", "taplak": "LEVEL 02 — TAPLAK GUNUNG", "congklak": "LEVEL 03 — CONGKLAK", "gasing": "LEVEL 04 — SPIN-TOP ARENA" },
+      "objectives": {
+        "explore": "Walk around the alley — someone here knows you",
+        "buy_snack": "Buy a snack at Granny Sum's cart",
+        "find_kids": "Find the kids in the little square",
+        "play_taplak": "Play Taplak Gunung with the kids (the painted court)",
+        "taplak_win": "Win at Taplak Gunung",
+        "taplak_retry": "Try Taplak Gunung again (court or Dimas)",
+        "congklak": "Play congklak with Granny Sum (her bamboo bench)",
+        "congklak_win": "Beat Granny Sum at congklak",
+        "congklak_retry": "Ask Granny Sum for a rematch",
+        "gasing": "Answer Bayu's spin-top challenge (the tin basin)",
+        "gasing_win": "Win the spin-top battle",
+        "gasing_retry": "Challenge Bayu again at the basin"
+      },
+      "items": {
+        "kerupuk": { "name": "Crackers", "desc": "Crunchy, a bit too salty. Exactly like you remember." },
+        "gaco": { "name": "Gaco", "desc": "A flat piece of broken roof tile. Your lucky one." },
+        "gasing": { "name": "Spinning top", "desc": "Wooden top with a red rim. The string is fraying." }
+      },
+      "crt": {
+        "intro": ["FRAGMENT RECEIVED: CHILDHOOD.", "CATEGORY: HAS A NAME.", "", "OWNER: EMPLOYEE 014.", "", "PLEASE PROCESS IT FROM THE INSIDE."]
+      },
+      "notes": {
+        "cart_before": "Granny Sum's snack cart. She's sitting just over there.",
+        "cart_after": "The jar of crackers is full again. It's always full again.",
+        "court_before": "A hopscotch court in pink and green. You need other players.",
+        "bale_before": "Granny's congklak board. Maybe after a game with the kids.",
+        "basin_before": "A tin basin with scuff marks. Bayu's arena. Not yet."
+      },
+      "interact": {
+        "mbah_cart": { "label": "Snack cart", "inspect": "Crackers, rice cakes, little candies in a glass jar." },
+        "court": { "label": "Taplak court", "inspect": "Boxes 1 to 8 and a half-circle mountain at the end." },
+        "bale": { "label": "Congklak board", "inspect": "A wooden board with sixteen holes, full of shells." },
+        "basin": { "label": "Spin-top arena", "inspect": "A wide tin basin. The arena." }
+      },
+      "endings": {
+        "complete": { "lines": "THE STREETLIGHTS COME ON.\nNOBODY CALLS YOU HOME.", "title": "END OF EPISODE 02", "sub": "The fragment is filed: HAS A NAME. More episodes are on the way." }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "DREAM WORLD — Episode 01",
+  "short_name": "Dream World",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#111816",
+  "theme_color": "#1d2a27",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,138 @@
+{
+  "minigames": {
+    "common": {
+      "you": "YOU",
+      "restarted": "Match restarted.",
+      "howTo": "How to play",
+      "start": "START",
+      "victory": "VICTORY!",
+      "defeat": "DEFEAT",
+      "continue": "Continue",
+      "retry": "Retry",
+      "changeSetup": "Change setup",
+      "restart": "Restart match",
+      "quit": "Quit mini-game"
+    },
+    "taplak": {
+      "name": "TAPLAK GUNUNG",
+      "desc": "Betawi hopscotch. Throw the gaco, hop the boxes, conquer the mountain.",
+      "rules": [
+        "1. Throw your gaco (a piece of roof tile) into the box with your number, starting at box 1.",
+        "2. Hop through the court: ONE foot on single boxes (✕ / Space), TWO feet on paired boxes (○ / E). Press when the marker is inside the zone.",
+        "3. Never step into the box with your gaco — jump over it.",
+        "4. Turn around on the half-circle 'mountain' (box 9) and hop back.",
+        "5. On the way back, stop in the box before the gaco, balance on one foot (← →) and pick it up.",
+        "6. You FAIL if the gaco lands outside the box or on a line, if you use the wrong foot, step on a line (bad timing) or lose your balance. Then the next player goes.",
+        "7. Succeed and you move on to the next box. First to clear the last box wins.",
+        "Solo: clear every box before you run out of hearts."
+      ],
+      "options": {
+        "mode": { "label": "Mode", "solo": "Solo", "duo": "Versus", "team": "Team 2v2" },
+        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+        "players": { "label": "Players", "2": "2", "3": "3", "4": "4" },
+        "opponents": { "label": "NPC opponents" },
+        "length": { "label": "Match length", "short": "Short (boxes 1–4)", "full": "Full (boxes 1–8)" }
+      },
+      "winLine": "Champion of the alley, again.",
+      "loseLine": "So close. The mountain will still be there.",
+      "yourTurn": "Your turn — box {box}",
+      "theirTurn": "{name}'s turn — box {box}",
+      "cleared": "You conquered the mountain!",
+      "theyCleared": "{name} conquered the mountain!",
+      "nextBox": "Nice! Next: box {box}",
+      "inBox": "In!",
+      "turnAround": "Turn around on the mountain!",
+      "picked": "Got the gaco!",
+      "godSaved": "(God Mode)",
+      "boxShort": "Box",
+      "fail": {
+        "out": "The gaco missed the box!",
+        "throwLine": "The gaco landed on a line!",
+        "wrongBox": "Wrong box! It had to be box {box}.",
+        "needTwo": "Two feet here!",
+        "needOne": "One foot here!",
+        "line": "You stepped on the line!",
+        "slow": "Too slow — you lost your balance!",
+        "balance": "Your other foot touched the ground!",
+        "npcBalance": "{name} wobbled and put a foot down!",
+        "npcLine": "{name} stepped on a line!"
+      },
+      "prompt": {
+        "aim": "AIM — press {key} to lock the direction",
+        "power": "POWER — press {key} inside the band for box {box}",
+        "one": "ONE FOOT — {key} in the zone",
+        "two": "TWO FEET — {key} in the zone",
+        "long": "BIG JUMP over the gaco — {key} in the zone",
+        "pickup": "BALANCE with ← → and keep the needle in the middle",
+        "watch": "{name} is playing… ({key} to fast-forward)"
+      },
+      "btn": { "lock": "LOCK", "throw": "THROW", "one": "ONE FOOT", "two": "TWO FEET", "skip": "SKIP" },
+      "summary": { "box": "Boxes cleared: {box} / {total}", "throws": "Throws: {n}", "hops": "Hops: {n}" }
+    },
+    "congklak": {
+      "name": "CONGKLAK",
+      "desc": "Seeds, shells and patience. Fill your store with more seeds than your opponent.",
+      "rules": [
+        "1. Pick one of your holes (bottom row). Take all its seeds and drop one in each hole going right, into your store, then along the top row. Skip your opponent's store.",
+        "2. If the last seed lands in a hole that already has seeds, pick them all up and keep sowing.",
+        "3. Last seed in your own store: you get another turn.",
+        "4. Last seed in an EMPTY hole on your side: you capture the seeds in the hole opposite (plus that seed) into your store.",
+        "5. Last seed in an empty hole on your opponent's side: your turn ends.",
+        "6. When a player has no seeds left on their side, the game ends. The most seeds in the store wins.",
+        "Controls: ← → choose a hole, ✕ / Space / click to play. Hold ✕ to speed up the sowing."
+      ],
+      "options": {
+        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+        "opponent": { "label": "Opponent" },
+        "seeds": { "label": "Seeds per hole", "4": "4 (quick)", "7": "7 (classic)" },
+        "first": { "label": "First move", "player": "You", "opponent": "Opponent", "random": "Random" }
+      },
+      "winLine": "Granny pretends to be annoyed. She's proud.",
+      "loseLine": "\"Again?\" says Granny, already refilling the holes.",
+      "yourTurn": "Your turn — pick a hole on your side.",
+      "theirTurn": "{name} is thinking…",
+      "youCaptured": "You captured {n} seeds!",
+      "theyCaptured": "{name} captured {n} seeds!",
+      "extraYou": "Landed in your store — go again!",
+      "extraThem": "{name} gets another turn.",
+      "won": "You win! {p} vs {o}",
+      "draw": "A draw! {p} vs {o}",
+      "lost": "You lose. {p} vs {o}",
+      "help": "← → choose · {key} sow · click a hole",
+      "summary": "Store: you {p} — {name} {o}",
+      "summaryMoves": "Moves played: {n}"
+    },
+    "gasing": {
+      "name": "SPIN-TOP ARENA",
+      "desc": "Wooden spinning tops in a tin basin. Last top spinning wins.",
+      "rules": [
+        "1. Aim your throw with ← → and press ✕ / Space.",
+        "2. Stop the power meter in the green zone for a strong spin.",
+        "3. During the battle, steer your top with the stick / WASD. ✕ / Space = dash at the nearest top (cooldown).",
+        "4. Collisions cost spin — the faster spinner hurts the other one more. Hitting the rim too hard knocks a top out.",
+        "5. A top is out when it stops spinning or leaves the basin. Last one spinning wins the round."
+      ],
+      "options": {
+        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+        "opponents": { "label": "Opponents", "1": "1", "2": "2", "3": "3" },
+        "top": { "label": "Your top", "red": "Red", "yellow": "Yellow", "blue": "Blue" },
+        "rounds": { "label": "Rounds", "1": "1 round", "3": "Best of 3" }
+      },
+      "winLine": "Your top hums on, alone in the basin.",
+      "loseLine": "Your top topples with a clatter. Bayu cheers.",
+      "roundN": "ROUND {n}",
+      "ready": "READY?",
+      "perfect": "PERFECT THROW!",
+      "good": "Good throw!",
+      "weak": "Weak throw…",
+      "roundWin": "You win the round!",
+      "roundLose": "You lose the round!",
+      "ringOut": "{name} flew out of the basin!",
+      "stopped": "{name} stopped spinning!",
+      "prompt": { "aim": "AIM with ← → · {key} to lock", "power": "POWER — {key} in the green zone", "battle": "STEER · {key} dash" },
+      "btn": { "lock": "LOCK", "launch": "THROW", "dash": "DASH" },
+      "summary": "Rounds: you {me} — them {them}",
+      "summaryHits": "Hits: {n}"
+    }
+  }
+}

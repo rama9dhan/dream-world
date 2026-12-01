@@ -1,0 +1,27 @@
+{
+  "episodes": {
+    "ep01": {
+      "title": "THE FIRST SHIFT",
+      "short": "Ep. 01",
+      "desc": "Your first day at the Dream Department on Sublevel 9, sorting the fragments people leave behind when they wake. Everyone is very kind. The clock says 9:14.",
+      "levels": {
+        "l1": { "title": "Wake Up", "desc": "Find your ID card at Reception." },
+        "l2": { "title": "First Assignment", "desc": "Report to your Supervisor and file six dream fragments." },
+        "l3": { "title": "Something Is Wrong", "desc": "Use Focus Mode. Notice three things that shouldn't be." },
+        "l4": { "title": "Hidden Records", "desc": "The archive behind Room 9 has a file with your number on it." },
+        "l5": { "title": "Observation", "desc": "Someone has been watching the Main Office." }
+      }
+    },
+    "ep02": {
+      "title": "THE NOSTALGIA",
+      "short": "Ep. 02",
+      "desc": "A filed fragment turns out to be your own childhood street at dusk. The kids are still waiting for you to play. The sun never quite sets.",
+      "levels": {
+        "l1": { "title": "The Old Neighborhood", "desc": "Walk the alley, say hi to Granny Sum, find the kids." },
+        "l2": { "title": "Taplak Gunung", "desc": "Throw the tile, hop the boxes, don't touch the lines." },
+        "l3": { "title": "Congklak", "desc": "A game of seeds with Granny Sum on the bamboo bench." },
+        "l4": { "title": "Spin-Top Arena", "desc": "Bayu's challenge: the last top spinning wins." }
+      }
+    }
+  }
+}
