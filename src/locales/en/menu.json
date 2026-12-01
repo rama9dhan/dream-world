@@ -85,7 +85,8 @@
     "padOpacity": "Opacity",
     "padReset": "RESET",
     "padDone": "DONE",
-    "fullscreen": "Fullscreen"
+    "fullscreen": "Fullscreen",
+    "unlockAll": "Unlock all episodes & levels (testing)"
   },
   "dev": {
     "badge": "DEV",

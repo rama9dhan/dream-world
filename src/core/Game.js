@@ -154,6 +154,7 @@ export class Game {
     this.loop();
     this.fadeTo(0, 1.2);
     const params = new URLSearchParams(location.search);
+    if (params.has('unlock')) this.stores.player.setUnlockAll(params.get('unlock') !== '0');
     // deep link for testing: ?episode=ep02&level=l2 (dev mode only)
     if (this.devEnabled && params.get('episode')) {
       const e = params.get('episode'), l = params.get('level') || getEpisode(e)?.levels[0].id;

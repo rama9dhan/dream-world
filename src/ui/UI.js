@@ -579,6 +579,7 @@ export class UI {
       ${document.fullscreenEnabled ? `<button class="set-row set-tog" data-nav data-fs><span>${esc(t('settings.fullscreen'))}</span><b>${esc(document.fullscreenElement ? t('common.on') : t('common.off'))}</b></button>` : ''}
       <button class="set-row set-tog" data-nav data-pad><span>${esc(t('settings.padLayout'))}</span><b>✥</b></button>
       <button class="set-row set-tog" data-nav data-lang><span>${esc(t('menu.language'))}</span><b>${esc(LANGUAGES.find((l) => l.id === getLang())?.label)}</b></button>
+      <button class="set-row set-tog" data-nav data-unlock><span>${esc(t('settings.unlockAll'))}</span><b>${esc(g.progress.data.unlockAll ? t('common.on') : t('common.off'))}</b></button>
       ${g.mode === 'menu' ? `<button class="set-row set-tog danger" data-nav data-reset><span>${esc(g.devEnabled ? t('settings.resetDev') : t('settings.resetProgress'))}</span><b>↺</b></button>` : ''}
       <button class="btn" data-nav data-a="back">${esc(t('common.back'))}</button></div>`;
     };
@@ -608,6 +609,10 @@ export class UI {
         const i = LANGUAGES.findIndex((l) => l.id === getLang());
         setLang(LANGUAGES[(i + 1) % LANGUAGES.length].id);
         el.querySelector('[data-lang]')?.focus();
+      });
+      el.querySelector('[data-unlock]').addEventListener('click', () => {
+        g.progress.setUnlockAll(!g.progress.data.unlockAll);
+        m.rerender(); el.querySelector('[data-unlock]')?.focus();
       });
       el.querySelector('[data-reset]')?.addEventListener('click', async () => {
         if (await this.confirm(g.devEnabled ? t('settings.resetDevConfirm') : t('settings.resetConfirm'))) {

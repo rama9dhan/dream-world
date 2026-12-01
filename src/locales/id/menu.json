@@ -85,7 +85,8 @@
     "padOpacity": "Transparansi",
     "padReset": "RESET",
     "padDone": "SELESAI",
-    "fullscreen": "Layar penuh"
+    "fullscreen": "Layar penuh",
+    "unlockAll": "Buka semua episode & level (uji coba)"
   },
   "dev": {
     "badge": "DEV",
