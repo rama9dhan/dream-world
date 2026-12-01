@@ -47,6 +47,3 @@ in your own GLB models (Maya → FBX/GLB, Y-up, metres, ~1.65 m, baked cycles).
 
 ## Tests
 `tests/run.mjs <menu|kampung|taplak|congklak|gasing|ep01|iso|mobile>` (Playwright, headless Chrome).
-
-## Deploy
-Auto-deployed to Vercel on every push to `main` (framework: Vite, output: `dist`).

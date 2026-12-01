@@ -129,7 +129,7 @@ export class TaplakGunung extends MiniGame {
     this._msg(p.isPlayer ? this.T('yourTurn', { box: this.target }) : this.T('theirTurn', { name: p.name, box: this.target }), 'info', 1.3);
     this.phase = 'wait';
     this._after(1.1, () => {
-      if (p.isPlayer) { this.phase = 'aim'; this.meter = 0; this.aimT = Math.random() * 6; }
+      if (p.isPlayer) { this.phase = 'aim'; this.meter = 0; this.aimT = Math.random() * 6; this._renderHud(true); }
       else this._npcTurn(p);
     });
     this._renderHud(true);
