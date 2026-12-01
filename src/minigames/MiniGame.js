@@ -1,4 +1,6 @@
 import { t } from '../i18n/i18n.js';
+import { CharacterModel } from '../player/CharacterModel.js';
+import { CHARACTERS } from '../data/characters.js';
 
 // Base class for every mini-game. A mini-game:
 //   - is created with (game, def, options) — options come from the
@@ -122,6 +124,19 @@ export class MiniGame {
     return n;
   }
 
+  /** Spawn a temporary character (removed on teardown). Returns its CharacterModel; root = .root */
+  spawnModel(charId, lookOverride = {}, x = 0, z = 0, yaw = 0) {
+    const look = { ...(CHARACTERS[charId]?.look || {}), ...lookOverride };
+    const m = new CharacterModel(look);
+    m.root.position.set(x, 0, z); m.root.rotation.y = yaw;
+    m.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    this.game.scene.add(m.root);
+    (this._spawned = this._spawned || []).push(m);
+    m.charId = charId;
+    return m;
+  }
+  clearSpawned() { for (const m of this._spawned || []) m.root.parent?.remove(m.root); this._spawned = []; }
+
   /** Move bystander NPCs out of a play area so they watch from the edge. */
   clearArea(cx, cz, r) {
     for (const n of this.game.npcs) {
@@ -168,6 +183,7 @@ export class MiniGame {
 
   dispose() {
     clearTimeout(this._msgTimer);
+    this.clearSpawned();
     this.returnBorrowed();
     this.hud?.remove();
     this.hud = null;

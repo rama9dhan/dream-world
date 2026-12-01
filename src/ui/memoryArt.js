@@ -1,0 +1,49 @@
+// Small illustrated SVGs for memories, achievements and puzzle cards.
+const ink = '#25302c';
+const S = (body, bg = '#f6f3ea') => `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="6" fill="${bg}" stroke="${ink}" stroke-width="3"/>${body}</svg>`;
+const kid = (x, y, faceless) => `<rect x="${x - 6}" y="${y}" width="12" height="14" fill="#8fd0c9" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="${y - 5}" r="6" fill="${faceless ? '#efe6d2' : '#c8926c'}" stroke="${ink}" stroke-width="2"/>${faceless ? `<path d="M${x - 4} ${y - 9} l8 8 M${x + 4} ${y - 9} l-8 8" stroke="${ink}" stroke-width="1.5"/>` : ''}`;
+const gran = (x, y) => `<rect x="${x - 8}" y="${y}" width="16" height="18" fill="#e58fa6" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="${y - 6}" r="7" fill="#c8926c" stroke="${ink}" stroke-width="2"/><path d="M${x - 7} ${y - 8} a7 7 0 0 1 14 0" fill="#d9d6cf"/>`;
+
+export const MEMORY_ART = {
+  card: S(`<rect x="14" y="16" width="36" height="26" rx="3" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><rect x="18" y="22" width="10" height="12" fill="#8fd0c9"/><path d="M32 24 h14 M32 30 h10" stroke="${ink}" stroke-width="2.5"/><text x="32" y="54" font-size="11" text-anchor="middle" font-family="monospace" fill="${ink}">014</text><path d="M32 6 v10" stroke="#3c9a86" stroke-width="3"/>`, '#7d9a86'),
+  chair: S(`<rect x="22" y="18" width="20" height="18" fill="#56625e" stroke="${ink}" stroke-width="2.5"/><rect x="20" y="36" width="24" height="5" fill="#56625e" stroke="${ink}" stroke-width="2"/><path d="M32 41 v10 M24 52 h16" stroke="${ink}" stroke-width="3"/>`, '#d9d3bf'),
+  file: S(`<path d="M14 20 h14 l4 4 h18 v26 h-36 z" fill="#d6a94a" stroke="${ink}" stroke-width="3"/><text x="32" y="42" font-size="12" text-anchor="middle" font-family="monospace" fill="${ink}">014</text><rect x="36" y="44" width="14" height="5" fill="#c0443f"/>`),
+  gaco: S(`<path d="M18 36 l10 -12 l18 4 l2 14 l-16 6 z" fill="#b4573a" stroke="${ink}" stroke-width="3"/><path d="M26 34 l12 2" stroke="#e9b48c" stroke-width="2"/>`, '#e9dcc0'),
+  photo_mbah: S(`<rect x="8" y="10" width="48" height="40" fill="#d9cbb0" stroke="${ink}" stroke-width="2"/>${gran(26, 28)}${kid(42, 34, true)}`),
+  seed: S(`<ellipse cx="32" cy="34" rx="12" ry="9" fill="#efe6d2" stroke="${ink}" stroke-width="3"/><path d="M24 32 q8 -6 16 0" stroke="#c9a25a" stroke-width="2" fill="none"/>`, '#c98f6a'),
+  attendance: S(`<rect x="12" y="10" width="40" height="46" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M16 ${18 + i * 6} h${i === 3 ? 6 : 30}" stroke="${ink}" stroke-width="2"/>`).join('')}<text x="18" y="40" font-size="7" font-family="monospace" fill="#c0443f">14</text><rect x="26" y="34" width="20" height="5" fill="none" stroke="#c0443f" stroke-dasharray="2 2"/>`),
+  notebook: S(`<rect x="14" y="10" width="36" height="46" fill="#c8dde9" stroke="${ink}" stroke-width="3"/><rect x="20" y="18" width="24" height="10" fill="#f6f3ea" stroke="${ink}" stroke-width="2"/><text x="32" y="26" font-size="8" text-anchor="middle" font-family="cursive" fill="${ink}">B…</text>`),
+  photo_class: S(`<rect x="6" y="12" width="52" height="38" fill="#d9cbb0" stroke="${ink}" stroke-width="2"/>${[14, 24, 34, 44, 52].map((x, i) => kid(x, 30 + (i % 2) * 4, i === 2)).join('')}`),
+  marks: S(`<rect x="24" y="6" width="16" height="52" fill="#e7dcc4" stroke="${ink}" stroke-width="2.5"/>${[48, 40, 32, 24].map((y) => `<path d="M26 ${y} h10" stroke="${ink}" stroke-width="2"/>`).join('')}<text x="44" y="20" font-size="9" font-family="cursive" fill="${ink}">B.</text>`),
+  letter: S(`<rect x="10" y="18" width="44" height="30" fill="#fff3c4" stroke="${ink}" stroke-width="3"/><path d="M10 18 l22 16 l22 -16" stroke="${ink}" stroke-width="2.5" fill="none"/><circle cx="46" cy="42" r="4" fill="#c0443f"/>`),
+  tape: S(`<rect x="10" y="18" width="44" height="28" rx="3" fill="#3a3a38" stroke="${ink}" stroke-width="3"/><rect x="16" y="22" width="32" height="10" fill="#f6f3ea"/><circle cx="24" cy="38" r="4" fill="#f6f3ea"/><circle cx="40" cy="38" r="4" fill="#f6f3ea"/>`),
+  photo_house: S(`<rect x="8" y="10" width="48" height="40" fill="#d9cbb0" stroke="${ink}" stroke-width="2"/><path d="M16 30 l16 -12 l16 12 z" fill="#9c4a31" stroke="${ink}" stroke-width="2"/><rect x="20" y="30" width="24" height="16" fill="#e9dcc0" stroke="${ink}" stroke-width="2"/>${kid(48, 38, true)}`),
+  mic: S(`<rect x="26" y="12" width="12" height="22" rx="6" fill="#9aa3a6" stroke="${ink}" stroke-width="3"/><path d="M20 28 a12 12 0 0 0 24 0 M32 40 v10 M24 52 h16" stroke="${ink}" stroke-width="3" fill="none"/>`, '#2a2440'),
+  photo_fest: S(`<rect x="6" y="10" width="52" height="40" fill="#2a2440" stroke="${ink}" stroke-width="2"/>${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="${12 + i * 8}" cy="16" r="2" fill="${['#ffd36b', '#ff8fa3', '#9be3ff'][i % 3]}"/>`).join('')}${gran(28, 30)}${kid(42, 36, true)}`),
+  token: S(`<circle cx="32" cy="32" r="16" fill="#f2c33d" stroke="${ink}" stroke-width="3"/><circle cx="32" cy="32" r="10" fill="none" stroke="${ink}" stroke-width="2"/><text x="32" y="36" font-size="10" text-anchor="middle" font-family="monospace" fill="${ink}">PM</text>`, '#2a2440'),
+  name: S(`<rect x="10" y="20" width="44" height="24" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><text x="32" y="37" font-size="13" text-anchor="middle" font-family="monospace" font-weight="bold" fill="${ink}">BIMA</text>`, '#8fd0c9'),
+  eye: S(`<path d="M10 32 q22 -20 44 0 q-22 20 -44 0" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="${ink}"/>`),
+  rope: S(`<path d="M10 40 q22 -30 44 0" stroke="#e2574c" stroke-width="4" fill="none"/><rect x="6" y="38" width="8" height="12" fill="#5e3a24"/><rect x="50" y="38" width="8" height="12" fill="#5e3a24"/>`),
+  top: S(`<path d="M20 26 h24 l-12 22 z" fill="#c99a62" stroke="${ink}" stroke-width="3"/><ellipse cx="32" cy="26" rx="14" ry="5" fill="#e2574c" stroke="${ink}" stroke-width="3"/>`),
+  flag: S(`<path d="M20 12 v42" stroke="${ink}" stroke-width="3"/><rect x="20" y="12" width="24" height="8" fill="#d33b36"/><rect x="20" y="20" width="24" height="8" fill="#f6f3ea" stroke="${ink}" stroke-width="1"/>`),
+  fish: S(`<ellipse cx="30" cy="32" rx="14" ry="8" fill="#ff8f3a" stroke="${ink}" stroke-width="3"/><path d="M44 32 l10 -8 v16 z" fill="#ff8f3a" stroke="${ink}" stroke-width="3"/><circle cx="24" cy="30" r="2" fill="${ink}"/>`, '#7ec8e3'),
+  locked: S(`<rect x="20" y="28" width="24" height="20" rx="3" fill="#9aa3a6" stroke="${ink}" stroke-width="3"/><path d="M24 28 v-6 a8 8 0 0 1 16 0 v6" stroke="${ink}" stroke-width="3" fill="none"/>`, '#3a4542'),
+};
+
+// Generic puzzle card art (object names → svg) for Episode 04 puzzles etc.
+const O = (body, bg = '#f6f3ea') => S(body, bg);
+export const OBJECT_ART = {
+  radio: O(`<rect x="12" y="22" width="40" height="26" rx="3" fill="#7a2a2c" stroke="${ink}" stroke-width="3"/><circle cx="24" cy="35" r="7" fill="#d9c8a8" stroke="${ink}" stroke-width="2"/><path d="M36 30 h12 M36 36 h12 M36 42 h12" stroke="#d9c8a8" stroke-width="2"/><path d="M20 22 l20 -12" stroke="${ink}" stroke-width="2"/>`),
+  clock: O(`<circle cx="32" cy="32" r="18" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><path d="M32 32 v-11 M32 32 h8" stroke="${ink}" stroke-width="3"/>`, '#c98f6a'),
+  kettle: O(`<path d="M18 46 h28 l-4 -20 h-20 z" fill="#9aa3a6" stroke="${ink}" stroke-width="3"/><path d="M44 30 l10 -6" stroke="${ink}" stroke-width="3"/><path d="M26 26 a6 6 0 0 1 12 0" stroke="${ink}" stroke-width="3" fill="none"/>`),
+  rooster: O(`<ellipse cx="32" cy="38" rx="14" ry="10" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><circle cx="42" cy="24" r="6" fill="#f6f3ea" stroke="${ink}" stroke-width="3"/><path d="M40 16 l2 -4 l2 4 l2 -3" stroke="#d33b36" stroke-width="3" fill="none"/><path d="M48 24 l5 1 l-5 2" fill="#f2c33d"/>`, '#e9dcc0'),
+  sewing: O(`<rect x="12" y="40" width="40" height="8" fill="#5e3a24"/><path d="M18 40 v-18 h26 v10" stroke="${ink}" stroke-width="5" fill="none"/><path d="M40 32 v8" stroke="#9aa3a6" stroke-width="2"/>`),
+  bell: O(`<path d="M20 42 q0 -22 12 -22 q12 0 12 22 z" fill="#f2c33d" stroke="${ink}" stroke-width="3"/><circle cx="32" cy="46" r="3" fill="${ink}"/>`, '#3f6b5a'),
+  rain: O(`${[0, 1, 2, 3, 4].map((i) => `<path d="M${14 + i * 9} ${18 + (i % 2) * 6} l-4 10" stroke="#4a90d9" stroke-width="3"/>`).join('')}<path d="M10 52 h44" stroke="${ink}" stroke-width="3"/>`, '#c8dde9'),
+  sofa: O(`<rect x="12" y="30" width="40" height="14" fill="#6f8f7a" stroke="${ink}" stroke-width="3"/><rect x="12" y="22" width="40" height="10" fill="#6f8f7a" stroke="${ink}" stroke-width="3"/><path d="M16 44 v6 M48 44 v6" stroke="${ink}" stroke-width="3"/>`),
+  table: O(`<rect x="14" y="30" width="36" height="5" fill="#6a4028" stroke="${ink}" stroke-width="2"/><path d="M18 35 v12 M46 35 v12" stroke="${ink}" stroke-width="3"/><ellipse cx="32" cy="27" rx="6" ry="3" fill="#c8dde9" stroke="${ink}" stroke-width="2"/>`),
+  tv: O(`<rect x="14" y="20" width="36" height="28" rx="3" fill="#5a4a3c" stroke="${ink}" stroke-width="3"/><rect x="18" y="24" width="24" height="20" fill="#2c3a36"/><path d="M26 20 l-6 -8 M38 20 l6 -8" stroke="${ink}" stroke-width="2"/>`),
+  plant: O(`<rect x="24" y="40" width="16" height="12" fill="#c78f62" stroke="${ink}" stroke-width="3"/><path d="M32 40 q-14 -8 -10 -22 M32 40 q14 -8 10 -22 M32 40 v-26" stroke="#4f8f5c" stroke-width="4" fill="none"/>`),
+  cabinet: O(`<rect x="16" y="12" width="32" height="40" fill="#6a4028" stroke="${ink}" stroke-width="3"/><rect x="20" y="16" width="24" height="16" fill="#bcd6dd"/><path d="M32 34 v16" stroke="${ink}" stroke-width="2"/>`),
+  rug: O(`<rect x="10" y="22" width="44" height="22" fill="#b4573a" stroke="${ink}" stroke-width="3"/><path d="M32 26 l14 7 l-14 7 l-14 -7 z" fill="#3f6b5a"/>`),
+};

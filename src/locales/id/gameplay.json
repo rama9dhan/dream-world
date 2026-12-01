@@ -625,7 +625,8 @@
         "sign_kios": "WARUNG · KELONTONG",
         "sign_mbah": "WARUNG MBAH SUM",
         "sign_jajan": "JAJANAN",
-        "sign_bakso": "BAKSO"
+        "sign_bakso": "BAKSO",
+        "sign_benteng": "BENTENG"
       },
       "stages": {
         "arrive": "LEVEL 01 — KAMPUNG LAMA",
@@ -678,7 +679,10 @@
         "court_before": "Lapangan taplak warna pink dan hijau. Kamu butuh teman main.",
         "bale_before": "Papan congklak Mbah. Mungkin habis main sama anak-anak.",
         "basin_before": "Baskom seng penuh baret. Arena punya Bayu. Belum sekarang.",
-        "court_wait": "Lapangan taplak. Kata anak-anak, pemanasan dulu."
+        "court_wait": "Lapangan taplak. Kata anak-anak, pemanasan dulu.",
+        "tali_before": "Tali karet bergulung di tanah. Putri dan Sari nunggu pemain.",
+        "kelereng_before": "Lingkaran kapur dan beberapa kelereng. Bayu lagi siap-siap.",
+        "petak_before": "Tulisan kapur: BENTENG. Tempat jaga petak umpet."
       },
       "interact": {
         "mbah_cart": {
@@ -702,7 +706,849 @@
         "complete": {
           "lines": "LAMPU JALAN MULAI NYALA.\nNGGAK ADA YANG MANGGIL KAMU PULANG.",
           "title": "AKHIR EPISODE 02",
-          "sub": "Fragmennya sudah diarsipkan: PUNYA NAMA. Episode berikutnya sedang disiapkan."
+          "sub": "Fragmennya sudah diarsipkan: PUNYA NAMA. Episode 03 sudah terbuka."
+        }
+      }
+    },
+    "ep03": {
+      "places": {
+        "school": "SD NEGERI\n014",
+        "classroom": "KELAS 6B"
+      },
+      "world": {
+        "sign_school": "SD NEGERI 014",
+        "sign_library": "PERPUSTAKAAN · RUANG GURU",
+        "sign_canteen": "KANTIN",
+        "sign_gate": "SD NEGERI 014 — SELAMAT DATANG",
+        "sign_notice": "PAPAN\nPENGUMUMAN",
+        "board_6b": [
+          "Senin, 14",
+          "Pelajaran: Bahasa Indonesia",
+          "Piket: Dimas, Putri, Wulan",
+          "Jangan lupa bawa buku tulis!"
+        ],
+        "poster_pancasila": [
+          "PANCASILA",
+          "1. Ketuhanan",
+          "2. Kemanusiaan",
+          "3. Persatuan",
+          "4. Kerakyatan",
+          "5. Keadilan"
+        ],
+        "poster_abc": [
+          "AYO",
+          "MEMBACA"
+        ],
+        "poster_map": [
+          "PETA",
+          "INDONESIA"
+        ],
+        "poster_read": [
+          "BUKU",
+          "JENDELA",
+          "DUNIA"
+        ],
+        "poster_schedule": [
+          "JADWAL PIKET",
+          "Sen · Sel · Rab",
+          "Kam · Jum"
+        ]
+      },
+      "stages": {
+        "gate": "LEVEL 01 — GERBANG SEKOLAH",
+        "class": "LEVEL 02 — KELAS 6B",
+        "recess": "LEVEL 03 — LAPANGAN",
+        "missing": "LEVEL 04 — MURID YANG HILANG"
+      },
+      "objectives": {
+        "meet_guru": "Sapa guru di gerbang",
+        "play_ularnaga": "Main ular naga bareng anak-anak (Putri)",
+        "go_class": "Masuk kelas",
+        "take_seat": "Duduk di bangkumu (barisan belakang, kiri)",
+        "check_book": "Lihat daftar hadir di meja guru",
+        "play_abc": "Main ABC lima dasar (ngobrol sama Bu Ratna)",
+        "recess": "Istirahat!",
+        "play_bentengan": "Main Bentengan (ajak Dimas)",
+        "investigate": "Selidiki murid nomor 14",
+        "connect": "Hubungkan buktinya di daftar hadir"
+      },
+      "items": {
+        "es_teh": {
+          "name": "Es Teh",
+          "desc": "Es teh manis dalam plastik, sedotannya diikat karet."
+        },
+        "chalk": {
+          "name": "Kapur",
+          "desc": "Sepotong kapur tulis."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMEN DITERIMA: SEKOLAH.",
+          "KATEGORI: TIDAK HADIR.",
+          "",
+          "PEMILIK: KARYAWAN 014.",
+          "",
+          "NOMOR ABSEN: 14."
+        ]
+      },
+      "narration": {
+        "class_in": [
+          "Kelasnya wangi kapur dan buku tulis baru.",
+          "Ada satu bangku kosong di barisan belakang. Kayaknya punyamu."
+        ],
+        "empty_school": [
+          "Sore. Sekolahnya sudah sepi.",
+          "Bangku-bangku masih di tempatnya, tapi semua orang sudah pulang — kecuali Bu Ratna di ruang guru.",
+          "Siapa murid nomor 14?"
+        ],
+        "connect_hint": [
+          "Semua petunjuk sudah di tanganmu.",
+          "Balik ke daftar hadir di meja guru. Kali ini, baca pelan-pelan."
+        ],
+        "reveal": [
+          "Huruf-huruf di baris 14 muncul satu per satu, kayak ditulis dari bawah kertas.",
+          "B — I — M — A.",
+          "Nomor absen 14. Karyawan 014.",
+          "Kamu menutup bukunya sebelum tintanya pudar lagi."
+        ]
+      },
+      "notes": {
+        "flag": "Benderanya berkibar pelan. Upacara Senin, berdiri paling belakang.",
+        "canteen": "Kantin Bu Kantin. Gorengan masih hangat.",
+        "my_desk": "Ada coretan kecil di mejamu: gambar layang-layang.",
+        "book_wait": "Bu Ratna lagi pegang daftar hadirnya. Tunggu absen dulu.",
+        "empty_desk": "Bangku yang kosong. Ada ukiran kecil di mejanya.",
+        "shelf": "Rak buku perpustakaan. Bau kertas lama.",
+        "class_photo": "Foto kelas 6B. Satu wajah dicoret."
+      },
+      "documents": {
+        "notice": {
+          "title": "PAPAN PENGUMUMAN",
+          "body": [
+            "• Lomba 17-an: daftar ke Pak Kepsek.",
+            "• Perpustakaan buka jam istirahat.",
+            "• Dicari: buku tulis atas nama B…, kelas 6B.",
+            "  (nama tidak terbaca)"
+          ],
+          "stamp": null
+        },
+        "attendance": {
+          "title": "DAFTAR HADIR — KELAS 6B",
+          "body": [
+            "1. Agus ........ H",
+            "2. Ayu ......... H",
+            "…",
+            "12. Putri ...... H",
+            "13. Raka ....... H",
+            "14. ........................",
+            "15. Sari ....... H",
+            "16. Tono ....... H",
+            "",
+            "Baris 14 kosong. Kamu yakin tadi ada tulisannya."
+          ],
+          "stamp": "BELUM ADA"
+        },
+        "attendance2": {
+          "title": "DAFTAR HADIR — KELAS 6B",
+          "body": [
+            "13. Raka ....... H",
+            "14. B _ _ _ ...... ?",
+            "15. Sari ....... H",
+            "",
+            "Huruf pertamanya muncul lagi. Cuma satu."
+          ],
+          "stamp": null
+        },
+        "desk": {
+          "title": "BANGKU KOSONG",
+          "body": [
+            "Ada ukiran pakai jangka di sudut meja: \"B.\"",
+            "Di laci: penghapus berbentuk mobil-mobilan dan secarik kertas.",
+            "\"Nanti pulang sekolah main layangan di gang Mbah.\""
+          ],
+          "stamp": null
+        },
+        "notebook": {
+          "title": "BUKU TULIS — KELAS 6B",
+          "body": [
+            "Nama : B… (tintanya luntur)",
+            "Kelas : 6B   No. absen : 14",
+            "",
+            "Karangan: \"Cita-citaku\"",
+            "\"Aku mau kerja di kota yang gedungnya tinggi.",
+            "Biar bisa beliin Mbah kipas angin,",
+            "biar Mbah nggak kepanasan jualan di gang.\""
+          ],
+          "stamp": null
+        },
+        "class_photo": {
+          "title": "FOTO KELAS 6B",
+          "body": [
+            "Semua pakai seragam putih-merah. Cuma satu yang pakai kaos toska.",
+            "Wajahnya dicoret pulpen sampai kertasnya tipis.",
+            "Di belakang foto: \"Kelas 6B — tahun terakhir sebelum B. pindah ke kota.\""
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "evidence": {
+          "title": "MENGHUBUNGKAN BUKTI",
+          "intro": "Pakai yang sudah kamu temukan. Jawab pertanyaan di bawah.",
+          "solved": "BUKTINYA TERHUBUNG.",
+          "q": {
+            "q1": "Bukti mana yang menunjukkan ada murid yang hilang?",
+            "q2": "Nomor absen berapa murid itu?",
+            "q3": "Inisial namanya huruf apa?",
+            "q4": "Di mana kamu menemukan inisial itu pertama kali?",
+            "q5": "Bukti mana yang menunjukkan dia nggak pakai seragam?"
+          },
+          "items": {
+            "attendance": "Daftar hadir",
+            "photo": "Foto kelas",
+            "teacher": "Kata Bu Ratna",
+            "notebook": "Buku tulis",
+            "desk": "Ukiran di bangku",
+            "window": "Jendela",
+            "door": "Pintu kelas",
+            "n14": "Nomor 14",
+            "n7": "Nomor 7",
+            "b": "B",
+            "d": "D"
+          },
+          "ok": {
+            "q1": "Baris 14 kosong.",
+            "q2": "Nomor 14 — sama kayak nomor pegawaimu.",
+            "q3": "\"B.\"",
+            "q4": "Ukiran pakai jangka.",
+            "q5": "Kaos toska."
+          },
+          "no": {
+            "q1": "Itu cuma bilang dia lupa.",
+            "q2": "Cek lagi buku tulisnya.",
+            "q3": "Lihat ukirannya.",
+            "q4": "Bukan di situ.",
+            "q5": "Hmm, bukan itu."
+          }
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "BEL PULANG BUNYI.\nNOMOR 14: BIMA.",
+          "title": "AKHIR EPISODE 03",
+          "sub": "Fragmennya diarsipkan: TIDAK HADIR. Episode 04 sudah terbuka."
+        }
+      }
+    },
+    "ep04": {
+      "places": {
+        "house": "RUMAH\nMBAH SUM"
+      },
+      "world": {},
+      "stages": {
+        "door": "LEVEL 01 — PINTU DEPAN",
+        "living": "LEVEL 02 — RUANG TAMU",
+        "bedroom": "LEVEL 03 — KAMAR",
+        "album": "LEVEL 04 — ALBUM KELUARGA"
+      },
+      "objectives": {
+        "find_key": "Cari kunci rumah (Mbah selalu nyembunyiin di pot)",
+        "open_door": "Buka pintu depan",
+        "explore_house": "Lihat-lihat ruang tamu",
+        "rearrange": "Kembalikan perabot ke tempat lamanya (lemari bufet)",
+        "compartment": "Periksa bufet lagi",
+        "play_tape": "Putar kasetnya di radio",
+        "search_drawers": "Periksa laci-laci di kamar",
+        "sounds": "Buka lemari pakaian — ingat suara-suara pagi itu",
+        "marks": "Lihat kusen pintu di lorong",
+        "collect_photos": "Kumpulkan foto yang tersebar di rumah",
+        "match_places": "Cocokkan foto dengan tempatnya",
+        "timeline": "Susun kenangannya berurutan",
+        "open_box": "Buka kotak kayu di meja makan"
+      },
+      "items": {
+        "house_key": {
+          "name": "Kunci Rumah",
+          "desc": "Kunci kuningan dengan gantungan benang merah."
+        },
+        "tape": {
+          "name": "Kaset",
+          "desc": "Kaset tanpa label. Pitanya sedikit kusut."
+        },
+        "letter": {
+          "name": "Surat",
+          "desc": "Surat bertulisan tangan Mbah."
+        },
+        "photos": {
+          "name": "Foto-foto",
+          "desc": "Foto lama yang tersebar di rumah."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMEN DITERIMA: RUMAH.",
+          "KATEGORI: MENUNGGU.",
+          "",
+          "PEMILIK: KARYAWAN 014.",
+          "",
+          "PINTU: TERKUNCI DARI DALAM KENANGAN."
+        ]
+      },
+      "narration": {
+        "l1_end": [
+          "Rumahnya nggak gelap. Rumahnya lagi nunggu.",
+          "Waktu kamu menoleh, kursi di ruang tamu sudah bergeser."
+        ],
+        "living_changed": [
+          "Ruang tamunya berubah. Sofa di tempat yang salah, radio di lantai.",
+          "Ada foto lama di dinding. Di foto itu, semuanya masih di tempatnya."
+        ],
+        "furniture_done": [
+          "Klik. Begitu semuanya kembali ke tempatnya, ada laci kecil di bufet yang terbuka sendiri."
+        ],
+        "bedroom_in": [
+          "Kamar ini lebih kecil dari yang kamu ingat. Atau kamu yang jadi lebih besar."
+        ],
+        "morning_memory": [
+          "Ayam berkokok. Ceret bersiul. Mesin jahit Mbah berderak. Radio nyetel lagu keroncong. Hujan di genteng.",
+          "Pagi-pagi itu kamu selalu pura-pura masih tidur, biar Mbah yang bangunin."
+        ],
+        "l3_end": [
+          "Garis terakhir di kusen pintu cuma tanda tanya.",
+          "Kamu nggak pernah pulang buat diukur lagi."
+        ],
+        "album_in": [
+          "Foto-foto lepas dari albumnya dan tersebar ke seluruh rumah.",
+          "Kayak rumah ini sengaja menyembunyikannya — biar kamu harus mencarinya sendiri."
+        ],
+        "timeline_done": [
+          "Rumah. Kampung. Pasar malam. Sekolah. Surat.",
+          "Urutannya pas. Di halaman terakhir album ada angka: 14.04."
+        ],
+        "house_end": [
+          "Di dalam kotak ada buku catatan kecil Mbah.",
+          "Halaman terakhir: \"Bima berangkat ke kota, 14 April. Rumah ini akan selalu menunggu.\"",
+          "Di teras, bale-balenya kosong. Masih hangat."
+        ]
+      },
+      "notes": {
+        "pot_empty": "Cuma tanah dan cacing kecil.",
+        "pot_empty2": "Daun pisangnya menggelitik tanganmu. Nggak ada apa-apa.",
+        "pot_after": "Pot bunga Mbah.",
+        "door_locked": "Terkunci. Mbah selalu nyembunyiin kunci di salah satu pot.",
+        "door_open": "Pintunya terbuka. Engselnya bunyi persis kayak dulu.",
+        "clock_back": "Jamnya jalan mundur. Lalu berhenti di 14.04.",
+        "clock_stopped": "Jamnya berhenti di 14.04.",
+        "radio_idle": "Cuma desis. Kadang ada suara orang nyanyi di baliknya.",
+        "compartment": "Di laci rahasia bufet ada sebuah kaset.",
+        "bufet": "Bufet kaca. Piring-piring buat Lebaran, nggak pernah dipakai.",
+        "drawer_a": "Kancing, benang, dan sebungkus permen jahe. Bukan ini.",
+        "drawer_a_after": "Laci kancing Mbah.",
+        "drawer_b_after": "Laci yang tadi ada suratnya.",
+        "wardrobe": "Lemari pakaian. Bau kapur barus.",
+        "wardrobe_after": "Baju-baju Mbah. Ada kaos toska kecil terlipat di paling bawah.",
+        "stove": "Kompor minyak tanah. Ceret di atasnya masih hangat.",
+        "photo_a": "Foto: anak kecil dan Mbah di depan gerobak jajan.",
+        "photo_b": "Foto: barisan anak berseragam di depan sekolah.",
+        "photo_c": "Di bawah buku: foto pasar malam, lampunya warna-warni.",
+        "photo_d": "Di lemari dapur, terselip di antara toples: foto rumah ini, waktu catnya masih baru.",
+        "bed_book": "Buku cerita anak. \"Kancil dan Buaya\".",
+        "cupboard": "Lemari dapur. Toples gula, toples kopi, toples kosong.",
+        "box_locked": "Kotak kayu kecil dengan kunci angka. Empat digit."
+      },
+      "documents": {
+        "first_photo": {
+          "title": "FOTO DI DINDING",
+          "body": [
+            "Rumah ini, dengan cat yang masih baru.",
+            "Mbah berdiri di teras. Ada anak kecil di sebelahnya, wajahnya kabur seperti terkena air.",
+            "Di sudut foto, tanggal yang sudah pudar: \"..04\""
+          ],
+          "stamp": null
+        },
+        "letter": {
+          "title": "SURAT",
+          "body": [
+            "Le,",
+            "",
+            "Mbah nggak bisa nulis panjang. Matanya sudah kabur.",
+            "Kalau kamu sudah besar dan sibuk di kota, jangan lupa pulang.",
+            "Mbah masak sayur asem tiap Kamis, siapa tahu kamu datang.",
+            "Kalau nggak sempat, nggak apa-apa. Rumah ini sabar.",
+            "",
+            "— Mbah"
+          ],
+          "stamp": null
+        },
+        "height_marks": {
+          "title": "KUSEN PINTU",
+          "body": [
+            "Coretan pensil, dari bawah ke atas:",
+            "\"B. 4th\" · \"B. 6th\" · \"B. 8th\" · \"B. 10th\"",
+            "Garis paling atas cuma: \"?\""
+          ],
+          "stamp": null
+        },
+        "family_doc": {
+          "title": "BUKU CATATAN MBAH",
+          "body": [
+            "Senin — Bima pulang sekolah, menang kelereng.",
+            "Kamis — sayur asem. Bima nambah dua kali.",
+            "…",
+            "14 April — Bima berangkat ke kota.",
+            "Rumah ini akan selalu menunggu.",
+            "…",
+            "(halaman-halaman berikutnya kosong)"
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "furniture": {
+          "title": "MENATA RUANG TAMU",
+          "intro": "Kembalikan setiap perabot ke tempatnya seperti di foto lama.",
+          "refLabel": "FOTO LAMA",
+          "refText": "Sofa di dekat jendela, meja di tengah, radio di atas bufet, tanaman di dekat pintu, jam di dinding.",
+          "solved": "SEMUANYA KEMBALI KE TEMPATNYA.",
+          "items": {
+            "sofa": "Sofa",
+            "radio": "Radio",
+            "table": "Meja tamu",
+            "plant": "Tanaman",
+            "clock": "Jam dinding"
+          },
+          "slots": {
+            "window": "Dekat jendela",
+            "cabinet": "Di atas bufet",
+            "middle": "Di tengah",
+            "door": "Dekat pintu",
+            "wall": "Di dinding"
+          },
+          "ok": {
+            "sofa": "Sofanya kembali menghadap jalan.",
+            "radio": "Radio di tempatnya. Desisnya pelan.",
+            "table": "Meja di tengah, toples kerupuk di atasnya.",
+            "plant": "Tanaman menyambut tamu.",
+            "clock": "Jamnya berdetak lagi."
+          },
+          "no": {}
+        },
+        "sounds": {
+          "title": "SUARA PAGI",
+          "intro": "Dengarkan. Suara apa yang dulu membangunkanmu di rumah ini?",
+          "solved": "KAMU INGAT PAGI-PAGI ITU.",
+          "q": {
+            "r1": "Suara pertama, sebelum subuh…",
+            "r2": "Dari dapur…",
+            "r3": "Dari ruang jahit Mbah…",
+            "r4": "Dari ruang tamu…",
+            "r5": "Di atas genteng…"
+          },
+          "items": {
+            "rooster": "Ayam jago",
+            "bell": "Bel sekolah",
+            "kettle": "Ceret",
+            "radio": "Radio",
+            "sewing": "Mesin jahit",
+            "clock": "Jam dinding",
+            "rain": "Hujan"
+          },
+          "ok": {
+            "r1": "Ayam tetangga, selalu kecepetan.",
+            "r2": "Ceret Mbah, siulannya panjang.",
+            "r3": "Mesin jahit, bunyinya kayak kereta kecil.",
+            "r4": "Keroncong pagi dari radio.",
+            "r5": "Hujan. Hari libur."
+          }
+        },
+        "places": {
+          "title": "FOTO DAN TEMPATNYA",
+          "intro": "Setiap foto diambil di tempat yang pernah kamu kunjungi dalam mimpi-mimpi ini.",
+          "solved": "SEMUA FOTO PUNYA TEMPAT.",
+          "items": {
+            "p_kampung": "Mbah dan anak kecil",
+            "p_school": "Barisan anak berseragam",
+            "p_house": "Rumah dengan cat baru",
+            "p_fest": "Lampu warna-warni"
+          },
+          "slots": {
+            "school": "Sekolah",
+            "fest": "Pasar malam",
+            "kampung": "Kampung",
+            "house": "Rumah ini"
+          },
+          "ok": {},
+          "no": {}
+        },
+        "timeline": {
+          "title": "URUTAN KENANGAN",
+          "intro": "Susun dari yang paling dulu sampai yang paling akhir.",
+          "hint": "Ketuk dua kartu untuk menukar. Petunjuk: rumah dulu, surat terakhir.",
+          "solved": "URUTANNYA BENAR.",
+          "items": {
+            "t1": "Rumah baru dicat",
+            "t2": "Main di kampung",
+            "t3": "Tersesat di pasar malam",
+            "t4": "Kelas 6B",
+            "t5": "Surat dari Mbah"
+          }
+        },
+        "box": {
+          "title": "KOTAK KAYU",
+          "intro": "Kunci empat angka.",
+          "hint": "Jam di ruang tamu berhenti di jam berapa?",
+          "solved": "KLIK."
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "LAMPU TERAS MASIH MENYALA.\nRUMAHNYA MASIH MENUNGGU.",
+          "title": "AKHIR EPISODE 04",
+          "sub": "Fragmennya diarsipkan: MENUNGGU. Episode 05 sudah terbuka."
+        }
+      }
+    },
+    "ep05": {
+      "places": {
+        "festival": "PASAR\nMALAM"
+      },
+      "world": {
+        "sign_gate": "PASAR MALAM — MERIAH!",
+        "sign_loket": "LOKET",
+        "sign_lost": "DICARI!\nANAK HILANG",
+        "sign_map": "PETA\nPASAR MALAM",
+        "sign_sate": "SATE MADURA",
+        "sign_kerak": "KERAK TELOR",
+        "sign_toys": "MAINAN",
+        "sign_arum": "ARUM MANIS",
+        "sign_bakso": "BAKSO",
+        "sign_es": "ES DOGER",
+        "sign_martabak": "MARTABAK",
+        "sign_jagung": "JAGUNG BAKAR",
+        "sign_ring": "LEMPAR GELANG",
+        "sign_target": "TEMBAK SASARAN",
+        "sign_balloon": "PECAH BALON",
+        "sign_pond": "KOLAM PANCING",
+        "sign_stage": "PANGGUNG HIBURAN"
+      },
+      "stages": {
+        "gate": "LEVEL 01 — GERBANG PASAR MALAM",
+        "booths": "LEVEL 02 — STAN PERMAINAN",
+        "pond": "LEVEL 03 — KOLAM PANCING",
+        "midnight": "LEVEL 04 — PERTUNJUKAN TENGAH MALAM"
+      },
+      "objectives": {
+        "get_map": "Lihat peta pasar malam (dekat gerbang)",
+        "tokens": "Kumpulkan token pasar malam",
+        "open_booths": "Tunjukkan tokennya ke Pak Jaga di stan permainan",
+        "booths": "Menangkan tiga stan permainan",
+        "fishing": "Main di kolam pancing",
+        "go_stage": "Pergi ke panggung, ngobrol sama pembawa acara",
+        "bedug": "Menangkan lomba tabuh bedug",
+        "clues": "Cari petunjuk di sekitar panggung",
+        "night": "Susun kembali malam itu"
+      },
+      "items": {
+        "map": {
+          "name": "Peta Pasar Malam",
+          "desc": "Peta yang digambar tangan. Panggungnya dilingkari merah."
+        },
+        "tokens": {
+          "name": "Token",
+          "desc": "Koin kuningan bertulisan PM."
+        },
+        "trophy": {
+          "name": "Piala",
+          "desc": "Piala plastik lomba tabuh bedug."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMEN DITERIMA: PASAR MALAM.",
+          "KATEGORI: TERSESAT.",
+          "",
+          "PEMILIK: KARYAWAN 014.",
+          "",
+          "JAM BUKA: SELAMANYA."
+        ]
+      },
+      "narration": {
+        "midnight": [
+          "Tengah malam. Musiknya pelan, lampunya makin terang.",
+          "Semua orang berkumpul di depan panggung, kayak lagi nungguin sesuatu."
+        ]
+      },
+      "notes": {
+        "loket": "Loket tiket. Jam di dalamnya nggak punya jarum.",
+        "booth_closed": "Stannya belum buka. Kumpulkan token dulu.",
+        "pond": "Ikan-ikan berenang memutar. Ada satu yang berkilau emas.",
+        "stage": "Panggung hiburan. Lampunya berkedip.",
+        "balloon_cart": "Balon-balon warna-warni. Satu terlepas dan terbang lurus ke atas.",
+        "sandal": "Sepasang sandal kecil.",
+        "lantern": "Lampion yang berayun.",
+        "ticket": "Selembar karcis."
+      },
+      "documents": {
+        "map": {
+          "title": "PETA PASAR MALAM",
+          "body": [
+            "GERBANG ↑ → jalan utama, warung di kiri-kanan",
+            "BARAT: stan permainan (lempar gelang, tembak sasaran, pecah balon)",
+            "TIMUR: kolam pancing · bianglala · komedi putar",
+            "UTARA: PANGGUNG — pertunjukan tengah malam",
+            "",
+            "Ada token tersebar di seluruh pasar malam. Kumpulkan lima!"
+          ],
+          "stamp": null
+        },
+        "poster": {
+          "title": "DICARI: ANAK HILANG",
+          "body": [
+            "Anak laki-laki, ±7 tahun.",
+            "Kaos toska, celana pendek hijau, tas cokelat.",
+            "Terakhir terlihat dekat komedi putar.",
+            "Hubungi panggung hiburan.",
+            "",
+            "Fotonya kabur. Tapi kaosnya… sama kayak kaosmu."
+          ],
+          "stamp": null
+        },
+        "clue_sandal": {
+          "title": "SANDAL KECIL",
+          "body": [
+            "Sandal jepit anak, tali kirinya putus.",
+            "Di telapaknya ditulis pakai spidol: \"B.\""
+          ],
+          "stamp": null
+        },
+        "clue_lantern": {
+          "title": "LAMPION",
+          "body": [
+            "Di lampion ini ada kertas terselip:",
+            "\"Kalau terpisah, tunggu di depan panggung. — Mbah\""
+          ],
+          "stamp": null
+        },
+        "clue_ticket": {
+          "title": "KARCIS",
+          "body": [
+            "Karcis komedi putar, dirobek setengah.",
+            "Di baliknya: \"1 dewasa, 1 anak.\""
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "night": {
+          "title": "MALAM ITU",
+          "intro": "Susun kembali apa yang terjadi malam itu, dari awal sampai akhir.",
+          "hint": "Ketuk dua kartu untuk menukar.",
+          "solved": "KAMU INGAT MALAM ITU.",
+          "items": {
+            "n1": "Datang bareng Mbah",
+            "n2": "Beli lima token",
+            "n3": "Naik komedi putar",
+            "n4": "Terpisah di kerumunan",
+            "n5": "Pengumuman di panggung"
+          }
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "LAMPU-LAMPU PASAR MALAM PADAM SATU PER SATU.\nMBAH MENGGANDENG TANGANMU.",
+          "title": "AKHIR EPISODE 05",
+          "sub": "Fragmennya diarsipkan: TERSESAT. Kenangan Terakhir sudah terbuka."
+        }
+      }
+    },
+    "ep06": {
+      "places": {
+        "archive2": "ARSIP —\nSAYAP BARAT",
+        "origin": "MIMPI\nASAL",
+        "dawn": "FAJAR"
+      },
+      "world": {
+        "sign_014": "014",
+        "screen_final": [
+          "ARSIP: SAYAP BARAT",
+          "PEMILIK SEMUA BERKAS:",
+          "KARYAWAN 014",
+          "STATUS: ...",
+          "> _"
+        ],
+        "sign_school": "SD NEGERI 014",
+        "sign_jajan": "JAJAN MBAH SUM"
+      },
+      "stages": {
+        "archive": "LEVEL 01 — KEMBALI KE ARSIP",
+        "board": "LEVEL 02 — KONEKSI KENANGAN",
+        "origin": "LEVEL 03 — MIMPI ASAL",
+        "dawn": "LEVEL 04 — KENANGAN TERAKHIR"
+      },
+      "objectives": {
+        "records": "Baca berkas-berkas di sayap barat",
+        "door": "Buka pintu 014",
+        "board": "Hubungkan kenangan di Papan Kenangan",
+        "fragments": "Temukan empat serpihan",
+        "life": "Bicara dengan anak kecil di tengah mimpi",
+        "portal": "Masuk ke cahaya",
+        "talk_mbah": "Duduk bersama Mbah",
+        "choose": "Pilih"
+      },
+      "items": {
+        "file014": {
+          "name": "Berkas 014",
+          "desc": "Berkasmu sendiri."
+        }
+      },
+      "crt": {
+        "intro": [
+          "SELAMAT DATANG KEMBALI, KARYAWAN 014.",
+          "",
+          "SHIFT KE-∞ DIMULAI.",
+          "",
+          "CATATAN: SAYAP BARAT TIDAK LAGI TERKUNCI."
+        ],
+        "dream_in": [
+          "TIDAK ADA FRAGMEN.",
+          "TIDAK ADA KATEGORI.",
+          "",
+          "HANYA KAMU."
+        ]
+      },
+      "narration": {
+        "door_014": [
+          "Di balik pintu 014 cuma ada sebuah ruangan kecil dan satu foto melayang.",
+          "Dan papan gabus penuh kenangan — kenanganmu."
+        ],
+        "board_in": [
+          "Papan Kenangan. Semua yang kamu kumpulkan ada di sini, ditusuk paku payung.",
+          "Tinggal benang merahnya yang belum ada."
+        ],
+        "board_done": [
+          "Benang-benangnya bertemu di satu titik di tengah papan.",
+          "Di situ tertempel kartu ID kosong. Nomor 014.",
+          "Lantai di bawahmu berubah jadi rumput."
+        ],
+        "f_gaco": [
+          "Gaco. Lemparan pertamamu selalu kejauhan."
+        ],
+        "f_chalk": [
+          "Papan tulis. Bu Ratna selalu bilang tulisanmu kayak cakar ayam."
+        ],
+        "f_radio": [
+          "Radio Mbah. Keroncong pagi."
+        ],
+        "f_horse": [
+          "Kuda komedi putar. Kamu selalu milih yang warna kuning."
+        ],
+        "frags_done": [
+          "Keempat serpihan berputar pelan di sekitarmu, lalu menghilang ke arah tengah mimpi.",
+          "Anak kecil di bale-bale menunggumu."
+        ],
+        "portal": [
+          "Cahayanya hangat, kayak matahari pagi lewat jendela kamar.",
+          "Kamu melangkah masuk."
+        ],
+        "dawn": [
+          "Fajar di gang yang kamu kenal.",
+          "Mbah Sum duduk di bale-bale, menyisihkan dua gelas teh.",
+          "Satu buat kamu."
+        ]
+      },
+      "notes": {
+        "door_locked": "Terkunci. Ada tiga lubang kunci kecil — satu untuk setiap berkas.",
+        "door_open": "Pintu 014 terbuka.",
+        "board_before": "Papan gabus. Masih kosong.",
+        "board_after": "Benang merahnya sudah tersambung semua.",
+        "bale": "Bale-bale Mbah. Hangat kena matahari pagi."
+      },
+      "documents": {
+        "record_1": {
+          "title": "BERKAS 014-A: PENERIMAAN",
+          "body": [
+            "Nama: (dikosongkan atas permintaan karyawan)",
+            "Asal: sebuah gang, kota kecil",
+            "Alasan masuk: \"Biar nggak usah merasakannya.\"",
+            "Tugas: mengarsipkan kenangan sendiri, satu per satu, sampai semuanya jadi milik orang lain."
+          ],
+          "stamp": "RAHASIA"
+        },
+        "record_2": {
+          "title": "BERKAS 014-B: CATATAN ATASAN",
+          "body": [
+            "Karyawan 014 sangat rajin.",
+            "Setiap kali sebuah kenangan mulai terasa, dia mengarsipkannya sebelum sempat sedih.",
+            "Rekomendasi: lanjutkan shift. Jangan biarkan dia membaca berkasnya sendiri."
+          ],
+          "stamp": "INTERNAL"
+        },
+        "record_3": {
+          "title": "BERKAS 014-C: KEJADIAN",
+          "body": [
+            "Tanggal: hari Kamis.",
+            "Telepon dari kampung: \"Mbah Sum sudah nggak ada.\"",
+            "Karyawan 014 tidak pulang. Ada tenggat kerja.",
+            "Malam itu Departemen Mimpi dibuka."
+          ],
+          "stamp": "DIARSIPKAN"
+        }
+      },
+      "puzzles": {
+        "board": {
+          "title": "PAPAN KENANGAN",
+          "intro": "Pilih satu kenangan di kiri, lalu pasangannya di kanan. Hubungkan semuanya.",
+          "solved": "SEMUA BENANG TERHUBUNG.",
+          "no": "Dua kenangan itu nggak saling terhubung.",
+          "rel": {
+            "number": "NOMOR 14",
+            "child": "ANAK YANG SAMA",
+            "initial": "INISIAL B.",
+            "waiting": "MBAH MENUNGGU",
+            "kept": "YANG KAMU SIMPAN"
+          },
+          "ok": {
+            "number": "Karyawan 014. Nomor absen 14.",
+            "child": "Anak di foto Mbah dan anak di album — orang yang sama.",
+            "initial": "\"B.\" di buku tulis, \"B.\" di kusen pintu.",
+            "waiting": "\"Jangan lupa pulang.\" \"Ditunggu Mbahnya di depan panggung.\"",
+            "kept": "Kartu ID yang kosong, dan gaco yang selalu ada di sakumu."
+          }
+        },
+        "life": {
+          "title": "SEBUAH HIDUP",
+          "intro": "Anak itu menyerahkan lima kartu. \"Urutin, ya. Dari yang paling dulu.\"",
+          "hint": "Ketuk dua kartu untuk menukar.",
+          "solved": "BEGITULAH URUTANNYA.",
+          "items": {
+            "k1": "Gang dan Mbah",
+            "k2": "Kelas 6B",
+            "k3": "Pasar malam",
+            "k4": "Surat dari Mbah",
+            "k5": "Kartu ID 014"
+          }
+        }
+      },
+      "choices": {
+        "final": {
+          "title": "APA YANG AKAN KAMU LAKUKAN DENGAN KENANGAN INI?",
+          "archive": "ARSIPKAN",
+          "archive_sub": "Kembali bekerja. Semua ini jadi milik orang lain. Tidak ada lagi yang sakit.",
+          "home": "BAWA PULANG",
+          "home_sub": "Ingat semuanya. Rasakan semuanya. Bangun."
+        }
+      },
+      "endings": {
+        "archive": {
+          "lines": "KENANGAN DIARSIPKAN.\nMEJAMU RAPI. JAMNYA NUNJUKIN 9:14.\nSEMUA ORANG DI SINI RAMAH BANGET.",
+          "title": "SHIFT KE-∞",
+          "sub": "Karyawan 014 kembali bekerja. Di laci mejanya ada satu biji congklak yang nggak pernah dia ingat dari mana."
+        },
+        "home": {
+          "lines": "KAMU BANGUN.\nDI LUAR, AYAM TETANGGA BERKOKOK KECEPETAN.\nHARI INI HARI KAMIS.",
+          "title": "PULANG",
+          "sub": "Bima naik kereta pagi ke kampung. Di bale-bale, ada dua gelas teh — satu untuknya."
         }
       }
     }

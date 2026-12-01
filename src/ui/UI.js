@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { MEMORY_ART } from './memoryArt.js';
+import { MEMORIES, ACHIEVEMENTS, getMemory } from '../data/memories.js';
 import { ICONS } from './icons.js';
 import { thumb } from './thumbs.js';
 import { t, tr, has, getLang, setLang, LANGUAGES } from '../i18n/i18n.js';
@@ -100,6 +102,55 @@ export class UI {
   }
   objectiveDone(text) { if (text) this.toast(`<b>✓</b> ${esc(text.replace(/\s*\(.*\)$/, ''))}`, 'done'); }
   itemToast(item) { if (item) this.toast(`<span class="ti">${ICONS[item.icon] || ''}</span> ${esc(t('hud.received'))} <b>${esc(item.name)}</b>`, 'item'); }
+
+  memoryToast(id) {
+    const m = getMemory(id); if (!m) return;
+    this.toast(`<span class="ti mem">${MEMORY_ART[m.art] || ''}</span> ${esc(t('memories.new'))} <b>${esc(t(`memories.${id}.title`))}</b>`, 'item memory');
+  }
+  achievementToast(id) {
+    const a = ACHIEVEMENTS.find((x) => x.id === id); if (!a) return;
+    this.toast(`<span class="ti mem">${MEMORY_ART[a.icon] || ''}</span> ${esc(t('achievements.unlocked'))} <b>${esc(t(`achievements.${id}.title`))}</b>`, 'done achievement');
+  }
+
+  /** Memory Archive + achievements screen (main menu & pause menu). */
+  archive() {
+    const g = this.game;
+    let tab = 'memories', sel = null;
+    const html = () => {
+      const P = g.progress;
+      const eps = EPISODES.map((e) => e.id);
+      const mems = MEMORIES.filter((m) => eps.includes(m.episode));
+      const got = mems.filter((m) => P.hasMemory(m.id)).length;
+      const ach = ACHIEVEMENTS.filter((a) => P.hasAchievement(a.id)).length;
+      let body = '';
+      if (tab === 'memories') {
+        body = `<div class="arc-grid">${eps.map((ep) => {
+          const list = mems.filter((m) => m.episode === ep);
+          if (!list.length) return '';
+          return `<div class="arc-ep"><div class="arc-eph">${esc(t(`episodes.${ep}.short`))} · ${esc(t(`episodes.${ep}.title`))}</div><div class="arc-row">${list.map((m) => {
+            const has = P.hasMemory(m.id);
+            return `<button class="arc-card ${has ? '' : 'locked'} ${sel === m.id ? 'sel' : ''}" data-nav data-m="${m.id}">${has ? MEMORY_ART[m.art] : MEMORY_ART.locked}<span>${esc(has ? t(`memories.${m.id}.title`) : '???')}</span></button>`;
+          }).join('')}</div></div>`;
+        }).join('')}</div>
+        <div class="arc-detail">${sel && P.hasMemory(sel) ? `<b>${esc(t(`memories.${sel}.title`))}</b><small>${esc(t(`memories.kinds.${getMemory(sel).kind}`))}</small><p>${esc(t(`memories.${sel}.desc`))}</p>` : `<p class="dim">${esc(t('memories.pick'))}</p>`}</div>`;
+      } else {
+        body = `<div class="arc-ach">${ACHIEVEMENTS.map((a) => {
+          const has = P.hasAchievement(a.id);
+          return `<div class="arc-a ${has ? '' : 'locked'}">${has ? MEMORY_ART[a.icon] : MEMORY_ART.locked}<div><b>${esc(t(`achievements.${a.id}.title`))}</b><small>${esc(t(`achievements.${a.id}.desc`))}</small></div></div>`;
+        }).join('')}</div>`;
+      }
+      return `<div class="panel wide arc"><div class="panel-h">${esc(t('memories.title'))}</div>
+        <div class="arc-tabs"><button class="ebtn ${tab === 'memories' ? 'primary' : ''}" data-nav data-tab="memories">${esc(t('memories.tab'))} ${got}/${mems.length}</button><button class="ebtn ${tab === 'ach' ? 'primary' : ''}" data-nav data-tab="ach">${esc(t('achievements.tab'))} ${ach}/${ACHIEVEMENTS.length}</button></div>
+        ${body}
+        <button class="btn" data-nav data-a="back">${esc(t('common.back'))}</button></div>`;
+    };
+    return this._menu('sub-menu', html, (el, finish, m) => {
+      m.onBack = () => finish();
+      el.querySelector('[data-a]').addEventListener('click', () => finish());
+      el.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; sel = null; m.rerender(); }));
+      el.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { sel = b.dataset.m; this.game.audio.play('blip'); m.rerender(); el.querySelector(`[data-m="${sel}"]`)?.focus(); }));
+    });
+  }
 
   toast(html, kind = '') {
     const el = document.createElement('div');
@@ -437,6 +488,8 @@ export class UI {
         <button class="mbtn" data-nav data-a="continue" ${hasSave ? '' : 'disabled'}>${esc(t('menu.continue'))}${lastLabel ? `<small>${esc(lastLabel)}</small>` : ''}</button>
         <button class="mbtn" data-nav data-a="new">${esc(t('menu.newGame'))}</button>
         <button class="mbtn" data-nav data-a="episodes">${esc(t('menu.selectEpisode'))}</button>
+        <button class="mbtn" data-nav data-a="freeplay">${esc(t('menu.freePlay'))}</button>
+        <button class="mbtn" data-nav data-a="archive">${esc(t('memories.title'))}</button>
         <button class="mbtn" data-nav data-a="settings">${esc(t('menu.settings'))}</button>
         <button class="mbtn" data-nav data-a="language">${esc(t('menu.language'))} <small class="inline">${esc(LANGUAGES.find((l) => l.id === getLang())?.label || '')}</small></button>
         ${g.devEnabled ? `<button class="mbtn dev" data-nav data-a="dev">${esc(t('dev.openPanel'))}</button>` : ''}
@@ -486,13 +539,13 @@ export class UI {
               const p = s.episodeProgress(e.id);
               return `<button class="es-ep ${i === epIdx ? 'sel' : ''} ${open ? '' : 'locked'}" data-nav data-ep="${i}" style="--accent:${e.accent}">
                 <span class="es-thumb">${thumb(e.thumb)}</span>
-                <span class="es-ep-txt"><small>${esc(t('select.episode'))} ${String(e.number).padStart(2, '0')}</small><b>${esc(t(`episodes.${e.id}.title`))}</b>
+                <span class="es-ep-txt"><small>${e.finale ? esc(t('select.finale')) : `${esc(t('select.episode'))} ${String(e.number).padStart(2, '0')}`}</small><b>${esc(t(`episodes.${e.id}.title`))}</b>
                 <span class="es-bar"><i style="width:${p.ratio * 100}%"></i></span><em>${open ? esc(t('select.progress', { done: p.done, total: p.total })) : `${ICONS.lock} ${esc(t('select.locked'))}`}</em></span>
               </button>`;
             }).join('')}
           </div>
           <div class="es-detail" style="--accent:${ep.accent}">
-            <div class="es-hero">${thumb(lvl.thumb || ep.thumb)}<div class="es-hero-tag">${esc(t('select.episode'))} ${String(ep.number).padStart(2, '0')}</div></div>
+            <div class="es-hero">${thumb(lvl.thumb || ep.thumb)}<div class="es-hero-tag">${ep.finale ? esc(t('select.finale')) : `${esc(t('select.episode'))} ${String(ep.number).padStart(2, '0')}`}</div></div>
             <div class="es-info">
               <h3>${esc(t(`episodes.${ep.id}.title`))}</h3>
               <p>${esc(t(`episodes.${ep.id}.desc`))}</p>
@@ -511,6 +564,7 @@ export class UI {
                 </button>`;
               }).join('')}
             </div>
+            ${(() => { const acts = lvl.activities || (lvl.minigame ? [lvl.minigame] : []); if (!acts.length) return ''; const open = (canPlay(ep, lvl) && epOpen) || g.devEnabled; return `<div class="es-acts"><span>${esc(t('select.playDirect'))}</span>${acts.map((id) => `<button class="ebtn small" data-nav data-mg="${id}" ${open ? '' : 'disabled'}>${ICONS.play} ${esc(t(`minigames.${id}.name`))}</button>`).join('')}</div>`; })()}
             <div class="es-actions">
               <button class="ebtn primary" data-nav data-act="play" ${(canPlay(ep, lvl) && epOpen) || g.devEnabled ? '' : 'disabled'}>${ICONS.play} ${esc(t('select.play'))} <small>${esc(t(`episodes.${ep.id}.levels.${lvl.id}.title`))}</small></button>
               ${run && epOpen ? `<button class="ebtn" data-nav data-act="resume">${esc(t('select.resume'))} <small>${esc(t(`episodes.${ep.id}.levels.${run.level}.title`))}</small></button>` : ''}
@@ -536,6 +590,29 @@ export class UI {
       el.querySelector('[data-act="resume"]')?.addEventListener('click', () => finish({ episode: ep.id, resume: true }));
       el.querySelector('[data-act="test"]')?.addEventListener('click', () => finish({ episode: ep.id, level: lvl.id, test: true, minigame: lvl.minigame }));
       el.querySelector('[data-act="back"]').addEventListener('click', () => finish(null));
+      el.querySelectorAll('[data-mg]').forEach((b) => b.addEventListener('click', () => finish({ episode: ep.id, level: lvl.id, free: true, minigame: b.dataset.mg })));
+    });
+  }
+
+  /** Free Play: every mini-game, grouped by episode. Resolves an id or null. */
+  freePlay() {
+    const g = this.game;
+    const html = () => `<div class="panel wide arc"><div class="panel-h">${esc(t('menu.freePlay'))}</div>
+      <p class="panel-note">${esc(t('select.freeNote'))}</p>
+      <div class="arc-grid">${EPISODES.map((e) => {
+        const ids = Object.values(MINIGAMES).filter((d) => d.host.episode === e.id).map((d) => d.id);
+        if (!ids.length) return '';
+        return `<div class="arc-ep"><div class="arc-eph">${esc(t(`episodes.${e.id}.short`))} · ${esc(t(`episodes.${e.id}.title`))}</div><div class="arc-row">${ids.map((id) => {
+          const ok = g.minigameUnlocked(id);
+          const rec = g.progress.data.minigames?.[id];
+          return `<button class="arc-card fp ${ok ? '' : 'locked'}" data-nav data-id="${id}" ${ok ? '' : 'disabled'}>${ok ? (MEMORY_ART[ACHIEVEMENTS.find((a) => a.minigame === id)?.icon] || MEMORY_ART.token) : MEMORY_ART.locked}<span>${esc(t(`minigames.${id}.name`))}</span>${rec ? `<small>${esc(t('select.record', { won: rec.won, played: rec.played }))}</small>` : ''}</button>`;
+        }).join('')}</div></div>`;
+      }).join('')}</div>
+      <button class="btn" data-nav data-a="back">${esc(t('common.back'))}</button></div>`;
+    return this._menu('sub-menu', html, (el, finish, m) => {
+      m.onBack = () => finish(null);
+      el.querySelector('[data-a]').addEventListener('click', () => finish(null));
+      el.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => finish(b.dataset.id)));
     });
   }
 
@@ -544,6 +621,7 @@ export class UI {
     const html = () => `<div class="panel"><div class="panel-h">${esc(t('pause.title'))}</div>
       <button class="mbtn" data-nav data-a="resume">${esc(t('pause.resume'))}</button>
       <button class="mbtn" data-nav data-a="inventory">${esc(t('pause.caseFile'))}</button>
+      <button class="mbtn" data-nav data-a="archive">${esc(t('memories.title'))}</button>
       <button class="mbtn" data-nav data-a="settings">${esc(t('menu.settings'))}</button>
       <button class="mbtn" data-nav data-a="language">${esc(t('menu.language'))}</button>
       <button class="mbtn" data-nav data-a="controls">${esc(t('pause.controls'))}</button>
@@ -752,6 +830,34 @@ export class UI {
     el.querySelector('.mg-pause').addEventListener('click', (e) => { e.stopPropagation(); this.game.minigame?.pause(); });
     this.mgLayer.appendChild(el);
     return el;
+  }
+
+  /** Big two-option choice (finale). Resolves the option id. */
+  choice(title, options) {
+    const html = () => `<div class="panel choice-panel"><div class="panel-h">${esc(title)}</div>
+      ${options.map((o) => `<button class="mbtn choice" data-nav data-o="${o.id}">${esc(o.label)}${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</button>`).join('')}</div>`;
+    return this._menu('sub-menu', html, (el, finish, m) => {
+      m.onBack = () => {};
+      el.querySelectorAll('[data-o]').forEach((b) => b.addEventListener('click', () => finish(b.dataset.o)));
+    });
+  }
+
+  /** Post-game summary after the finale. */
+  summaryScreen(s) {
+    const row = (k, v) => `<div class="sum-row"><span>${esc(t(`summary.${k}`))}</span><b>${esc(v)}</b></div>`;
+    const html = () => `<div class="panel summary-panel"><div class="panel-h">${esc(t('summary.title'))}</div>
+      <div class="sum-end">${esc(t(`summary.ending_${s.ending}`))}</div>
+      ${row('memories', `${s.memories[0]} / ${s.memories[1]}`)}
+      ${row('achievements', `${s.achievements[0]} / ${s.achievements[1]}`)}
+      ${row('minigames', `${s.minigames[0]} / ${s.minigames[1]}`)}
+      ${row('endings', `${s.endings} / 2`)}
+      ${row('time', t('summary.minutes', { n: s.time }))}
+      <p class="sum-thanks">${esc(t('summary.thanks'))}</p>
+      <button class="btn" data-nav data-a="ok">${esc(t('menu.returnToMenu'))}</button></div>`;
+    return this._menu('sub-menu', html, (el, finish, m) => {
+      m.onBack = () => finish();
+      el.querySelector('[data-a]').addEventListener('click', () => finish());
+    });
   }
 
   async endScreen(ending) {

@@ -31,7 +31,8 @@
           "label": "Mode",
           "solo": "Solo",
           "duo": "Versus",
-          "team": "Team 2v2"
+          "team": "Team 2v2",
+          "tutorial": "Tutorial"
         },
         "difficulty": {
           "label": "Difficulty",
@@ -98,6 +99,17 @@
         "box": "Boxes cleared: {box} / {total}",
         "throws": "Throws: {n}",
         "hops": "Hops: {n}"
+      },
+      "tut": {
+        "title": "TUTORIAL",
+        "aim": "The arrow on the meter swings left and right. Press ✕ when it's in the green zone — that's the direction of your throw.",
+        "power": "Now power. Stop the meter in the green zone so the gaco lands in the target box.",
+        "one": "Single box: hop on ONE FOOT (✕) when the marker is in the zone.",
+        "two": "Paired boxes: land on TWO FEET (○) when the marker is in the zone.",
+        "long": "A long hop over the gaco's box — wait until the marker is in the zone.",
+        "pickup": "Keep your balance with ◀ ▶ so the marker stays centred until you pick the gaco up.",
+        "over": "Nice! You know the basics of Taplak Gunung.",
+        "retry": "That's okay, try again. You don't lose lives in the tutorial."
       }
     },
     "congklak": {
@@ -399,6 +411,339 @@
       "summary": "Best run: {n} (target {target})",
       "winLine": "Sari counts out loud until her voice cracks.",
       "loseLine": "The rope snags on your sandal."
+    },
+    "ularnaga": {
+      "name": "ULAR NAGA",
+      "desc": "The long dragon snake! Be the tail that slips past the gate, then take a turn as the gate.",
+      "rules": [
+        "1. Two kids are the GATE. Everyone else is the SNAKE, hands on the shoulders in front, walking a loop through the gate while singing.",
+        "2. When the song ends, the gate drops. Whoever is under it is caught.",
+        "3. As the TAIL: press ✕ on every beat to keep your grip. Use ◀ ▶ to hang back or close up so you aren't under the gate when the song ends.",
+        "4. In the last round you are the GATE: press ✕ to drop your arms and catch someone.",
+        "5. 3 rounds — win 2."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "song": [
+        "The dragon snake is longer than long",
+        "Winding and winding, this way and that",
+        "Looking for something tasty to eat",
+        "Here is the one at the very back!"
+      ],
+      "lastLine": "…HERE IS THE ONE AT THE BACK!",
+      "introTail": "Round {n}: you're the tail. Follow the beat!",
+      "introGate": "Round {n}: you're the gate!",
+      "letGo": "You let go!",
+      "caughtYou": "The gate caught you!",
+      "caughtOther": "{name} was caught.",
+      "caughtNone": "Nobody was caught.",
+      "gateGot": "You caught {name}!",
+      "gateMiss": "Your gate dropped on nobody.",
+      "roundWin": "Round won!",
+      "roundLose": "Round lost.",
+      "roleTail": "Snake tail",
+      "roleGate": "Gate",
+      "roundsChip": "Round {n}/{total}",
+      "promptTail": "{key} on every beat · ◀ hang back · ▶ close up",
+      "promptGate": "Wait for someone underneath, then {key}!",
+      "btn": {
+        "back": "HOLD",
+        "close": "CLOSE",
+        "step": "BEAT",
+        "drop": "DROP!"
+      },
+      "summary": "Rounds: won {w} — lost {l}",
+      "summaryBeats": "Beats hit: {hits} · missed: {misses}",
+      "winLine": "You slipped through to the last song.",
+      "loseLine": "The gate came down right on you."
+    },
+    "abc": {
+      "name": "ABC LIMA DASAR",
+      "desc": "Show fingers, count the letter, write words fast. Words are checked offline.",
+      "rules": [
+        "1. Everyone chants \"A-B-C lima dasar!\" and shows 0–5 fingers.",
+        "2. Count all the fingers from A: 1 = A, 2 = B, and so on.",
+        "3. Write one word per category starting with that letter (Animals, Food, Cities, Objects, Names).",
+        "4. Valid and only you wrote it: 10 points. Valid but someone else wrote it too: 5. Wrong letter / not in the word list / blank: 0.",
+        "5. Highest score after all rounds wins."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "rivals": {
+          "label": "Opponents",
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "categories": {
+          "label": "Categories",
+          "3": "3",
+          "5": "5"
+        },
+        "time": {
+          "label": "Time limit",
+          "0": "None",
+          "45": "45 s",
+          "90": "90 s"
+        },
+        "rounds": {
+          "label": "Rounds",
+          "1": "1 round",
+          "3": "3 rounds"
+        }
+      },
+      "roundN": "ROUND {n} OF {total}",
+      "chant": "A — B — C — LIMA DASAR!",
+      "pickFingers": "How many fingers do you show?",
+      "counting": "Counting:",
+      "cats": {
+        "hewan": "Animal",
+        "makanan": "Food",
+        "kota": "City",
+        "benda": "Object",
+        "nama": "Name"
+      },
+      "btn": {
+        "done": "DONE",
+        "next": "NEXT ROUND",
+        "finish": "SEE RESULTS"
+      },
+      "results": "Round results",
+      "total": "Total",
+      "legend": "Green 10 · yellow 5 (same as someone else) · red 0",
+      "pts": "{n} pts",
+      "summaryLine": "{name}: {n} pts",
+      "winLine": "Mrs Ratna writes your name on the board: TOP OF THE CLASS.",
+      "loseLine": "Dimas wins by a hair. He grins."
+    },
+    "bentengan": {
+      "name": "BENTENGAN",
+      "desc": "Capture the enemy base! Whoever touched their base last is strongest.",
+      "rules": [
+        "1. Two teams, each with a base (a tree).",
+        "2. Power = how recently you touched your own base. When rivals meet, the one who touched base more recently catches the other.",
+        "3. Caught players become prisoners by the enemy base. Touch a captured teammate to free them.",
+        "4. Touch the enemy base without being caught = your team wins.",
+        "5. Time up: the team holding more prisoners wins. The ring at your feet shows your power."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "rivals": {
+          "label": "Opponents",
+          "2": "2",
+          "3": "3"
+        },
+        "time": {
+          "label": "Time",
+          "90": "90 s",
+          "150": "150 s",
+          "240": "240 s"
+        }
+      },
+      "start": "Bentengan starts! Our base is the green tree.",
+      "freed": "{name} is free!",
+      "caught": "{name} was caught!",
+      "caughtYou": "You were caught! Wait for a teammate.",
+      "baseWin": "{name} captured the enemy base!",
+      "baseLose": "{name} captured our base!",
+      "allWin": "Every rival caught!",
+      "allLose": "Our whole team was caught.",
+      "timeUp": "Time's up!",
+      "prompt": "Move freely · touch your base to recharge",
+      "summary": "Prisoners: us {a} — them {b}",
+      "winLine": "You cheer under the rival tree.",
+      "loseLine": "The bell rings before you can strike back."
+    },
+    "ringtoss": {
+      "name": "RING TOSS",
+      "desc": "Toss rings onto bottle necks. The back row scores most.",
+      "rules": [
+        "1. The aim swings left and right (or steer with ◀ ▶). Press ✕ to lock.",
+        "2. Stop the power meter: stronger goes further.",
+        "3. A ring over a bottle neck scores: front row 1, middle 2, back 3.",
+        "4. 8 rings. Reach the target score to win."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "winLine": "The ring clinks onto the neck.",
+      "loseLine": "The ring bounces off."
+    },
+    "target": {
+      "name": "TARGET CHALLENGE",
+      "desc": "Tin targets slide on three rails. Aim and fire the cork gun.",
+      "rules": [
+        "1. Move the crosshair with the stick / drag, or tap the screen directly.",
+        "2. Press ✕ or tap to shoot.",
+        "3. Targets speed up every few hits.",
+        "4. 40 seconds. Reach the target to win."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "winLine": "The last tin topples.",
+      "loseLine": "Out of corks."
+    },
+    "balloon": {
+      "name": "BALLOON POP",
+      "desc": "Balloons drift up. Throw darts before they escape.",
+      "rules": [
+        "1. Tap a balloon (or aim + ✕) to throw a dart.",
+        "2. Darts take a moment to arrive — aim a little above.",
+        "3. 40 seconds. Pop enough balloons to win."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "winLine": "Pop! Pop! Pop!",
+      "loseLine": "The balloons escape into the night sky."
+    },
+    "booth": {
+      "ringtoss": {
+        "name": "RING TOSS",
+        "intro": "Toss the rings onto the bottles!",
+        "hit": "Ringer! +{n}",
+        "miss": "Missed.",
+        "promptAim": "AIM — {key} to lock",
+        "promptPower": "POWER — {key} to throw"
+      },
+      "target": {
+        "name": "TARGET CHALLENGE",
+        "intro": "Hit as many as you can!",
+        "prompt": "Aim & {key} / tap to shoot"
+      },
+      "balloon": {
+        "name": "BALLOON POP",
+        "intro": "Pop the balloons!",
+        "prompt": "Tap a balloon / aim & {key}"
+      },
+      "btn": {
+        "lock": "LOCK",
+        "throw": "THROW"
+      },
+      "scoreChip": "{n}/{need} pts",
+      "ringsLeft": "{n} rings",
+      "winMsg": "PRIZE WON!",
+      "loseMsg": "No prize yet…",
+      "summary": "Score {n} of {need} · {shots} shots",
+      "name": "NIGHT MARKET"
+    },
+    "fishing": {
+      "name": "FISHING POND",
+      "desc": "Pick a bait, cast, strike on time, then reel in gently.",
+      "rules": [
+        "1. Pick a bait: worm, bread or pellets. Each fish has favourites.",
+        "2. Stop the power meter to cast the float.",
+        "3. Wait. The float nibbles first — strike (✕) when it goes under!",
+        "4. Hold ✕ to reel. Keep line tension in the green zone: too tight snaps the line, too slack loses the fish.",
+        "5. Rare fish are worth more. Reach the target before time runs out."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "bait": {
+        "cacing": "WORM",
+        "roti": "BREAD",
+        "pelet": "PELLETS"
+      },
+      "fish": {
+        "mas": "Carp",
+        "nila": "Tilapia",
+        "lele": "Catfish",
+        "koi": "Koi",
+        "emas": "Golden carp"
+      },
+      "btn": {
+        "cast": "CAST",
+        "strike": "STRIKE",
+        "reel": "REEL"
+      },
+      "promptBait": "Choose a bait",
+      "promptCast": "POWER — {key} to cast",
+      "promptWait": "Wait for the float to go under…",
+      "promptBite": "NOW! {key}!",
+      "promptReel": "Hold {key} to reel · stay in the green",
+      "bite": "Bite!",
+      "early": "Too early! The fish fled.",
+      "slow": "Too slow… the bait is gone.",
+      "snap": "The line snapped!",
+      "slip": "It slipped away.",
+      "caught": "Caught a {fish}! +{n}",
+      "scoreChip": "{n}/{need} pts",
+      "winMsg": "Bucket full!",
+      "loseMsg": "Time's up…",
+      "summary": "Points {n} of {need}",
+      "none": "No catch yet.",
+      "winLine": "Your fish goes into a bag of water. You name it \"Granny\".",
+      "loseLine": "The fish keep swimming in circles."
+    },
+    "bedug": {
+      "name": "DRUM COMPETITION",
+      "desc": "Beat the bedug drum in time. DUNG in the middle, TAK on the rim.",
+      "rules": [
+        "1. Beats fall down two lanes toward the line.",
+        "2. DUNG: ○ / left side of the screen. TAK: ✕ / right side.",
+        "3. On the line: 100. Close: 50. Miss: 0 and the combo breaks.",
+        "4. Reach the target score to win the trophy."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        }
+      },
+      "dung": "DUNG",
+      "tak": "TAK",
+      "prompt": "Left = DUNG · right = TAK",
+      "j": {
+        "pas": "PERFECT!",
+        "ok": "GOOD",
+        "miss": "MISS"
+      },
+      "scoreChip": "{n} / target {need}",
+      "winMsg": "CHAMPION!",
+      "loseMsg": "Not quite in time…",
+      "summary": "Score {n}/{max} · best combo {combo}",
+      "winLine": "The crowd roars. The trophy is plastic, but heavy in your hands.",
+      "loseLine": "The drum is still echoing."
     }
   }
 }

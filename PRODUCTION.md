@@ -1,122 +1,64 @@
 # DREAM WORLD — Master Production Checklist
 
-Source of truth for scope: *Complete Game Development Master Blueprint* (5 episodes + finale).
-A box is ticked only when the feature can be reached through normal play, works,
-has success and failure states, saves progress, and has been tested.
+Scope source: *Complete Game Development Master Blueprint* (5 episodes + finale).
 
-Legend: `[x]` done & tested · `[~]` built, needs polish/verification · `[ ]` not started
+Legend: `[x]` built, reachable in normal play, smoke-tested in headless Chrome ·
+`[~]` built and playable, needs human playtest / tuning · `[ ]` not done
 
----
-
-## Phase 0 — Audit (done)
-
-**Stack:** Vite 8 · Three.js 0.187 · vanilla ES modules · WebGL2 · localStorage.
-**Rendering:** custom toon materials → colour+normal render targets → GLSL composite
-(depth/normal ink lines, grain, focus mode, fades). Procedural geometry and canvas
-textures, with no external art assets yet.
-**Renderer decision:** stay on `WebGLRenderer` (WebGL2) for now. The post pipeline is
-hand-written GLSL; moving to `WebGPURenderer` means rewriting it in TSL. That is worth doing once
-the look is locked (Phase 8), not before. WebGL2 already runs on every target browser.
-**Architecture:** data-driven episodes (command lists), `EPISODES` registry,
-`MINIGAMES` registry with auto-generated setup UI, ProgressStore (player/dev split),
-i18n (`src/locales/{id,en}`), Developer Mode (F1 / `?debug=1`), virtual pad editor.
-**Known limits:** characters are procedural (GLB pipeline documented in ASSETS.md);
-audio is synthesised; no Memory Archive / Memory Board / Achievements yet.
+Testing note: automated checks run in headless Chrome on SwiftShader (software GPU).
+Every world loads, every mini-game completes on autoplay with no runtime errors, and
+the finale choice records an ending. Nothing has been playtested on a real phone yet.
 
 ---
 
-## Phase 1 — Foundation
+## Rendering
 
-- [x] Episode + level registry, unlock chain, Episode Selector (BERKAS KASUS)
-- [x] Save system v2, separate dev store, legacy migration
-- [x] Developer Mode: load/restart level, teleport, free cam, god mode, spawn/remove NPC,
-      skip/complete objective, start/restart mini-game, simulate win/lose, reset test data
-- [ ] Developer Mode: save-state inspector
-- [x] Localization ID (default) + EN, instant switch
-- [x] Unlock-all toggle (Settings / `?unlock=1`)
-- [ ] Memory Archive (photos, documents, audio, objects, clues) — cross-episode
-- [ ] Memory Board (finale) data model
-- [ ] Achievement system (real gameplay triggers) + UI
-- [ ] Audio: separate music / dialogue volume, subtitles toggle
-- [ ] Mobile: Inventory + Inspect buttons on the virtual pad
+- [x] `WebGPURenderer` (three/webgpu) with a TSL composite pass. It falls back to WebGL2 by
+      itself when the browser has no WebGPU (`?webgl` forces WebGL2).
+- [x] Ink lines from view normals + linear depth, hand-drawn wobble, breathing line width
+- [x] Shadow hatching, illustrated grade, paper grain and blotches, barrel lens, Focus Mode, fades
+- [x] Auto-fallback: a WebGPU device error or device loss switches to WebGL2 once, and the
+      choice is remembered (localStorage `dw-gpu-fallback`)
+- [~] The WebGPU backend was verified with render-target readback only. The headless capture can't
+      show a WebGPU canvas, so it still needs a look on a real Chrome/Edge/Android device.
 
-## Phase 2 — Visual style prototype (Messenger-inspired, Indonesian)
+## Systems
 
-- [x] Global style pass: 2-tone cel ramp, hand-drawn line wobble, painted gouache sky,
-      wide-angle barrel lens (HUD anchors corrected), muted grade with teal darks
-- [ ] Kampung re-dress (clay tiles, concrete gang, electric poles/cables, warung, pos ronda)
-- [ ] Character shading consistency pass
-- [ ] **Visual direction approved by Rama** ← gate before large-scale environment work
+- [x] Episode + level registry, unlock chain, Episode Selector with direct-play buttons per activity
+- [x] Save v3 (memories, achievements, mini-game records, endings) with v2 migration
+- [x] Memory Archive (memories + achievements tabs), memory/achievement toasts
+- [x] Memory Board (finale connect puzzle), 23 achievements tied to gameplay
+- [x] Free Play menu (any unlocked mini-game, no story save)
+- [x] Localization ID + EN, with key parity checked across all six locale files
+- [x] Developer Mode, unlock-all (`?unlock`)
+- [ ] Dev save-state inspector
+- [ ] Separate music / dialogue volume, subtitles toggle
 
-## Episode 01 — The First Shift (office)
+## Ep01 — The First Shift
+- [x] Complete (memory hooks added)
 
-- [x] L1 Wake Up · [x] L2 First Assignment (Dream Classification) · [x] L3 Something Is Wrong
-- [x] L4 Hidden Records · [x] L5 Observation · [x] Ending "Employee 014 has already completed this shift"
-- [ ] Memory Archive entries for ep01 clues
+## Ep02 — Nostalgia
+- [x] L1 kampung: three separate stations (Lompat Tali, Kelereng, Petak Umpet), extra kids
+- [x] Taplak Gunung (+ Tutorial mode, no lives) · Congklak · Arena Gasing
 
-## Episode 02 — Nostalgia (kampung, menjelang magrib)
+## Ep03 — The Last Class
+- [x] School + classroom worlds, 4 levels
+- [x] Ular Naga (rhythm tail + gate round) · ABC Lima Dasar (offline word list) · Bentengan
+- [x] Missing Student investigation (evidence quiz)
 
-- [x] L1 Kampung Lama — exploration, Mbah Sum, kids
-  - [x] Petak Umpet — seek mode (count, hiders hide, LOS spotting, "hong" sneaks, timer, rounds) + hide mode (NPC seeker patrol, spotting, race to base); tested both
-  - [x] Kelereng — circle ruleset (aim, spot, power, 2D marble physics, capture, "mati" penalty, bonus shot, NPC AI, 1–2 opponents); tested full match
-  - [x] Lompat Tali — 2 NPC rope holders, turning rope, frame-rate-independent jump check, speed ramp, lives, target; tested win + lose
-  - [x] All three required (counter 0/3) before Level 01 completes → offers Taplak; tested
-  - [ ] Touch-device playtest by Rama
-- [x] L2 Taplak Gunung — throw / hop / pick-up, modes, NPCs, win/lose
-  - [ ] Board matched to supplied 9-box + semicircle diagram (currently 8 + gunung)
-  - [ ] Tutorial mode
-- [x] L3 Congklak — 7×7 rules, capture, extra turns, NPC Mbah Sum
-  - [ ] Tutorial mode
-- [x] L4 Arena Gasing — aim/power/launch, battle, NPCs
-  - [ ] "Prepare the string" step + spin-stability input
-- [ ] Episode ending + memory clue
+## Ep04 — The House That Remembers
+- [x] House world, 4 levels; puzzles: furniture match, sounds, places, timeline order, box code
 
-## Episode 03 — The Last Class (SD)
-
-- [ ] School environment: gate, classroom 6B, corridors, playground, canteen, library, teacher's room
-- [ ] L1 The School Gate — Ular Naga
-- [ ] L2 Class 6B — ABC Lima Dasar (offline curated vocabulary)
-- [ ] L3 The Playground — Bentengan (solo vs NPC)
-- [ ] L4 Missing Student — investigation (desk, attendance, notebooks, photos, evidence linking)
-- [ ] Ending + memory clue
-
-## Episode 04 — The House That Remembers
-
-- [ ] House environment: front door, living room, kitchen, bedroom, corridors
-- [ ] L1 Front Door — keys, unlocking, first photo, anomalies
-- [ ] L2 Living Room — furniture reconstruction, photo matching, hidden compartment, radio
-- [ ] L3 Bedroom — drawers, letters, sound recognition, memory reconstruction
-- [ ] L4 Family Album — photo→location matching, chronological timeline, final document
-- [ ] Ending + memory clue
-
-## Episode 05 — The Neverending Festival (pasar malam)
-
-- [ ] Festival environment: stalls, booths, lights, komedi putar, kora-kora, stage
-- [ ] Token economy
-- [ ] L1 Festival Entrance — map, tokens, unlock booths, first clue
-- [ ] L2 Game Booths — Ring Toss · Target Challenge · Balloon Pop
-- [ ] L3 Fishing Pond — bait, cast, bite timing, reel, fish types
-- [ ] L4 Midnight Show — final competition, festival puzzle, ending
-- [ ] Ending + memory clue
+## Ep05 — The Neverending Festival
+- [x] Festival world, 4 levels, tokens
+- [x] Ring Toss / Target / Balloon booths · Fishing pond · Bedug drum competition (Midnight Show)
+- [~] Difficulty tuning for Fishing and Bedug (autoplay passes; human timing untested)
 
 ## Finale — The Final Memory
+- [x] Archive, Memory Board, Original Dream, Dawn worlds; life-order puzzle
+- [x] Final choice (Archive / Bring Home) → ending text → summary → menu; ending recorded
 
-- [ ] L1 Return to the Archive — new archive wing, Employee 014 records
-- [ ] L2 Memory Connection — Memory Board linking clues from all five episodes
-- [ ] L3 The Original Dream — morphing environment built from all five worlds
-- [ ] L4 The Final Memory — reveal, final choice, ending cinematic, post-game summary
-- [ ] Final completion saved; achievements recognised
-
-## Phase 8–9 — Polish & full-game test
-
-- [ ] Fresh-save full playthrough E01→Finale
-- [ ] Desktop Chrome / Safari · Mobile Chrome / Safari
-- [ ] WebGPU evaluation / migration
-- [ ] Performance budget on mid-range phone
-
----
-
-## Deploy rule
-
-`main` → production (dream-world-dun.vercel.app). Work lands on branch `dev`
-first (Vercel preview URL). It is merged to `main` only after testing.
+## Known issues / next
+- Character art is still procedural blocky (GLB pipeline in ASSETS.md)
+- Audio is synthesised; no voice-over
+- Archive screen scrolls on small landscape phones

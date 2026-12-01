@@ -105,7 +105,78 @@ export const CHARACTERS = {
       acc: { cap: '#1d1d1d' },
     },
   },
+
+  // ── Episode 03 — The Last Class (SD)
+  buGuru: {
+    name: 'characters.buGuru',
+    look: {
+      height: 1.0, skin: '#d4a07c', hair: '#2a1c18', hairStyle: 'bun',
+      top: { type: 'blouse', color: '#d6a94a' }, bottom: { type: 'skirt', color: '#5a4a3c' },
+      socks: '#c8926c', shoes: '#3a2a1f', sole: '#222', acc: { glasses: true, glassesColor: '#5e3a24' },
+    },
+  },
+  ibuKantin: {
+    name: 'characters.ibuKantin',
+    look: {
+      height: 0.95, skin: '#c48b66', hair: '#1e1c1c', hairStyle: 'bun',
+      top: { type: 'blouse', color: '#7ec8a8' }, bottom: { type: 'sarong', color: '#8a4a3a', pattern: '#d6a94a' }, shoes: '#6b4a32', sole: '#3e2a1c', acc: {},
+    },
+  },
+  tono: {
+    name: 'characters.tono',
+    look: { height: 0.74, headScale: 1.22, skin: '#b07a55', hair: '#1c1714', hairStyle: 'buzz', top: { type: 'shirt', color: '#f6f3ea' }, bottom: { type: 'shorts', color: '#b8322f' }, socks: '#f6f3ea', shoes: '#222', sole: '#eee', acc: {} },
+  },
+  wulan: {
+    name: 'characters.wulan',
+    look: { height: 0.72, headScale: 1.24, skin: '#d9a684', hair: '#2a1c18', hairStyle: 'long', top: { type: 'shirt', color: '#f6f3ea' }, bottom: { type: 'skirt', color: '#b8322f' }, socks: '#f6f3ea', shoes: '#222', sole: '#eee', acc: { headband: '#c0443f' }, blush: true },
+  },
+  yudi: {
+    name: 'characters.yudi',
+    look: { height: 0.75, headScale: 1.2, skin: '#c48b66', hair: '#231b16', hairStyle: 'spiky', top: { type: 'tee', color: '#5fb36a' }, bottom: { type: 'shorts', color: '#35548a' }, shoes: '#f2f2f2', sole: '#d33', acc: {} },
+  },
+  lina: {
+    name: 'characters.lina',
+    look: { height: 0.73, headScale: 1.22, skin: '#e0b08c', hair: '#3a261c', hairStyle: 'pigtails', top: { type: 'tee', color: '#c8a8ff' }, bottom: { type: 'skirt', color: '#f2c33d' }, socks: '#fff', shoes: '#4a90d9', sole: '#fff', acc: {}, blush: true },
+  },
+
+  // ── Episode 05 — The Neverending Festival
+  mc: {
+    name: 'characters.mc',
+    look: {
+      height: 1.04, skin: '#b9825e', hair: '#1c1714', hairStyle: 'quiff',
+      top: { type: 'shirt', color: '#f2c33d' }, outer: { type: 'blazer', color: '#c0443f' },
+      bottom: { type: 'pants', color: '#2a2440' }, shoes: '#222', sole: '#111', acc: { tie: '#2a2440' },
+    },
+  },
+  pakSate: {
+    name: 'characters.pakSate',
+    look: {
+      height: 1.0, skin: '#a8724f', hair: '#2a2420', hairStyle: 'buzz',
+      top: { type: 'tee', color: '#f6f3ea' }, bottom: { type: 'sarong', color: '#3f6b5a', pattern: '#22304f' },
+      shoes: '#3a2a1f', sole: '#222', acc: { cap: '#3a3a38' },
+    },
+  },
+  mbakBalon: {
+    name: 'characters.mbakBalon',
+    look: {
+      height: 0.96, skin: '#d9a684', hair: '#3a261c', hairStyle: 'ponytail',
+      top: { type: 'tee', color: '#ff8fa3' }, bottom: { type: 'pants', color: '#4f6d9a' }, shoes: '#f0ece2', sole: '#ddd', acc: { headband: '#9be3ff' }, blush: true,
+    },
+  },
+  // ── Finale — the child in the photographs
+  bimaKid: {
+    name: 'characters.bimaKid',
+    look: {
+      height: 0.72, headScale: 1.24, skin: '#e8b48f', hair: '#6a3d24', hairStyle: 'shaggy',
+      top: { type: 'tee', color: '#8fd0c9', graphic: 'cassette' }, bottom: { type: 'shorts', color: '#6f7a3a' },
+      socks: '#e9b9bd', shoes: '#262626', sole: '#eadfc7', acc: { bracelet: true },
+    },
+  },
 };
 
+// School uniform override (merged onto any child's look): putih–merah SD.
+export const SD_UNIFORM = { top: { type: 'shirt', color: '#f6f3ea' }, bottom: { type: 'shorts', color: '#b8322f' }, socks: '#f6f3ea', shoes: '#222', sole: '#eee' };
+export const SD_UNIFORM_GIRL = { top: { type: 'shirt', color: '#f6f3ea' }, bottom: { type: 'skirt', color: '#b8322f' }, socks: '#f6f3ea', shoes: '#222', sole: '#eee' };
+
 // Pool used by the Developer Panel's "Spawn NPC" tool.
-export const SPAWN_POOL = ['dimas', 'putri', 'bayu', 'sari', 'raka', 'pakRT', 'receptionist'];
+export const SPAWN_POOL = ['dimas', 'putri', 'bayu', 'sari', 'raka', 'pakRT', 'receptionist', 'buGuru', 'mc', 'pakSate', 'mbakBalon', 'bimaKid'];

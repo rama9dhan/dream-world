@@ -6,8 +6,12 @@
 
 import { EPISODE_01 } from './episodes/ep01.js';
 import { EPISODE_02 } from './episodes/ep02.js';
+import { EPISODE_03 } from './episodes/ep03.js';
+import { EPISODE_04 } from './episodes/ep04.js';
+import { EPISODE_05 } from './episodes/ep05.js';
+import { EPISODE_06 } from './episodes/ep06.js';
 
-export const EPISODES = [EPISODE_01, EPISODE_02];
+export const EPISODES = [EPISODE_01, EPISODE_02, EPISODE_03, EPISODE_04, EPISODE_05, EPISODE_06];
 
 export function getEpisode(id) { return EPISODES.find((e) => e.id === id) || null; }
 export function getLevel(ep, levelId) {

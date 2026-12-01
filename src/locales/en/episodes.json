@@ -49,6 +49,98 @@
           "desc": "Bayu's challenge: the last top spinning wins."
         }
       }
+    },
+    "ep03": {
+      "title": "THE LAST CLASS",
+      "short": "Ep. 03",
+      "desc": "SD Negeri 014. The bell still rings, the blackboard still smells of chalk. In class 6B's attendance list one name vanishes every time it is read — number 14.",
+      "levels": {
+        "l1": {
+          "title": "The School Gate",
+          "desc": "Meet Mrs Ratna, then play ular naga in the school yard."
+        },
+        "l2": {
+          "title": "Class 6B",
+          "desc": "Morning roll call, a strange attendance list, and ABC Lima Dasar."
+        },
+        "l3": {
+          "title": "The Playground",
+          "desc": "Recess: capture the other team's base in Bentengan."
+        },
+        "l4": {
+          "title": "Missing Student",
+          "desc": "The school is empty now. Find out who student number 14 is."
+        }
+      }
+    },
+    "ep04": {
+      "title": "THE HOUSE THAT REMEMBERS",
+      "short": "Ep. 04",
+      "desc": "Granny Sum's old house at midnight. Every time you come back to a room it has changed a little — as if the house is trying to remember something.",
+      "levels": {
+        "l1": {
+          "title": "The Front Door",
+          "desc": "Find the key, open the door, see the first photo."
+        },
+        "l2": {
+          "title": "The Living Room",
+          "desc": "Rearrange the furniture to match an old photo. Something is hidden."
+        },
+        "l3": {
+          "title": "The Bedroom",
+          "desc": "Drawers, letters, and the morning sounds that used to wake you."
+        },
+        "l4": {
+          "title": "The Family Album",
+          "desc": "Collect the photos, put the memories in order, open the last document."
+        }
+      }
+    },
+    "ep05": {
+      "title": "THE NEVERENDING FESTIVAL",
+      "short": "Ep. 05",
+      "desc": "A night fair that never closes. Every visitor knows you, but nobody remembers when the fair began.",
+      "levels": {
+        "l1": {
+          "title": "Festival Entrance",
+          "desc": "Get the map, collect tokens, open the game booths."
+        },
+        "l2": {
+          "title": "The Game Booths",
+          "desc": "Ring toss, target shooting, balloon pop."
+        },
+        "l3": {
+          "title": "The Fishing Pond",
+          "desc": "Pick a bait, cast, reel in gently."
+        },
+        "l4": {
+          "title": "The Midnight Show",
+          "desc": "A drum competition, the last clues, and an announcement."
+        }
+      }
+    },
+    "ep06": {
+      "title": "THE FINAL MEMORY",
+      "short": "Finale",
+      "desc": "Back to the Dream Department. The archive wing that was locked is open now, and everything you collected turns out to be connected. Who is Employee 014?",
+      "levels": {
+        "l1": {
+          "title": "Return to the Archive",
+          "desc": "The west wing, three files, and door number 014."
+        },
+        "l2": {
+          "title": "Memory Connection",
+          "desc": "Connect memories from all five episodes on the Memory Board."
+        },
+        "l3": {
+          "title": "The Original Dream",
+          "desc": "A world made of every world. Bring back four fragments."
+        },
+        "l4": {
+          "title": "The Final Memory",
+          "desc": "Dawn on Granny Sum's bamboo bench. A choice."
+        }
+      }
     }
   }
 }

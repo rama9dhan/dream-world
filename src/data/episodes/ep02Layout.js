@@ -30,8 +30,8 @@ export const KAMPUNG_LAYOUT = {
   basin: { pos: [-10.6, -3.4], radius: 1.35 },
   congklak: { pos: [3.7, 6.6], rot: -Math.PI / 2 },                  // on Mbah's bale-bale
   // Level 01 activities (all on the lapangan; only one runs at a time)
-  tali: { center: [-9.2, -0.7], span: 3.0, yaw: 0, holders: ['putri', 'sari'] },
-  kelereng: { center: [-9.0, -0.9] },
+  tali: { center: [2.8, -2.4], span: 3.0, yaw: Math.PI / 2, front: -1, holders: ['putri', 'sari'] },   // east side of the alley
+  kelereng: { center: [-7.4, -3.8] },                                                                 // lapangan, by the palm
   petak: {
     base: [-4.2, 3.6], // the lamp post by the lapangan
     spots: [
@@ -83,6 +83,9 @@ export const KAMPUNG_LAYOUT = {
     { type: 'lampPost', pos: [1.6, -13.6], rot: 0 },
     { type: 'lampPost', pos: [-4.6, 4.2], rot: 0 },
     { type: 'lampPost', pos: [4.6, -4.6], rot: 0 },
+    { type: 'ropeCoil', pos: [2.8, -2.4], entity: 'tali_spot', anchor: [2.8, 0.8, -2.4] },
+    { type: 'marbleRing', pos: [-7.4, -3.8], entity: 'kelereng_spot', anchor: [-7.4, 0.6, -3.8] },
+    { type: 'chalkSign', pos: [-4.0, 2.7], rot: 0.2, entity: 'petak_spot', anchor: [-4.2, 1.2, 3.4], opts: { text: 'sign_benteng' } },
     { type: 'wallMural', pos: [0, 17.2], rot: Math.PI, opts: { width: 10, kind: 'kampung' } },
   ],
   // string lights across the alley at these z values

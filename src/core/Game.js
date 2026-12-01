@@ -13,13 +13,15 @@ import { ProgressStore, Settings } from '../systems/SaveSystem.js';
 import { AudioManager } from '../systems/AudioManager.js';
 import { UI } from '../ui/UI.js';
 import { DreamClassification } from '../puzzles/DreamClassification.js';
+import { CardPuzzle } from '../puzzles/CardPuzzle.js';
+import { MEMORIES, ACHIEVEMENTS, getMemory } from '../data/memories.js';
 import { MINIGAMES } from '../minigames/registry.js';
 import { EPISODES, getEpisode, getLevel, nextLevel } from '../data/registry.js';
 import { CHARACTERS } from '../data/characters.js';
 import { PALETTE } from '../data/palette.js';
 import { t, onLangChange } from '../i18n/i18n.js';
 
-const PUZZLES = { dream_classification: DreamClassification };
+const PUZZLES = { dream_classification: DreamClassification, card: CardPuzzle };
 
 export class Game {
   constructor({ canvas, uiRoot }) {
@@ -316,6 +318,7 @@ export class Game {
     for (const def of this.episode.interactables) {
       if ((def.world || this.worldId) !== this.worldId) continue;
       if (def.visibleWhen) this.env.setEntityVisible(def.id, this.state.test(def.visibleWhen));
+      if (def.openWhen && this.env.setEntityState) this.env.setEntityState(def.id, 'open', this.state.test(def.openWhen));
     }
     const w = this.episode.world || {};
     if (this.env.photo) {
@@ -352,13 +355,14 @@ export class Game {
   }
 
   async openPuzzle(id) {
-    const P = PUZZLES[id];
     const def = this.episode.puzzles[id];
+    const P = PUZZLES[id] || (def && def.kind ? PUZZLES.card : null);
     if (!P || !def) return;
     if (this.focusOn) this.toggleFocus(false);
     const done = await this.ui.puzzle(new P(this, id, def));
     if (done) await this.episodeMgr.run(def.onComplete);
     else this.save();
+    return done;
   }
 
   async openInventory() {
@@ -385,7 +389,11 @@ export class Game {
     this.episode = ep;
     if (opts.save) this.state = GameState.from(opts.save.state);
     else if (opts.carry) { this.state = opts.carry; this.state.level = lvl.id; }
-    else this.state = GameState.fromPreset(ep.id, lvl);
+    else {
+      this.state = GameState.fromPreset(ep.id, lvl);
+      // direct level access: hand over the memories earlier levels would have given
+      for (const m of lvl.preset?.memories || []) this.giveMemory(m, { quiet: true });
+    }
     this.state.level = lvl.id;
     this._buildWorld(ep, lvl.world);
     this._buildNpcs();
@@ -473,14 +481,16 @@ export class Game {
       this._applyTouchVisibility();
       this.dev?.refresh();
       let result;
-      try { result = await inst.start(); } catch (err) { console.error(err); result = 'quit'; }
+      try { result = await inst.start(); } catch (err) { console.error('[minigame] ' + (err?.stack || err)); result = 'quit'; }
       if (this.minigame === inst) this.minigame = null;
-      const summary = inst.summary?.();
+      let summary = null; try { summary = inst.summary?.(); } catch (err) { console.warn('[minigame] summary', err); }
       inst.dispose?.();
       this._applyTouchVisibility();
       this.dev?.refresh();
       if (token !== this.runToken) return 'quit';
       if (result === 'quit') { this.player.external = false; return 'quit'; }
+      this.progress.recordMinigame(id, result);
+      if (result === 'win') { const a = ACHIEVEMENTS.find((x) => x.minigame === id); if (a) this.achieve(a.id); }
       const again = await this.ui.minigameResult(def, result, summary);
       this.player.external = false;
       if (token !== this.runToken) return 'quit';
@@ -505,6 +515,30 @@ export class Game {
     } else this.abortFlows();
     const r = await this.runMinigame(id, { test: true });
     if (r === 'win' && this.devEnabled) this.ui.toast(t('dev.status.minigameWon'), 'done');
+  }
+
+  /** Free Play: jump into any unlocked mini-game from the menu; returns to the menu after. */
+  async freePlayMinigame(id) {
+    const def = MINIGAMES[id];
+    if (!def) return;
+    const lvl = getLevel(def.host.episode, def.host.level);
+    this.freePlay = true;
+    await this.loadLevel(def.host.episode, def.host.level, { fresh: true, skipStart: true });
+    this.freePlay = true;
+    await this.runMinigame(id, {});
+    this.freePlay = false;
+    await this.fadeTo(1, 0.4);
+    this.mode = 'menu';
+    this.fadeTo(0, 0.6);
+    return this.menuFlow();
+  }
+
+  /** A mini-game counts as unlocked for Free Play once its host level is reachable. */
+  minigameUnlocked(id) {
+    const def = MINIGAMES[id];
+    if (!def) return false;
+    if (this.devEnabled) return true;
+    return this.progress.isLevelUnlocked(def.host.episode, def.host.level) || !!this.progress.data.minigames?.[id];
   }
 
   restartMinigame() { this.minigame?.restart?.(); }
@@ -560,6 +594,7 @@ export class Game {
 
   // ── save / load ─────────────────────────────────────────────
   save() {
+    if (this.freePlay) return; // Free Play never touches the story save
     if (this.mode !== 'play' && this.mode !== 'paused') return;
     if (!this.state?.level) return;
     this.state.player = { x: this.player.position.x, z: this.player.position.z, yaw: this.player.yaw };
@@ -598,6 +633,7 @@ export class Game {
 
   // ── flows ───────────────────────────────────────────────────
   async menuFlow() {
+    this.freePlay = false;
     this.abortFlows();
     this.mode = 'menu';
     this.ui.setHudVisible(false);
@@ -619,6 +655,7 @@ export class Game {
       if (a === 'episodes') {
         const pick = await this.ui.episodeSelect();
         if (!pick) continue;
+        if (pick.free && pick.minigame) return this.freePlayMinigame(pick.minigame);
         if (pick.test && pick.minigame) return this.testMinigame(pick.minigame);
         const run = this.progress.runFor(pick.episode);
         if (pick.resume && run) return this.loadLevel(pick.episode, run.level, { save: run });
@@ -626,6 +663,8 @@ export class Game {
       }
       if (a === 'settings') await this.ui.settings(this.settings);
       if (a === 'language') await this.ui.languagePicker();
+      if (a === 'archive') await this.ui.archive();
+      if (a === 'freeplay') { const id = await this.ui.freePlay(); if (id) return this.freePlayMinigame(id); }
       if (a === 'dev') this.dev?.toggle(true);
     }
   }
@@ -639,6 +678,7 @@ export class Game {
       const a = await this.ui.pauseMenu();
       if (a === 'resume' || a == null) break;
       if (a === 'inventory') await this.ui.inventory(this.state, this.episode);
+      if (a === 'archive') await this.ui.archive();
       if (a === 'settings') await this.ui.settings(this.settings);
       if (a === 'language') await this.ui.languagePicker();
       if (a === 'controls') await this.ui.controls();
@@ -658,9 +698,60 @@ export class Game {
     this._applyTouchVisibility();
   }
 
+  // ── Memory Archive & achievements (always the player store, except in Dev Mode) ──
+  giveMemory(id, { quiet = false } = {}) {
+    if (!getMemory(id)) return false;
+    const fresh = this.progress.addMemory(id);
+    if (fresh && !quiet) { this.ui.memoryToast(id); this.audio.play('pickup'); }
+    const story = MEMORIES.filter((m) => m.story);
+    if (MEMORIES.every((m) => this.progress.hasMemory(m.id))) this.achieve('a_collector');
+    else if (story.every((m) => this.progress.hasMemory(m.id)) && fresh) { /* finale-ready */ }
+    return fresh;
+  }
+
+  achieve(id) {
+    if (!ACHIEVEMENTS.find((a) => a.id === id)) return false;
+    const fresh = this.progress.addAchievement(id);
+    if (fresh) { this.ui.achievementToast(id); this.audio.play('objective'); }
+    return fresh;
+  }
+
+  /** The finale's last scene: ending lines, post-game summary, credits, menu. */
+  async endGame(kind) {
+    const ep = this.episode;
+    this.state.flags.add('game_complete');
+    this.giveMemory('m_name', { quiet: true });
+    this.achieve('a_ep06');
+    this.progress.addEnding(`${ep.id}:${kind}`);
+    this.progress.completeLevel(ep.id, this.state.level);
+    this.save();
+    this.mode = 'cutscene';
+    this.ui.setHudVisible(false);
+    this._applyTouchVisibility();
+    await this.fadeTo(1, 2.0);
+    const base = `gameplay.${ep.id}.endings.${kind}`;
+    await this.ui.endScreen({ lines: t(`${base}.lines`).split('\n'), title: t(`${base}.title`), sub: t(`${base}.sub`) });
+    const P = this.progress;
+    const mg = Object.values(P.data.minigames || {});
+    await this.ui.summaryScreen({
+      ending: kind,
+      memories: [MEMORIES.filter((m) => P.hasMemory(m.id)).length, MEMORIES.length],
+      achievements: [ACHIEVEMENTS.filter((a) => P.hasAchievement(a.id)).length, ACHIEVEMENTS.length],
+      minigames: [mg.reduce((a, r) => a + r.won, 0), mg.reduce((a, r) => a + r.played, 0)],
+      endings: P.data.endings.filter((e) => e.startsWith(`${ep.id}:`)).length,
+      time: Math.round((this.state.playTime || 0) / 60),
+    });
+    this.progress.clearRun(ep.id);
+    this.mode = 'menu';
+    this.fadeTo(0, 1);
+    this.menuFlow();
+  }
+
   async endEpisode(kind) {
     const ep = this.episode;
     this.state.flags.add('episode_complete');
+    this.achieve(`a_${ep.id}`);
+    this.progress.addEnding(`${ep.id}:${kind}`);
     this.save();
     this.mode = 'cutscene';
     this.ui.setHudVisible(false);

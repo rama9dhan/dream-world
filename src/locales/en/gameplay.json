@@ -625,7 +625,8 @@
         "sign_kios": "GROCERY · STALL",
         "sign_mbah": "GRANNY SUM'S STALL",
         "sign_jajan": "SNACKS",
-        "sign_bakso": "MEATBALL SOUP"
+        "sign_bakso": "MEATBALL SOUP",
+        "sign_benteng": "BASE"
       },
       "stages": {
         "arrive": "LEVEL 01 — THE OLD NEIGHBORHOOD",
@@ -678,7 +679,10 @@
         "court_before": "A hopscotch court in pink and green. You need other players.",
         "bale_before": "Granny's congklak board. Maybe after a game with the kids.",
         "basin_before": "A tin basin with scuff marks. Bayu's arena. Not yet.",
-        "court_wait": "The taplak court. The kids want to warm up first."
+        "court_wait": "The taplak court. The kids want to warm up first.",
+        "tali_before": "A rubber-band rope coiled on the ground. Putri and Sari are waiting for a player.",
+        "kelereng_before": "A chalk circle and a few marbles. Bayu is getting ready.",
+        "petak_before": "Chalk letters: BASE. Where the hide-and-seek seeker counts."
       },
       "interact": {
         "mbah_cart": {
@@ -702,7 +706,849 @@
         "complete": {
           "lines": "THE STREETLIGHTS COME ON.\nNOBODY CALLS YOU HOME.",
           "title": "END OF EPISODE 02",
-          "sub": "The fragment is filed: HAS A NAME. More episodes are on the way."
+          "sub": "Fragment archived: HAS A NAME. Episode 03 is now open."
+        }
+      }
+    },
+    "ep03": {
+      "places": {
+        "school": "SD NEGERI\n014",
+        "classroom": "CLASS 6B"
+      },
+      "world": {
+        "sign_school": "SD NEGERI 014",
+        "sign_library": "LIBRARY · TEACHERS' ROOM",
+        "sign_canteen": "CANTEEN",
+        "sign_gate": "SD NEGERI 014 — WELCOME",
+        "sign_notice": "NOTICE\nBOARD",
+        "board_6b": [
+          "Monday, 14",
+          "Lesson: Indonesian",
+          "On duty: Dimas, Putri, Wulan",
+          "Don't forget your exercise book!"
+        ],
+        "poster_pancasila": [
+          "PANCASILA",
+          "1. Belief in God",
+          "2. Humanity",
+          "3. Unity",
+          "4. Democracy",
+          "5. Justice"
+        ],
+        "poster_abc": [
+          "LET'S",
+          "READ"
+        ],
+        "poster_map": [
+          "MAP OF",
+          "INDONESIA"
+        ],
+        "poster_read": [
+          "BOOKS ARE",
+          "WINDOWS TO",
+          "THE WORLD"
+        ],
+        "poster_schedule": [
+          "CLEANING ROTA",
+          "Mon · Tue · Wed",
+          "Thu · Fri"
+        ]
+      },
+      "stages": {
+        "gate": "LEVEL 01 — THE SCHOOL GATE",
+        "class": "LEVEL 02 — CLASS 6B",
+        "recess": "LEVEL 03 — THE PLAYGROUND",
+        "missing": "LEVEL 04 — MISSING STUDENT"
+      },
+      "objectives": {
+        "meet_guru": "Greet the teacher at the gate",
+        "play_ularnaga": "Play ular naga with the kids (Putri)",
+        "go_class": "Go to class",
+        "take_seat": "Sit at your desk (back row, left)",
+        "check_book": "Look at the attendance list on the teacher's desk",
+        "play_abc": "Play ABC Lima Dasar (talk to Mrs Ratna)",
+        "recess": "Recess!",
+        "play_bentengan": "Play Bentengan (ask Dimas)",
+        "investigate": "Investigate student number 14",
+        "connect": "Connect the evidence at the attendance list"
+      },
+      "items": {
+        "es_teh": {
+          "name": "Iced Tea",
+          "desc": "Sweet iced tea in a plastic bag, the straw tied with a rubber band."
+        },
+        "chalk": {
+          "name": "Chalk",
+          "desc": "A stick of chalk."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMENT RECEIVED: SCHOOL.",
+          "CATEGORY: ABSENT.",
+          "",
+          "OWNER: EMPLOYEE 014.",
+          "",
+          "ROLL NUMBER: 14."
+        ]
+      },
+      "narration": {
+        "class_in": [
+          "The classroom smells of chalk and new exercise books.",
+          "There's an empty desk in the back row. Probably yours."
+        ],
+        "empty_school": [
+          "Afternoon. The school is quiet.",
+          "The desks are all still there, but everyone has gone home — except Mrs Ratna in the teachers' room.",
+          "Who is student number 14?"
+        ],
+        "connect_hint": [
+          "You have every clue now.",
+          "Go back to the attendance list on the teacher's desk. This time, read slowly."
+        ],
+        "reveal": [
+          "The letters on line 14 appear one by one, as if written from under the paper.",
+          "B — I — M — A.",
+          "Roll number 14. Employee 014.",
+          "You close the book before the ink can fade again."
+        ]
+      },
+      "notes": {
+        "flag": "The flag flutters. Monday assembly, you always stood at the back.",
+        "canteen": "The canteen. The fritters are still warm.",
+        "my_desk": "A little doodle on your desk: a kite.",
+        "book_wait": "Mrs Ratna is holding the list. Wait for roll call first.",
+        "empty_desk": "The empty desk. Something is carved into it.",
+        "shelf": "The library shelves. Smell of old paper.",
+        "class_photo": "The class 6B photo. One face is scribbled out."
+      },
+      "documents": {
+        "notice": {
+          "title": "NOTICE BOARD",
+          "body": [
+            "• Independence Day games: sign up with the headmaster.",
+            "• The library opens at recess.",
+            "• Lost: exercise book belonging to B…, class 6B.",
+            "  (name unreadable)"
+          ],
+          "stamp": null
+        },
+        "attendance": {
+          "title": "ATTENDANCE — CLASS 6B",
+          "body": [
+            "1. Agus ........ P",
+            "2. Ayu ......... P",
+            "…",
+            "12. Putri ...... P",
+            "13. Raka ....... P",
+            "14. ........................",
+            "15. Sari ....... P",
+            "16. Tono ....... P",
+            "",
+            "Line 14 is blank. You're sure something was written there."
+          ],
+          "stamp": "NOT YET"
+        },
+        "attendance2": {
+          "title": "ATTENDANCE — CLASS 6B",
+          "body": [
+            "13. Raka ....... P",
+            "14. B _ _ _ ...... ?",
+            "15. Sari ....... P",
+            "",
+            "The first letter has come back. Just one."
+          ],
+          "stamp": null
+        },
+        "desk": {
+          "title": "THE EMPTY DESK",
+          "body": [
+            "Scratched into the corner with a compass point: \"B.\"",
+            "In the drawer: a toy-car eraser and a scrap of paper.",
+            "\"After school: kites in Granny's alley.\""
+          ],
+          "stamp": null
+        },
+        "notebook": {
+          "title": "EXERCISE BOOK — CLASS 6B",
+          "body": [
+            "Name : B… (the ink has run)",
+            "Class : 6B   Roll no. : 14",
+            "",
+            "Essay: \"My dream\"",
+            "\"I want to work in a city with tall buildings.",
+            "So I can buy Granny a fan,",
+            "so she doesn't get so hot selling snacks in the alley.\""
+          ],
+          "stamp": null
+        },
+        "class_photo": {
+          "title": "CLASS 6B PHOTO",
+          "body": [
+            "Everyone in white-and-red uniform. Only one in a teal tee.",
+            "The face is scribbled out until the paper is thin.",
+            "On the back: \"Class 6B — the last year before B. moved to the city.\""
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "evidence": {
+          "title": "CONNECTING THE EVIDENCE",
+          "intro": "Use what you found. Answer the questions below.",
+          "solved": "THE EVIDENCE CONNECTS.",
+          "q": {
+            "q1": "Which evidence shows a student is missing?",
+            "q2": "What is that student's roll number?",
+            "q3": "What is the initial of their name?",
+            "q4": "Where did you first find that initial?",
+            "q5": "Which evidence shows they weren't in uniform?"
+          },
+          "items": {
+            "attendance": "Attendance list",
+            "photo": "Class photo",
+            "teacher": "What Mrs Ratna said",
+            "notebook": "Exercise book",
+            "desk": "Desk carving",
+            "window": "Window",
+            "door": "Class door",
+            "n14": "Number 14",
+            "n7": "Number 7",
+            "b": "B",
+            "d": "D"
+          },
+          "ok": {
+            "q1": "Line 14 is blank.",
+            "q2": "Number 14 — like your staff number.",
+            "q3": "\"B.\"",
+            "q4": "Scratched with a compass.",
+            "q5": "A teal tee."
+          },
+          "no": {
+            "q1": "That only shows she forgot.",
+            "q2": "Check the exercise book again.",
+            "q3": "Look at the carving.",
+            "q4": "Not there.",
+            "q5": "Hmm, not that."
+          }
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "THE HOME-TIME BELL RINGS.\nNUMBER 14: BIMA.",
+          "title": "END OF EPISODE 03",
+          "sub": "Fragment archived: ABSENT. Episode 04 is now open."
+        }
+      }
+    },
+    "ep04": {
+      "places": {
+        "house": "GRANNY SUM'S\nHOUSE"
+      },
+      "world": {},
+      "stages": {
+        "door": "LEVEL 01 — THE FRONT DOOR",
+        "living": "LEVEL 02 — THE LIVING ROOM",
+        "bedroom": "LEVEL 03 — THE BEDROOM",
+        "album": "LEVEL 04 — THE FAMILY ALBUM"
+      },
+      "objectives": {
+        "find_key": "Find the house key (Granny always hid it in a pot)",
+        "open_door": "Open the front door",
+        "explore_house": "Look around the living room",
+        "rearrange": "Put the furniture back where it was (the glass cabinet)",
+        "compartment": "Check the cabinet again",
+        "play_tape": "Play the tape on the radio",
+        "search_drawers": "Search the bedroom drawers",
+        "sounds": "Open the wardrobe — remember the morning sounds",
+        "marks": "Look at the door frame in the corridor",
+        "collect_photos": "Collect the photos scattered through the house",
+        "match_places": "Match each photo to its place",
+        "timeline": "Put the memories in order",
+        "open_box": "Open the wooden box on the dining table"
+      },
+      "items": {
+        "house_key": {
+          "name": "House Key",
+          "desc": "A brass key on a red thread."
+        },
+        "tape": {
+          "name": "Cassette",
+          "desc": "An unlabelled cassette. The tape is a little tangled."
+        },
+        "letter": {
+          "name": "Letter",
+          "desc": "A letter in Granny's handwriting."
+        },
+        "photos": {
+          "name": "Photos",
+          "desc": "Old photos scattered through the house."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMENT RECEIVED: HOUSE.",
+          "CATEGORY: WAITING.",
+          "",
+          "OWNER: EMPLOYEE 014.",
+          "",
+          "DOOR: LOCKED FROM INSIDE A MEMORY."
+        ]
+      },
+      "narration": {
+        "l1_end": [
+          "The house isn't dark. The house is waiting.",
+          "When you look back, the living-room chair has moved."
+        ],
+        "living_changed": [
+          "The living room has changed. The sofa is in the wrong place, the radio on the floor.",
+          "There's an old photo on the wall. In it, everything is still where it belongs."
+        ],
+        "furniture_done": [
+          "Click. Once everything is back in place, a little drawer in the cabinet opens by itself."
+        ],
+        "bedroom_in": [
+          "This room is smaller than you remember. Or you got bigger."
+        ],
+        "morning_memory": [
+          "A rooster. The kettle whistling. Granny's sewing machine. Keroncong on the radio. Rain on the roof tiles.",
+          "Those mornings you always pretended to be asleep, so Granny would wake you."
+        ],
+        "l3_end": [
+          "The last line on the door frame is just a question mark.",
+          "You never came home to be measured again."
+        ],
+        "album_in": [
+          "The photos have slipped out of the album and spread through the house.",
+          "As if the house hid them on purpose — so you would have to find them yourself."
+        ],
+        "timeline_done": [
+          "The house. The alley. The fair. School. The letter.",
+          "The order is right. On the album's last page there's a number: 14.04."
+        ],
+        "house_end": [
+          "Inside the box is Granny's little notebook.",
+          "Last page: \"Bima left for the city, 14 April. This house will always wait.\"",
+          "On the porch, the bamboo bench is empty. Still warm."
+        ]
+      },
+      "notes": {
+        "pot_empty": "Just soil and a little worm.",
+        "pot_empty2": "The banana leaves tickle your hand. Nothing here.",
+        "pot_after": "Granny's flower pot.",
+        "door_locked": "Locked. Granny always hid the key in one of the pots.",
+        "door_open": "The door is open. The hinge creaks exactly like before.",
+        "clock_back": "The clock runs backwards. Then stops at 14:04.",
+        "clock_stopped": "The clock has stopped at 14:04.",
+        "radio_idle": "Just hiss. Sometimes someone singing behind it.",
+        "compartment": "There's a cassette in the cabinet's secret drawer.",
+        "bufet": "The glass cabinet. Plates for Eid, never used.",
+        "drawer_a": "Buttons, thread, a packet of ginger sweets. Not this.",
+        "drawer_a_after": "Granny's button drawer.",
+        "drawer_b_after": "The drawer the letter was in.",
+        "wardrobe": "The wardrobe. Smells of mothballs.",
+        "wardrobe_after": "Granny's clothes. A small teal tee folded at the very bottom.",
+        "stove": "A kerosene stove. The kettle on it is still warm.",
+        "photo_a": "A photo: a child and Granny in front of the snack cart.",
+        "photo_b": "A photo: a row of children in uniform outside a school.",
+        "photo_c": "Under the book: a photo of the night fair, its lights all colours.",
+        "photo_d": "In the kitchen cupboard, tucked between jars: this house, freshly painted.",
+        "bed_book": "A children's storybook. \"The Mouse-deer and the Crocodile\".",
+        "cupboard": "Kitchen cupboard. Sugar jar, coffee jar, empty jar.",
+        "box_locked": "A little wooden box with a number lock. Four digits."
+      },
+      "documents": {
+        "first_photo": {
+          "title": "PHOTO ON THE WALL",
+          "body": [
+            "This house, freshly painted.",
+            "Granny on the porch. A small child beside her, the face blurred as if water got on it.",
+            "In the corner, a faded date: \"..04\""
+          ],
+          "stamp": null
+        },
+        "letter": {
+          "title": "LETTER",
+          "body": [
+            "My dear,",
+            "",
+            "I can't write much. My eyes are weak now.",
+            "When you're grown and busy in the city, don't forget to come home.",
+            "I cook sour soup every Thursday, in case you come.",
+            "If you can't, that's all right. This house is patient.",
+            "",
+            "— Granny"
+          ],
+          "stamp": null
+        },
+        "height_marks": {
+          "title": "DOOR FRAME",
+          "body": [
+            "Pencil marks, bottom to top:",
+            "\"B. 4\" · \"B. 6\" · \"B. 8\" · \"B. 10\"",
+            "The top line is only: \"?\""
+          ],
+          "stamp": null
+        },
+        "family_doc": {
+          "title": "GRANNY'S NOTEBOOK",
+          "body": [
+            "Monday — Bima home from school, won at marbles.",
+            "Thursday — sour soup. Bima had seconds twice.",
+            "…",
+            "14 April — Bima left for the city.",
+            "This house will always wait.",
+            "…",
+            "(the following pages are blank)"
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "furniture": {
+          "title": "THE LIVING ROOM",
+          "intro": "Put each piece of furniture back where it is in the old photo.",
+          "refLabel": "OLD PHOTO",
+          "refText": "Sofa by the window, table in the middle, radio on the cabinet, plant by the door, clock on the wall.",
+          "solved": "EVERYTHING IS BACK IN PLACE.",
+          "items": {
+            "sofa": "Sofa",
+            "radio": "Radio",
+            "table": "Coffee table",
+            "plant": "Plant",
+            "clock": "Wall clock"
+          },
+          "slots": {
+            "window": "By the window",
+            "cabinet": "On the cabinet",
+            "middle": "In the middle",
+            "door": "By the door",
+            "wall": "On the wall"
+          },
+          "ok": {
+            "sofa": "The sofa faces the street again.",
+            "radio": "The radio is home. Its hiss is soft.",
+            "table": "The table in the middle, the cracker jar on top.",
+            "plant": "The plant greets visitors.",
+            "clock": "The clock ticks again."
+          },
+          "no": {}
+        },
+        "sounds": {
+          "title": "MORNING SOUNDS",
+          "intro": "Listen. Which sound used to wake you in this house?",
+          "solved": "YOU REMEMBER THOSE MORNINGS.",
+          "q": {
+            "r1": "The first sound, before dawn…",
+            "r2": "From the kitchen…",
+            "r3": "From Granny's sewing corner…",
+            "r4": "From the living room…",
+            "r5": "On the roof…"
+          },
+          "items": {
+            "rooster": "Rooster",
+            "bell": "School bell",
+            "kettle": "Kettle",
+            "radio": "Radio",
+            "sewing": "Sewing machine",
+            "clock": "Wall clock",
+            "rain": "Rain"
+          },
+          "ok": {
+            "r1": "The neighbour's rooster, always too early.",
+            "r2": "Granny's kettle, a long whistle.",
+            "r3": "The sewing machine, like a little train.",
+            "r4": "Morning keroncong on the radio.",
+            "r5": "Rain. A day off."
+          }
+        },
+        "places": {
+          "title": "PHOTOS AND PLACES",
+          "intro": "Each photo was taken somewhere you visited in these dreams.",
+          "solved": "EVERY PHOTO HAS ITS PLACE.",
+          "items": {
+            "p_kampung": "Granny and a child",
+            "p_school": "Children in uniform",
+            "p_house": "A freshly painted house",
+            "p_fest": "Coloured lights"
+          },
+          "slots": {
+            "school": "School",
+            "fest": "Night fair",
+            "kampung": "The alley",
+            "house": "This house"
+          },
+          "ok": {},
+          "no": {}
+        },
+        "timeline": {
+          "title": "ORDER OF MEMORIES",
+          "intro": "Arrange them from earliest to latest.",
+          "hint": "Tap two cards to swap. Hint: the house first, the letter last.",
+          "solved": "THE ORDER IS RIGHT.",
+          "items": {
+            "t1": "The house newly painted",
+            "t2": "Playing in the alley",
+            "t3": "Lost at the night fair",
+            "t4": "Class 6B",
+            "t5": "Granny's letter"
+          }
+        },
+        "box": {
+          "title": "WOODEN BOX",
+          "intro": "A four-digit lock.",
+          "hint": "What time did the living-room clock stop at?",
+          "solved": "CLICK."
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "THE PORCH LIGHT IS STILL ON.\nTHE HOUSE IS STILL WAITING.",
+          "title": "END OF EPISODE 04",
+          "sub": "Fragment archived: WAITING. Episode 05 is now open."
+        }
+      }
+    },
+    "ep05": {
+      "places": {
+        "festival": "NIGHT\nFAIR"
+      },
+      "world": {
+        "sign_gate": "PASAR MALAM — FESTIVE!",
+        "sign_loket": "TICKETS",
+        "sign_lost": "MISSING!\nLOST CHILD",
+        "sign_map": "FAIR\nMAP",
+        "sign_sate": "MADURA SATAY",
+        "sign_kerak": "KERAK TELOR",
+        "sign_toys": "TOYS",
+        "sign_arum": "CANDY FLOSS",
+        "sign_bakso": "MEATBALL SOUP",
+        "sign_es": "ES DOGER",
+        "sign_martabak": "MARTABAK",
+        "sign_jagung": "GRILLED CORN",
+        "sign_ring": "RING TOSS",
+        "sign_target": "TARGET SHOOT",
+        "sign_balloon": "BALLOON POP",
+        "sign_pond": "FISHING POND",
+        "sign_stage": "ENTERTAINMENT STAGE"
+      },
+      "stages": {
+        "gate": "LEVEL 01 — FESTIVAL ENTRANCE",
+        "booths": "LEVEL 02 — THE GAME BOOTHS",
+        "pond": "LEVEL 03 — THE FISHING POND",
+        "midnight": "LEVEL 04 — THE MIDNIGHT SHOW"
+      },
+      "objectives": {
+        "get_map": "Look at the fair map (by the gate)",
+        "tokens": "Collect the fair tokens",
+        "open_booths": "Show the tokens to the booth keeper",
+        "booths": "Win all three game booths",
+        "fishing": "Play at the fishing pond",
+        "go_stage": "Go to the stage, talk to the MC",
+        "bedug": "Win the drum competition",
+        "clues": "Look for clues around the stage",
+        "night": "Put that night back together"
+      },
+      "items": {
+        "map": {
+          "name": "Fair Map",
+          "desc": "A hand-drawn map. The stage is circled in red."
+        },
+        "tokens": {
+          "name": "Tokens",
+          "desc": "Brass coins stamped PM."
+        },
+        "trophy": {
+          "name": "Trophy",
+          "desc": "A plastic trophy from the drum competition."
+        }
+      },
+      "crt": {
+        "intro": [
+          "FRAGMENT RECEIVED: NIGHT FAIR.",
+          "CATEGORY: LOST.",
+          "",
+          "OWNER: EMPLOYEE 014.",
+          "",
+          "OPENING HOURS: FOREVER."
+        ]
+      },
+      "narration": {
+        "midnight": [
+          "Midnight. The music softens, the lights grow brighter.",
+          "Everyone gathers in front of the stage, as if waiting for something."
+        ]
+      },
+      "notes": {
+        "loket": "The ticket booth. The clock inside has no hands.",
+        "booth_closed": "The booth isn't open yet. Collect the tokens first.",
+        "pond": "Fish swim in circles. One of them glints gold.",
+        "stage": "The entertainment stage. Its lights blink.",
+        "balloon_cart": "Balloons of every colour. One slips free and floats straight up.",
+        "sandal": "A pair of small sandals.",
+        "lantern": "A swinging lantern.",
+        "ticket": "A ticket stub."
+      },
+      "documents": {
+        "map": {
+          "title": "FAIR MAP",
+          "body": [
+            "GATE ↑ → main path, food stalls on both sides",
+            "WEST: game booths (ring toss, target shoot, balloon pop)",
+            "EAST: fishing pond · Ferris wheel · carousel",
+            "NORTH: STAGE — the midnight show",
+            "",
+            "Tokens are scattered all over the fair. Collect five!"
+          ],
+          "stamp": null
+        },
+        "poster": {
+          "title": "MISSING: LOST CHILD",
+          "body": [
+            "Boy, about 7.",
+            "Teal tee, green shorts, brown bag.",
+            "Last seen near the carousel.",
+            "Please contact the stage.",
+            "",
+            "The photo is blurred. But the tee… is the same as yours."
+          ],
+          "stamp": null
+        },
+        "clue_sandal": {
+          "title": "SMALL SANDALS",
+          "body": [
+            "Children's flip-flops, the left strap broken.",
+            "Marker on the sole: \"B.\""
+          ],
+          "stamp": null
+        },
+        "clue_lantern": {
+          "title": "LANTERN",
+          "body": [
+            "A note tucked into the lantern:",
+            "\"If we get separated, wait in front of the stage. — Granny\""
+          ],
+          "stamp": null
+        },
+        "clue_ticket": {
+          "title": "TICKET",
+          "body": [
+            "A carousel ticket, torn in half.",
+            "On the back: \"1 adult, 1 child.\""
+          ],
+          "stamp": null
+        }
+      },
+      "puzzles": {
+        "night": {
+          "title": "THAT NIGHT",
+          "intro": "Put back together what happened that night, from beginning to end.",
+          "hint": "Tap two cards to swap them.",
+          "solved": "YOU REMEMBER THAT NIGHT.",
+          "items": {
+            "n1": "Arrived with Granny",
+            "n2": "Bought five tokens",
+            "n3": "Rode the carousel",
+            "n4": "Separated in the crowd",
+            "n5": "The stage announcement"
+          }
+        }
+      },
+      "endings": {
+        "complete": {
+          "lines": "THE FAIR LIGHTS GO OUT ONE BY ONE.\nGRANNY TAKES YOUR HAND.",
+          "title": "END OF EPISODE 05",
+          "sub": "Fragment archived: LOST. The Final Memory is now open."
+        }
+      }
+    },
+    "ep06": {
+      "places": {
+        "archive2": "ARCHIVE —\nWEST WING",
+        "origin": "THE ORIGINAL\nDREAM",
+        "dawn": "DAWN"
+      },
+      "world": {
+        "sign_014": "014",
+        "screen_final": [
+          "ARCHIVE: WEST WING",
+          "OWNER OF ALL FILES:",
+          "EMPLOYEE 014",
+          "STATUS: ...",
+          "> _"
+        ],
+        "sign_school": "SD NEGERI 014",
+        "sign_jajan": "GRANNY SUM'S SNACKS"
+      },
+      "stages": {
+        "archive": "LEVEL 01 — RETURN TO THE ARCHIVE",
+        "board": "LEVEL 02 — MEMORY CONNECTION",
+        "origin": "LEVEL 03 — THE ORIGINAL DREAM",
+        "dawn": "LEVEL 04 — THE FINAL MEMORY"
+      },
+      "objectives": {
+        "records": "Read the files in the west wing",
+        "door": "Open door 014",
+        "board": "Connect the memories on the Memory Board",
+        "fragments": "Find the four fragments",
+        "life": "Talk to the child in the middle of the dream",
+        "portal": "Step into the light",
+        "talk_mbah": "Sit with Granny",
+        "choose": "Choose"
+      },
+      "items": {
+        "file014": {
+          "name": "File 014",
+          "desc": "Your own file."
+        }
+      },
+      "crt": {
+        "intro": [
+          "WELCOME BACK, EMPLOYEE 014.",
+          "",
+          "SHIFT ∞ BEGINS.",
+          "",
+          "NOTE: THE WEST WING IS NO LONGER LOCKED."
+        ],
+        "dream_in": [
+          "NO FRAGMENT.",
+          "NO CATEGORY.",
+          "",
+          "ONLY YOU."
+        ]
+      },
+      "narration": {
+        "door_014": [
+          "Behind door 014 there is only a small room and a single floating photo.",
+          "And a corkboard full of memories — your memories."
+        ],
+        "board_in": [
+          "The Memory Board. Everything you collected is pinned here.",
+          "Only the red thread is missing."
+        ],
+        "board_done": [
+          "The threads meet at one point in the middle of the board.",
+          "Pinned there is a blank ID card. Number 014.",
+          "The floor beneath you turns to grass."
+        ],
+        "f_gaco": [
+          "The gaco. Your first throw always went too far."
+        ],
+        "f_chalk": [
+          "The blackboard. Mrs Ratna said your handwriting looked like chicken scratch."
+        ],
+        "f_radio": [
+          "Granny's radio. Morning keroncong."
+        ],
+        "f_horse": [
+          "The carousel horse. You always picked the yellow one."
+        ],
+        "frags_done": [
+          "The four fragments circle you slowly, then drift toward the middle of the dream.",
+          "The child on the bamboo bench is waiting for you."
+        ],
+        "portal": [
+          "The light is warm, like morning sun through the bedroom window.",
+          "You step in."
+        ],
+        "dawn": [
+          "Dawn in the alley you know.",
+          "Granny Sum sits on her bamboo bench with two glasses of tea.",
+          "One is for you."
+        ]
+      },
+      "notes": {
+        "door_locked": "Locked. Three small keyholes — one for each file.",
+        "door_open": "Door 014 is open.",
+        "board_before": "A corkboard. Still empty.",
+        "board_after": "Every red thread is connected.",
+        "bale": "Granny's bamboo bench. Warm in the morning sun."
+      },
+      "documents": {
+        "record_1": {
+          "title": "FILE 014-A: INTAKE",
+          "body": [
+            "Name: (left blank at the employee's request)",
+            "Origin: an alley in a small town",
+            "Reason for joining: \"So I don't have to feel it.\"",
+            "Duty: archive his own memories one by one, until they all belong to someone else."
+          ],
+          "stamp": "CLASSIFIED"
+        },
+        "record_2": {
+          "title": "FILE 014-B: SUPERVISOR'S NOTES",
+          "body": [
+            "Employee 014 is very diligent.",
+            "Whenever a memory starts to hurt, he files it before he can be sad.",
+            "Recommendation: continue the shift. Do not let him read his own file."
+          ],
+          "stamp": "INTERNAL"
+        },
+        "record_3": {
+          "title": "FILE 014-C: INCIDENT",
+          "body": [
+            "Date: a Thursday.",
+            "A phone call from home: \"Granny Sum has passed away.\"",
+            "Employee 014 did not go home. There was a deadline.",
+            "That night the Dream Department opened."
+          ],
+          "stamp": "ARCHIVED"
+        }
+      },
+      "puzzles": {
+        "board": {
+          "title": "MEMORY BOARD",
+          "intro": "Pick a memory on the left, then its match on the right. Connect them all.",
+          "solved": "EVERY THREAD IS CONNECTED.",
+          "no": "Those two memories don't connect.",
+          "rel": {
+            "number": "NUMBER 14",
+            "child": "THE SAME CHILD",
+            "initial": "THE INITIAL B.",
+            "waiting": "GRANNY WAITING",
+            "kept": "WHAT YOU KEPT"
+          },
+          "ok": {
+            "number": "Employee 014. Roll number 14.",
+            "child": "The child in Granny's photo and the child in the album — the same person.",
+            "initial": "\"B.\" in the exercise book, \"B.\" on the door frame.",
+            "waiting": "\"Don't forget to come home.\" \"Your granny is waiting in front of the stage.\"",
+            "kept": "The blank ID card, and the gaco that is always in your pocket."
+          }
+        },
+        "life": {
+          "title": "A LIFE",
+          "intro": "The child hands you five cards. \"Put them in order. Earliest first.\"",
+          "hint": "Tap two cards to swap them.",
+          "solved": "THAT'S HOW IT WENT.",
+          "items": {
+            "k1": "The alley and Granny",
+            "k2": "Class 6B",
+            "k3": "The night fair",
+            "k4": "Granny's letter",
+            "k5": "ID card 014"
+          }
+        }
+      },
+      "choices": {
+        "final": {
+          "title": "WHAT WILL YOU DO WITH THIS MEMORY?",
+          "archive": "ARCHIVE IT",
+          "archive_sub": "Go back to work. All of this belongs to someone else. Nothing hurts any more.",
+          "home": "TAKE IT HOME",
+          "home_sub": "Remember all of it. Feel all of it. Wake up."
+        }
+      },
+      "endings": {
+        "archive": {
+          "lines": "MEMORY ARCHIVED.\nYOUR DESK IS TIDY. THE CLOCK SAYS 9:14.\nEVERYONE HERE IS SO FRIENDLY.",
+          "title": "SHIFT ∞",
+          "sub": "Employee 014 goes back to work. In his desk drawer there is a single congklak seed he can't remember getting."
+        },
+        "home": {
+          "lines": "YOU WAKE UP.\nOUTSIDE, THE NEIGHBOUR'S ROOSTER CROWS TOO EARLY.\nTODAY IS THURSDAY.",
+          "title": "HOME",
+          "sub": "Bima takes the morning train home. On the bamboo bench there are two glasses of tea — one is his."
         }
       }
     }

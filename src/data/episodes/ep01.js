@@ -47,7 +47,7 @@ export const EPISODE_01 = {
       id: 'l1', world: 'office', thumb: 'office',
       spawn: { pos: [-2.8, 4.45], facing: Math.PI },
       start: [{ message: 'wake' }, { stage: 'wake' }, { objective: 'find_card' }, { save: true }],
-      devComplete: [{ give: 'id_card' }, { flag: 'card' }, { complete: 'find_card' }, { completeLevel: true }],
+      devComplete: [{ give: 'id_card' }, { memory: 'm_idcard' }, { flag: 'card' }, { complete: 'find_card' }, { completeLevel: true }],
       points: { desk: [-2.8, 4.45], reception: [-8.6, 4.6], supervisor: [0.2, -4.6], wren: [5.8, 1.6] },
     },
     {
@@ -79,7 +79,7 @@ export const EPISODE_01 = {
       spawn: { pos: [0, 2.6], facing: Math.PI },
       preset: { items: ['id_card', 'memo', 'record'], flags: ['card', 'met_sup', 'classified', 'sup_after', 'wren1', 'door_revealed', 'rec_a', 'rec_b', 'rec_c', 'obs_open'], stage: 'observation' },
       start: [{ stage: 'observation' }, { objective: 'observe' }, { save: true }],
-      devComplete: [{ flag: 'observed' }, { completeLevel: true }, { endEpisode: 'complete' }],
+      devComplete: [{ flag: 'observed' }, { memory: 'm_file014' }, { completeLevel: true }, { endEpisode: 'complete' }],
       points: { door: [0, 2.6], window: [0, -2.2] },
     },
   ],
@@ -133,7 +133,7 @@ export const EPISODE_01 = {
       id: 'supervisor_obs', character: 'supervisor', world: 'observation', position: [2.6, 0, -1.4], facing: -2.4, pose: 'stand', handsBehind: true,
       interact: [
         { when: ['!observed'], do: [{ say: 'obs_sup_wait' }] },
-        { do: [{ say: 'obs_sup_end' }, { completeLevel: true }, { endEpisode: 'complete' }] },
+        { do: [{ say: 'obs_sup_end' }, { memory: 'm_file014' }, { completeLevel: true }, { endEpisode: 'complete' }] },
       ],
     },
   ],
@@ -143,7 +143,7 @@ export const EPISODE_01 = {
   interactables: [
     // ── office
     { id: 'id_card', world: 'office', prompt: 'take', radius: 1.5, visibleWhen: ['!item:id_card'],
-      interact: [{ do: [{ give: 'id_card' }, { flag: 'card' }, { sfx: 'pickup' }, { complete: 'find_card' }, { completeLevel: true }, { stage: 'assignment' }, { objective: 'meet_supervisor' }, { save: true }] }] },
+      interact: [{ do: [{ give: 'id_card' }, { memory: 'm_idcard' }, { flag: 'card' }, { sfx: 'pickup' }, { complete: 'find_card' }, { completeLevel: true }, { stage: 'assignment' }, { objective: 'meet_supervisor' }, { save: true }] }] },
     { id: 'memo', world: 'office', prompt: 'read', radius: 1.5,
       interact: [{ when: ['!item:memo'], do: [{ give: 'memo' }, { document: 'welcome' }] }, { do: [{ document: 'welcome' }] }] },
     { id: 'terminal', world: 'office', prompt: 'use', radius: 1.8,
@@ -159,7 +159,7 @@ export const EPISODE_01 = {
       interact: [{ do: [{ note: 'clock' }] }] },
     { id: 'photo', world: 'office', prompt: 'look', radius: 1.9,
       anomaly: { id: 'photo', activeWhen: ['wren1'] },
-      interact: [{ when: ['!wren1'], do: [{ note: 'photo_before' }] }, { do: [{ note: 'photo_after' }] }] },
+      interact: [{ when: ['!wren1'], do: [{ note: 'photo_before' }] }, { do: [{ note: 'photo_after' }, { memory: 'm_photo_chair' }] }] },
     { id: 'elevator', world: 'office', prompt: 'call', radius: 1.8, interact: [{ do: [{ sfx: 'deny' }, { note: 'elevator' }] }] },
     { id: 'directory', world: 'office', prompt: 'read', radius: 1.7, interact: [{ do: [{ document: 'directory' }] }] },
     { id: 'window', world: 'office', prompt: 'look', radius: 2.0, interact: [{ do: [{ note: 'window' }] }] },

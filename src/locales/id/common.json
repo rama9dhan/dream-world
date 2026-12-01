@@ -11,9 +11,23 @@
     "play": "Main",
     "later": "Nanti aja",
     "verbs": {
-      "talk": "Ngobrol", "take": "Ambil", "read": "Baca", "use": "Pakai", "look": "Lihat", "call": "Panggil",
-      "open": "Buka", "sit": "Duduk", "drink": "Minum", "ring": "Bunyikan", "knock": "Ketuk", "pet": "Elus",
-      "kick": "Tendang", "listen": "Dengar", "buy": "Beli", "play": "Main", "noteAnomaly": "Catat anomali"
+      "talk": "Ngobrol",
+      "take": "Ambil",
+      "read": "Baca",
+      "use": "Pakai",
+      "look": "Lihat",
+      "call": "Panggil",
+      "open": "Buka",
+      "sit": "Duduk",
+      "drink": "Minum",
+      "ring": "Bunyikan",
+      "knock": "Ketuk",
+      "pet": "Elus",
+      "kick": "Tendang",
+      "listen": "Dengar",
+      "buy": "Beli",
+      "play": "Main",
+      "noteAnomaly": "Catat anomali"
     },
     "errors": {
       "levelMissing": "Level itu belum ada.",
@@ -33,7 +47,19 @@
     "bayu": "BAYU",
     "sari": "SARI",
     "raka": "RAKA",
-    "pakRT": "PAK RT"
+    "pakRT": "PAK RT",
+    "buGuru": "BU RATNA",
+    "ibuKantin": "BU KANTIN",
+    "mc": "PEMBAWA ACARA",
+    "pakSate": "PAK SATE",
+    "mbakBalon": "MBAK BALON",
+    "bimaKid": "ANAK KECIL",
+    "bima": "BIMA",
+    "tono": "TONO",
+    "wulan": "WULAN",
+    "yudi": "YUDI",
+    "lina": "LINA",
+    "radio": "RADIO"
   },
   "hud": {
     "objective": "MISI",
@@ -65,6 +91,204 @@
     "filed": "DIARSIPKAN:",
     "allFiled": "SEMUA FRAGMEN SUDAH DIARSIPKAN.\nTERIMA KASIH, KARYAWAN 014.",
     "misfiled": "SALAH ARSIP. CEK LAGI BUKU PANDUAN.",
-    "lookCloser": "LIHAT LEBIH DEKAT."
+    "lookCloser": "LIHAT LEBIH DEKAT.",
+    "notQuite": "Belum pas. Coba lagi.",
+    "solved": "BERES.",
+    "pickSlot": "Sekarang pilih tempatnya.",
+    "pickItem": "Pilih satu kartu dulu.",
+    "swapHint": "Ketuk dua kartu buat tukar posisi, lalu cek.",
+    "check": "CEK URUTAN",
+    "orderCount": "{n} dari {total} sudah di tempat yang benar.",
+    "listen": "DENGAR",
+    "whatSound": "Itu suara apa?",
+    "open": "BUKA"
+  },
+  "memories": {
+    "title": "ARSIP KENANGAN",
+    "tab": "Kenangan",
+    "new": "Kenangan baru:",
+    "pick": "Pilih satu kenangan buat lihat detailnya.",
+    "kinds": {
+      "photo": "Foto",
+      "document": "Dokumen",
+      "object": "Benda",
+      "audio": "Suara"
+    },
+    "m_idcard": {
+      "title": "Kartu ID 014",
+      "desc": "Kartu pegawai Departemen Mimpi. Nomornya 014. Kolom namanya kosong — bukan dihapus, memang nggak pernah diisi."
+    },
+    "m_photo_chair": {
+      "title": "Foto Kursi Kosong",
+      "desc": "Foto kantor yang sama. Kadang kursinya kosong, kadang ada yang duduk. Orangnya pakai tali ID yang sama denganmu."
+    },
+    "m_file014": {
+      "title": "Berkas Karyawan 014",
+      "desc": "\"Karyawan 014 sudah menyelesaikan shift ini.\" Tanggal di berkasnya selalu hari ini."
+    },
+    "m_gaco": {
+      "title": "Gaco Keberuntungan",
+      "desc": "Pecahan genteng pipih yang kamu simpan dari kecil. Kamu nggak tahu kenapa masih ada di saku jaketmu."
+    },
+    "m_kampung_photo": {
+      "title": "Foto Mbah Sum",
+      "desc": "Mbah Sum di bale-bale, tersenyum. Di sebelahnya ada anak kecil berkaos toska. Wajah anak itu kabur, kayak sengaja dihapus."
+    },
+    "m_congklak_seed": {
+      "title": "Biji Congklak Terakhir",
+      "desc": "Mbah menyelipkan satu biji ke tanganmu. \"Buat jaga-jaga, kalau kamu lupa jalan pulang.\""
+    },
+    "m_attendance": {
+      "title": "Daftar Hadir 6B",
+      "desc": "Nomor absen 14 kosong. Tiap kali dibaca, tulisannya pudar lagi. Bu Ratna selalu melompati nomor itu."
+    },
+    "m_notebook": {
+      "title": "Buku Tulis Kelas 6",
+      "desc": "\"Nama saya B…, kelas 6B, nomor absen 14. Cita-cita: kerja di kota biar bisa beliin Mbah kipas angin.\""
+    },
+    "m_classphoto": {
+      "title": "Foto Kelas 6B",
+      "desc": "Foto bareng satu kelas. Satu anak di tengah wajahnya dicoret. Bajunya nggak seragam — kaos toska."
+    },
+    "m_heightmarks": {
+      "title": "Garis Tinggi Badan",
+      "desc": "Coretan pensil di kusen pintu: \"B. 4th\", \"B. 6th\", \"B. 8th\", \"B. 10th\". Garis terakhir cuma tanda tanya."
+    },
+    "m_letter": {
+      "title": "Surat dari Mbah",
+      "desc": "\"Le, kalau kamu sudah besar dan sibuk di kota, jangan lupa pulang. Mbah masak sayur asem tiap Kamis, siapa tahu kamu datang.\""
+    },
+    "m_tape": {
+      "title": "Kaset Rekaman",
+      "desc": "Suara Mbah merekam dirinya sendiri, nyanyi pelan dan nyebut satu nama yang terpotong desisan pita."
+    },
+    "m_album": {
+      "title": "Album Keluarga",
+      "desc": "Halaman terakhir: \"Bima berangkat ke kota, 14 April. Rumah ini akan selalu menunggu.\" Ditulis tangan Mbah."
+    },
+    "m_announcement": {
+      "title": "Pengumuman Panggung",
+      "desc": "\"Perhatian, perhatian. Adik Bima, kaos toska, ditunggu Mbahnya di depan panggung.\" Malam itu kamu tersesat di pasar malam."
+    },
+    "m_fest_photo": {
+      "title": "Poster Anak Hilang",
+      "desc": "Poster lusuh: anak laki-laki, kaos toska, tas cokelat. Fotonya mirip banget sama kamu waktu kecil."
+    },
+    "m_token": {
+      "title": "Token Pasar Malam",
+      "desc": "Koin kuningan bertulisan PM. Mbah selalu beliin lima biji. Nggak pernah cukup, selalu cukup."
+    },
+    "m_name": {
+      "title": "Namamu",
+      "desc": "BIMA. Karyawan 014 adalah kamu — anak yang nomor absennya 14, yang pergi ke kota dan nggak pulang tepat waktu."
+    }
+  },
+  "achievements": {
+    "tab": "Pencapaian",
+    "unlocked": "Pencapaian:",
+    "a_ep01": {
+      "title": "Shift Selesai",
+      "desc": "Tamatkan Episode 01."
+    },
+    "a_ep02": {
+      "title": "Anak Gang",
+      "desc": "Tamatkan Episode 02."
+    },
+    "a_ep03": {
+      "title": "Hadir!",
+      "desc": "Tamatkan Episode 03."
+    },
+    "a_ep04": {
+      "title": "Rumah Masih Ingat",
+      "desc": "Tamatkan Episode 04."
+    },
+    "a_ep05": {
+      "title": "Pulang dari Pasar Malam",
+      "desc": "Tamatkan Episode 05."
+    },
+    "a_ep06": {
+      "title": "Kenangan Terakhir",
+      "desc": "Tamatkan The Final Memory."
+    },
+    "a_home": {
+      "title": "Pulang",
+      "desc": "Pilih untuk membawa kenanganmu pulang."
+    },
+    "a_petak": {
+      "title": "Hong!",
+      "desc": "Menang Petak Umpet."
+    },
+    "a_kelereng": {
+      "title": "Kantong Penuh",
+      "desc": "Menang Kelereng."
+    },
+    "a_tali": {
+      "title": "Kaki Ringan",
+      "desc": "Menang Lompat Tali."
+    },
+    "a_taplak": {
+      "title": "Raja Gunung",
+      "desc": "Menang Taplak Gunung."
+    },
+    "a_congklak": {
+      "title": "Lumbung Penuh",
+      "desc": "Kalahkan lawan di Congklak."
+    },
+    "a_gasing": {
+      "title": "Paling Lama Berputar",
+      "desc": "Menang Arena Gasing."
+    },
+    "a_ularnaga": {
+      "title": "Ekor yang Lolos",
+      "desc": "Menang Ular Naga."
+    },
+    "a_abc": {
+      "title": "Juara Kelas",
+      "desc": "Menang ABC Lima Dasar."
+    },
+    "a_bentengan": {
+      "title": "Benteng Direbut",
+      "desc": "Menang Bentengan."
+    },
+    "a_ringtoss": {
+      "title": "Tepat di Leher",
+      "desc": "Menang lempar gelang."
+    },
+    "a_target": {
+      "title": "Penembak Gabus",
+      "desc": "Menang tembak sasaran."
+    },
+    "a_balloon": {
+      "title": "Dor!",
+      "desc": "Menang pecah balon."
+    },
+    "a_fishing": {
+      "title": "Ikan Mas Emas",
+      "desc": "Tangkap ikan mas emas di kolam pancing."
+    },
+    "a_bedug": {
+      "title": "Penabuh Tengah Malam",
+      "desc": "Menang lomba tabuh bedug."
+    },
+    "a_board": {
+      "title": "Benang Merah",
+      "desc": "Selesaikan Papan Kenangan tanpa salah."
+    },
+    "a_collector": {
+      "title": "Pengarsip Sejati",
+      "desc": "Kumpulkan semua kenangan."
+    }
+  },
+  "summary": {
+    "title": "RINGKASAN",
+    "memories": "Kenangan terkumpul",
+    "achievements": "Pencapaian",
+    "minigames": "Mini-game dimenangkan",
+    "endings": "Akhir cerita ditemukan",
+    "time": "Waktu bermain (bab ini)",
+    "minutes": "{n} menit",
+    "ending_home": "AKHIR: PULANG",
+    "ending_archive": "AKHIR: SHIFT KE-∞",
+    "thanks": "Terima kasih sudah bermain DREAM WORLD."
   }
 }

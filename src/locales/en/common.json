@@ -11,9 +11,23 @@
     "play": "Play",
     "later": "Later",
     "verbs": {
-      "talk": "Talk", "take": "Take", "read": "Read", "use": "Use", "look": "Look", "call": "Call",
-      "open": "Open", "sit": "Sit", "drink": "Drink", "ring": "Ring", "knock": "Knock", "pet": "Pet",
-      "kick": "Kick", "listen": "Listen", "buy": "Buy", "play": "Play", "noteAnomaly": "Note anomaly"
+      "talk": "Talk",
+      "take": "Take",
+      "read": "Read",
+      "use": "Use",
+      "look": "Look",
+      "call": "Call",
+      "open": "Open",
+      "sit": "Sit",
+      "drink": "Drink",
+      "ring": "Ring",
+      "knock": "Knock",
+      "pet": "Pet",
+      "kick": "Kick",
+      "listen": "Listen",
+      "buy": "Buy",
+      "play": "Play",
+      "noteAnomaly": "Note anomaly"
     },
     "errors": {
       "levelMissing": "That level doesn't exist (yet).",
@@ -33,7 +47,19 @@
     "bayu": "BAYU",
     "sari": "SARI",
     "raka": "RAKA",
-    "pakRT": "MR. RT"
+    "pakRT": "MR. RT",
+    "buGuru": "MRS RATNA",
+    "ibuKantin": "CANTEEN LADY",
+    "mc": "MC",
+    "pakSate": "SATAY SELLER",
+    "mbakBalon": "BALLOON SELLER",
+    "bimaKid": "LITTLE KID",
+    "bima": "BIMA",
+    "tono": "TONO",
+    "wulan": "WULAN",
+    "yudi": "YUDI",
+    "lina": "LINA",
+    "radio": "RADIO"
   },
   "hud": {
     "objective": "OBJECTIVE",
@@ -65,6 +91,204 @@
     "filed": "FILED:",
     "allFiled": "ALL FRAGMENTS FILED.\nTHANK YOU, EMPLOYEE 014.",
     "misfiled": "MISFILED. CONSULT THE MANUAL.",
-    "lookCloser": "LOOK CLOSER."
+    "lookCloser": "LOOK CLOSER.",
+    "notQuite": "Not quite. Try again.",
+    "solved": "DONE.",
+    "pickSlot": "Now pick where it goes.",
+    "pickItem": "Pick a card first.",
+    "swapHint": "Tap two cards to swap them, then check.",
+    "check": "CHECK ORDER",
+    "orderCount": "{n} of {total} are in the right place.",
+    "listen": "LISTEN",
+    "whatSound": "What made that sound?",
+    "open": "OPEN"
+  },
+  "memories": {
+    "title": "MEMORY ARCHIVE",
+    "tab": "Memories",
+    "new": "New memory:",
+    "pick": "Pick a memory to see it up close.",
+    "kinds": {
+      "photo": "Photo",
+      "document": "Document",
+      "object": "Object",
+      "audio": "Sound"
+    },
+    "m_idcard": {
+      "title": "ID Card 014",
+      "desc": "A Dream Department staff card. Number 014. The name field is empty — not erased, just never filled in."
+    },
+    "m_photo_chair": {
+      "title": "Photo of an Empty Chair",
+      "desc": "The same office photo. Sometimes the chair is empty, sometimes someone sits in it, wearing your lanyard."
+    },
+    "m_file014": {
+      "title": "Employee 014's File",
+      "desc": "\"Employee 014 has already completed this shift.\" The date on the file is always today."
+    },
+    "m_gaco": {
+      "title": "Lucky Gaco",
+      "desc": "The flat roof-tile shard you kept since you were small. You don't know why it's still in your jacket pocket."
+    },
+    "m_kampung_photo": {
+      "title": "Photo of Granny Sum",
+      "desc": "Granny Sum on her bamboo bench, smiling. Next to her, a child in a teal tee. The child's face is blurred, as if wiped away."
+    },
+    "m_congklak_seed": {
+      "title": "The Last Congklak Seed",
+      "desc": "Granny pressed one seed into your hand. \"Just in case you forget the way home.\""
+    },
+    "m_attendance": {
+      "title": "Class 6B Attendance",
+      "desc": "Number 14 is blank. Every time it's read, the writing fades again. Mrs Ratna always skips that number."
+    },
+    "m_notebook": {
+      "title": "A Grade 6 Exercise Book",
+      "desc": "\"My name is B…, class 6B, number 14. When I grow up I want to work in the city so I can buy Granny a fan.\""
+    },
+    "m_classphoto": {
+      "title": "Class 6B Photo",
+      "desc": "A whole-class photo. One child in the middle has their face scribbled out. Not in uniform — a teal tee."
+    },
+    "m_heightmarks": {
+      "title": "Height Marks",
+      "desc": "Pencil lines on the door frame: \"B. 4\", \"B. 6\", \"B. 8\", \"B. 10\". The last line is just a question mark."
+    },
+    "m_letter": {
+      "title": "A Letter from Granny",
+      "desc": "\"When you're grown and busy in the city, don't forget to come home. I cook sour soup every Thursday, in case you come.\""
+    },
+    "m_tape": {
+      "title": "A Cassette Tape",
+      "desc": "Granny recording herself, humming, saying a name the tape hiss cuts in half."
+    },
+    "m_album": {
+      "title": "The Family Album",
+      "desc": "Last page: \"Bima left for the city, 14 April. This house will always wait.\" In Granny's handwriting."
+    },
+    "m_announcement": {
+      "title": "The Stage Announcement",
+      "desc": "\"Attention please. Little Bima, teal tee, your granny is waiting for you in front of the stage.\" That night you got lost at the fair."
+    },
+    "m_fest_photo": {
+      "title": "Lost Child Poster",
+      "desc": "A worn poster: a boy, teal tee, brown bag. The photo looks just like you as a kid."
+    },
+    "m_token": {
+      "title": "Fair Token",
+      "desc": "A brass coin stamped PM. Granny always bought five. Never enough, always enough."
+    },
+    "m_name": {
+      "title": "Your Name",
+      "desc": "BIMA. Employee 014 is you — the boy who was number 14, who went to the city and didn't come home in time."
+    }
+  },
+  "achievements": {
+    "tab": "Achievements",
+    "unlocked": "Achievement:",
+    "a_ep01": {
+      "title": "Shift Complete",
+      "desc": "Finish Episode 01."
+    },
+    "a_ep02": {
+      "title": "Alley Kid",
+      "desc": "Finish Episode 02."
+    },
+    "a_ep03": {
+      "title": "Present!",
+      "desc": "Finish Episode 03."
+    },
+    "a_ep04": {
+      "title": "The House Remembers",
+      "desc": "Finish Episode 04."
+    },
+    "a_ep05": {
+      "title": "Home from the Fair",
+      "desc": "Finish Episode 05."
+    },
+    "a_ep06": {
+      "title": "The Final Memory",
+      "desc": "Finish The Final Memory."
+    },
+    "a_home": {
+      "title": "Home",
+      "desc": "Choose to take your memories home."
+    },
+    "a_petak": {
+      "title": "Hong!",
+      "desc": "Win Hide and Seek."
+    },
+    "a_kelereng": {
+      "title": "Full Pockets",
+      "desc": "Win Marbles."
+    },
+    "a_tali": {
+      "title": "Light Feet",
+      "desc": "Win Jump Rope."
+    },
+    "a_taplak": {
+      "title": "King of the Mountain",
+      "desc": "Win Taplak Gunung."
+    },
+    "a_congklak": {
+      "title": "Full Storehouse",
+      "desc": "Win at Congklak."
+    },
+    "a_gasing": {
+      "title": "Last One Spinning",
+      "desc": "Win the Spinning Top Arena."
+    },
+    "a_ularnaga": {
+      "title": "The Tail Got Away",
+      "desc": "Win Ular Naga."
+    },
+    "a_abc": {
+      "title": "Top of the Class",
+      "desc": "Win ABC Lima Dasar."
+    },
+    "a_bentengan": {
+      "title": "Base Captured",
+      "desc": "Win Bentengan."
+    },
+    "a_ringtoss": {
+      "title": "Right on the Neck",
+      "desc": "Win Ring Toss."
+    },
+    "a_target": {
+      "title": "Cork Gun Ace",
+      "desc": "Win Target Challenge."
+    },
+    "a_balloon": {
+      "title": "Pop!",
+      "desc": "Win Balloon Pop."
+    },
+    "a_fishing": {
+      "title": "The Golden Carp",
+      "desc": "Catch the golden carp at the fishing pond."
+    },
+    "a_bedug": {
+      "title": "Midnight Drummer",
+      "desc": "Win the drum competition."
+    },
+    "a_board": {
+      "title": "Red Thread",
+      "desc": "Finish the Memory Board without a mistake."
+    },
+    "a_collector": {
+      "title": "True Archivist",
+      "desc": "Collect every memory."
+    }
+  },
+  "summary": {
+    "title": "SUMMARY",
+    "memories": "Memories collected",
+    "achievements": "Achievements",
+    "minigames": "Mini-games won",
+    "endings": "Endings found",
+    "time": "Play time (this chapter)",
+    "minutes": "{n} min",
+    "ending_home": "ENDING: HOME",
+    "ending_archive": "ENDING: SHIFT ∞",
+    "thanks": "Thank you for playing DREAM WORLD."
   }
 }

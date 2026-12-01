@@ -31,7 +31,8 @@
           "label": "Mode",
           "solo": "Solo",
           "duo": "Lawan",
-          "team": "Tim 2v2"
+          "team": "Tim 2v2",
+          "tutorial": "Tutorial"
         },
         "difficulty": {
           "label": "Tingkat kesulitan",
@@ -98,6 +99,17 @@
         "box": "Kotak selesai: {box} / {total}",
         "throws": "Lemparan: {n}",
         "hops": "Lompatan: {n}"
+      },
+      "tut": {
+        "title": "TUTORIAL",
+        "aim": "Panah di meteran bergerak kiri-kanan. Tekan ✕ waktu panahnya di zona hijau — itu arah lemparan gacomu.",
+        "power": "Sekarang tenaga. Hentikan meteran di zona hijau supaya gaco mendarat di kotak yang dituju.",
+        "one": "Kotak tunggal: lompat SATU KAKI (✕) waktu penanda masuk zona.",
+        "two": "Kotak berpasangan: lompat DUA KAKI (○) waktu penanda masuk zona.",
+        "long": "Lompatan panjang melewati kotak gaco — tunggu penandanya pas di zona.",
+        "pickup": "Jaga keseimbangan pakai ◀ ▶ supaya penanda tetap di tengah sampai gaco terambil.",
+        "over": "Bagus! Kamu sudah paham dasar Taplak Gunung.",
+        "retry": "Nggak apa-apa, coba lagi. Di tutorial kamu nggak kehilangan nyawa."
       }
     },
     "congklak": {
@@ -399,6 +411,339 @@
       "summary": "Lompatan terbanyak: {n} (target {target})",
       "winLine": "Sari menghitung keras-keras sampai suaranya serak.",
       "loseLine": "Talinya nyangkut di sandalmu."
+    },
+    "ularnaga": {
+      "name": "ULAR NAGA",
+      "desc": "Ular naga panjangnya bukan kepalang! Jadi ekor yang lolos dari gerbang, lalu gantian jadi gerbang.",
+      "rules": [
+        "1. Dua anak jadi GERBANG. Yang lain jadi ULAR, pegang bahu teman di depan, jalan memutar lewat gerbang sambil bernyanyi.",
+        "2. Saat lagu selesai, gerbang turun. Yang ada di bawahnya tertangkap.",
+        "3. Jadi EKOR: tekan ✕ tiap ketukan biar peganganmu nggak lepas. Pakai ◀ ▶ buat menahan atau merapat, supaya kamu nggak di bawah gerbang pas lagu habis.",
+        "4. Ronde terakhir kamu jadi GERBANG: tekan ✕ buat menurunkan tangan dan menangkap seseorang.",
+        "5. 3 ronde — menangkan 2."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "song": [
+        "Ular naga panjangnya bukan kepalang",
+        "Menjalar-jalar selalu kian kemari",
+        "Umpan yang lezat itulah yang dicari",
+        "Ini dianya yang terbelakang!"
+      ],
+      "lastLine": "…INI DIANYA YANG TERBELAKANG!",
+      "introTail": "Ronde {n}: kamu di ekor. Ikuti iramanya!",
+      "introGate": "Ronde {n}: kamu jadi gerbang!",
+      "letGo": "Peganganmu lepas!",
+      "caughtYou": "Kamu tertangkap gerbang!",
+      "caughtOther": "{name} tertangkap.",
+      "caughtNone": "Nggak ada yang tertangkap.",
+      "gateGot": "Kamu menangkap {name}!",
+      "gateMiss": "Gerbangmu turun di ruang kosong.",
+      "roundWin": "Ronde menang!",
+      "roundLose": "Ronde kalah.",
+      "roleTail": "Ekor ular",
+      "roleGate": "Gerbang",
+      "roundsChip": "Ronde {n}/{total}",
+      "promptTail": "{key} tiap ketukan · ◀ tahan · ▶ rapat",
+      "promptGate": "Tunggu ada yang di bawah, lalu {key}!",
+      "btn": {
+        "back": "TAHAN",
+        "close": "RAPAT",
+        "step": "IRAMA",
+        "drop": "TURUN!"
+      },
+      "summary": "Ronde: menang {w} — kalah {l}",
+      "summaryBeats": "Ketukan pas: {hits} · meleset: {misses}",
+      "winLine": "Kamu lolos sampai lagu terakhir.",
+      "loseLine": "Gerbangnya turun tepat di atasmu."
+    },
+    "abc": {
+      "name": "ABC LIMA DASAR",
+      "desc": "Tunjukkan jari, hitung hurufnya, tulis kata secepat mungkin. Kosakata dicek offline.",
+      "rules": [
+        "1. Semua menyanyikan \"A-B-C lima dasar!\" sambil menunjukkan 0–5 jari.",
+        "2. Jumlah semua jari dihitung dari A: 1 = A, 2 = B, dan seterusnya.",
+        "3. Tulis satu kata untuk setiap kategori yang diawali huruf itu (Hewan, Makanan, Kota, Benda, Nama).",
+        "4. Kata sah dan hanya kamu yang menulis: 10 poin. Sah tapi ada yang sama: 5. Salah huruf / tidak ada di kamus / kosong: 0.",
+        "5. Skor tertinggi setelah semua ronde menang."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "rivals": {
+          "label": "Jumlah lawan",
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "categories": {
+          "label": "Kategori",
+          "3": "3",
+          "5": "5"
+        },
+        "time": {
+          "label": "Batas waktu",
+          "0": "Tanpa batas",
+          "45": "45 s",
+          "90": "90 s"
+        },
+        "rounds": {
+          "label": "Ronde",
+          "1": "1 ronde",
+          "3": "3 ronde"
+        }
+      },
+      "roundN": "RONDE {n} DARI {total}",
+      "chant": "A — B — C — LIMA DASAR!",
+      "pickFingers": "Berapa jari yang kamu tunjukkan?",
+      "counting": "Menghitung:",
+      "cats": {
+        "hewan": "Hewan",
+        "makanan": "Makanan",
+        "kota": "Kota",
+        "benda": "Benda",
+        "nama": "Nama orang"
+      },
+      "btn": {
+        "done": "SELESAI",
+        "next": "RONDE BERIKUTNYA",
+        "finish": "LIHAT HASIL"
+      },
+      "results": "Hasil ronde",
+      "total": "Total",
+      "legend": "Hijau 10 · kuning 5 (sama dengan orang lain) · merah 0",
+      "pts": "{n} poin",
+      "summaryLine": "{name}: {n} poin",
+      "winLine": "Bu Ratna menulis namamu di papan: JUARA KELAS.",
+      "loseLine": "Dimas menang tipis. Dia nyengir lebar."
+    },
+    "bentengan": {
+      "name": "BENTENGAN",
+      "desc": "Rebut benteng lawan! Yang terakhir menyentuh benteng, dia yang paling kuat.",
+      "rules": [
+        "1. Dua tim, masing-masing punya benteng (pohon).",
+        "2. Kekuatan = seberapa baru kamu menyentuh bentengmu sendiri. Kalau bertemu lawan, yang lebih baru menyentuh benteng menangkap yang lain.",
+        "3. Yang tertangkap jadi tawanan di samping benteng lawan. Sentuh temanmu yang tertawan untuk membebaskannya.",
+        "4. Sentuh benteng lawan tanpa tertangkap = timmu menang.",
+        "5. Waktu habis: tim dengan tawanan lebih banyak menang. Lingkaran di kakimu menunjukkan kekuatanmu."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "rivals": {
+          "label": "Jumlah lawan",
+          "2": "2",
+          "3": "3"
+        },
+        "time": {
+          "label": "Waktu",
+          "90": "90 s",
+          "150": "150 s",
+          "240": "240 s"
+        }
+      },
+      "start": "Bentengan dimulai! Benteng kita pohon hijau.",
+      "freed": "{name} bebas!",
+      "caught": "{name} tertangkap!",
+      "caughtYou": "Kamu tertangkap! Tunggu teman menolong.",
+      "baseWin": "{name} merebut benteng lawan!",
+      "baseLose": "{name} merebut benteng kita!",
+      "allWin": "Semua lawan tertangkap!",
+      "allLose": "Seluruh tim kita tertangkap.",
+      "timeUp": "Waktu habis!",
+      "prompt": "Gerak bebas · sentuh bentengmu untuk mengisi kekuatan",
+      "summary": "Tawanan: kita {a} — lawan {b}",
+      "winLine": "Kalian bersorak di bawah pohon lawan.",
+      "loseLine": "Bel masuk berbunyi sebelum kalian sempat membalas."
+    },
+    "ringtoss": {
+      "name": "LEMPAR GELANG",
+      "desc": "Lempar gelang ke leher botol. Botol paling belakang nilainya paling besar.",
+      "rules": [
+        "1. Arah gelang berayun kiri-kanan (atau atur pakai ◀ ▶). Tekan ✕ untuk mengunci.",
+        "2. Hentikan meteran tenaga: makin kuat, makin jauh.",
+        "3. Gelang yang masuk ke leher botol dapat poin: baris depan 1, tengah 2, belakang 3.",
+        "4. 8 gelang. Capai target poin untuk menang."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "winLine": "Gelangnya berdenting di leher botol.",
+      "loseLine": "Gelangnya memantul jatuh."
+    },
+    "target": {
+      "name": "TEMBAK SASARAN",
+      "desc": "Sasaran kaleng bergerak di tiga rel. Bidik dan tembak pakai pistol gabus.",
+      "rules": [
+        "1. Gerakkan bidikan pakai stik / geser, atau ketuk langsung di layar.",
+        "2. Tekan ✕ atau ketuk untuk menembak.",
+        "3. Setiap beberapa kali kena, sasaran makin cepat.",
+        "4. 40 detik. Capai target untuk menang."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "winLine": "Kaleng terakhir terguling.",
+      "loseLine": "Gabusnya habis."
+    },
+    "balloon": {
+      "name": "PECAH BALON",
+      "desc": "Balon melayang naik. Lempar anak panah sebelum balonnya lolos.",
+      "rules": [
+        "1. Ketuk balon (atau bidik + ✕) untuk melempar anak panah.",
+        "2. Anak panah butuh waktu sebentar untuk sampai — bidik sedikit di atas balon.",
+        "3. 40 detik. Pecahkan cukup balon untuk menang."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "winLine": "Dor! Dor! Dor!",
+      "loseLine": "Balon-balon lolos ke langit malam."
+    },
+    "booth": {
+      "ringtoss": {
+        "name": "LEMPAR GELANG",
+        "intro": "Lempar gelangnya ke leher botol!",
+        "hit": "Masuk! +{n}",
+        "miss": "Meleset.",
+        "promptAim": "BIDIK — {key} buat kunci",
+        "promptPower": "TENAGA — {key} buat lempar"
+      },
+      "target": {
+        "name": "TEMBAK SASARAN",
+        "intro": "Tembak sebanyak mungkin!",
+        "prompt": "Bidik & {key} / ketuk untuk menembak"
+      },
+      "balloon": {
+        "name": "PECAH BALON",
+        "intro": "Pecahkan balonnya!",
+        "prompt": "Ketuk balon / bidik & {key}"
+      },
+      "btn": {
+        "lock": "KUNCI",
+        "throw": "LEMPAR"
+      },
+      "scoreChip": "{n}/{need} poin",
+      "ringsLeft": "{n} gelang",
+      "winMsg": "MENANG HADIAH!",
+      "loseMsg": "Belum dapat hadiah…",
+      "summary": "Skor {n} dari target {need} · {shots} lemparan/tembakan",
+      "name": "PASAR MALAM"
+    },
+    "fishing": {
+      "name": "KOLAM PANCING",
+      "desc": "Pilih umpan, lempar kail, sentak tepat waktu, lalu tarik pelan-pelan.",
+      "rules": [
+        "1. Pilih umpan: cacing, roti, atau pelet. Tiap ikan punya umpan kesukaan.",
+        "2. Hentikan meteran tenaga untuk melempar pelampung.",
+        "3. Tunggu. Pelampung bergoyang dulu — sentak (✕) saat pelampung tenggelam!",
+        "4. Tahan ✕ untuk menggulung. Jaga tegangan senar di zona hijau: terlalu kencang senarnya putus, terlalu kendur ikannya lepas.",
+        "5. Ikan langka bernilai lebih besar. Capai target sebelum waktu habis."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "bait": {
+        "cacing": "CACING",
+        "roti": "ROTI",
+        "pelet": "PELET"
+      },
+      "fish": {
+        "mas": "Ikan mas",
+        "nila": "Nila",
+        "lele": "Lele",
+        "koi": "Koi",
+        "emas": "Ikan mas emas"
+      },
+      "btn": {
+        "cast": "LEMPAR",
+        "strike": "SENTAK",
+        "reel": "GULUNG"
+      },
+      "promptBait": "Pilih umpan",
+      "promptCast": "TENAGA — {key} buat lempar",
+      "promptWait": "Tunggu sampai pelampung tenggelam…",
+      "promptBite": "SEKARANG! {key}!",
+      "promptReel": "Tahan {key} buat gulung · jaga di zona hijau",
+      "bite": "Dimakan!",
+      "early": "Kecepetan! Ikannya kabur.",
+      "slow": "Kelamaan… umpannya habis.",
+      "snap": "Senarnya putus!",
+      "slip": "Ikannya lepas.",
+      "caught": "Dapat {fish}! +{n}",
+      "scoreChip": "{n}/{need} poin",
+      "winMsg": "Ember penuh!",
+      "loseMsg": "Waktu habis…",
+      "summary": "Poin {n} dari {need}",
+      "none": "Belum ada tangkapan.",
+      "winLine": "Ikannya dimasukkan ke plastik berisi air. Kamu menamainya \"Mbah\".",
+      "loseLine": "Ikan-ikan terus berenang memutar."
+    },
+    "bedug": {
+      "name": "LOMBA TABUH BEDUG",
+      "desc": "Tabuh bedug mengikuti irama. DUNG di tengah, TAK di pinggir.",
+      "rules": [
+        "1. Ketukan turun di dua jalur menuju garis.",
+        "2. DUNG: ○ / sisi kiri layar. TAK: ✕ / sisi kanan layar.",
+        "3. Pas di garis: 100 poin. Hampir: 50. Meleset: 0 dan kombo putus.",
+        "4. Capai skor target untuk menang piala."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        }
+      },
+      "dung": "DUNG",
+      "tak": "TAK",
+      "prompt": "Ketuk kiri = DUNG · kanan = TAK",
+      "j": {
+        "pas": "PAS!",
+        "ok": "LUMAYAN",
+        "miss": "MELESET"
+      },
+      "scoreChip": "{n} / target {need}",
+      "winMsg": "JUARA!",
+      "loseMsg": "Iramanya belum pas…",
+      "summary": "Skor {n}/{max} · kombo terbaik {combo}",
+      "winLine": "Penonton bersorak. Pialanya plastik, tapi berat di tanganmu.",
+      "loseLine": "Bedugnya masih bergema."
     }
   }
 }

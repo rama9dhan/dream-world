@@ -49,6 +49,98 @@
           "desc": "Tantangan dari Bayu: gasing yang terakhir berputar yang menang."
         }
       }
+    },
+    "ep03": {
+      "title": "KELAS TERAKHIR",
+      "short": "Ep. 03",
+      "desc": "SD Negeri 014. Bel masuk masih bunyi, papan tulis masih berdebu kapur. Di daftar hadir kelas 6B ada satu nama yang hilang setiap kali dibaca — nomor 14.",
+      "levels": {
+        "l1": {
+          "title": "Gerbang Sekolah",
+          "desc": "Ketemu Bu Ratna, lalu main ular naga di halaman sekolah."
+        },
+        "l2": {
+          "title": "Kelas 6B",
+          "desc": "Absen pagi, daftar hadir yang aneh, dan ABC lima dasar."
+        },
+        "l3": {
+          "title": "Lapangan",
+          "desc": "Jam istirahat: rebut benteng lawan di Bentengan."
+        },
+        "l4": {
+          "title": "Murid yang Hilang",
+          "desc": "Sekolah sudah sepi. Cari tahu siapa murid nomor 14."
+        }
+      }
+    },
+    "ep04": {
+      "title": "RUMAH YANG MENGINGAT",
+      "short": "Ep. 04",
+      "desc": "Rumah tua Mbah Sum, tengah malam. Setiap kali kamu balik ke sebuah ruangan, isinya sedikit berubah — seperti rumah ini lagi berusaha mengingat sesuatu.",
+      "levels": {
+        "l1": {
+          "title": "Pintu Depan",
+          "desc": "Cari kunci, buka pintu, lihat foto pertama."
+        },
+        "l2": {
+          "title": "Ruang Tamu",
+          "desc": "Tata ulang perabot sesuai foto lama. Ada yang tersembunyi."
+        },
+        "l3": {
+          "title": "Kamar",
+          "desc": "Laci, surat, dan suara-suara pagi yang dulu membangunkanmu."
+        },
+        "l4": {
+          "title": "Album Keluarga",
+          "desc": "Kumpulkan foto, susun kenangannya, buka dokumen terakhir."
+        }
+      }
+    },
+    "ep05": {
+      "title": "PASAR MALAM TANPA AKHIR",
+      "short": "Ep. 05",
+      "desc": "Pasar malam yang nggak pernah tutup. Semua pengunjung kenal kamu, tapi nggak ada yang ingat kapan pasar malamnya mulai.",
+      "levels": {
+        "l1": {
+          "title": "Gerbang Pasar Malam",
+          "desc": "Ambil peta, kumpulkan token, buka stan permainan."
+        },
+        "l2": {
+          "title": "Stan Permainan",
+          "desc": "Lempar gelang, tembak sasaran, pecah balon."
+        },
+        "l3": {
+          "title": "Kolam Pancing",
+          "desc": "Pilih umpan, lempar kail, tarik pelan-pelan."
+        },
+        "l4": {
+          "title": "Pertunjukan Tengah Malam",
+          "desc": "Lomba tabuh bedug, petunjuk terakhir, dan sebuah pengumuman."
+        }
+      }
+    },
+    "ep06": {
+      "title": "KENANGAN TERAKHIR",
+      "short": "Finale",
+      "desc": "Kembali ke Departemen Mimpi. Sayap arsip yang dulu terkunci sekarang terbuka, dan semua yang kamu kumpulkan ternyata saling terhubung. Siapa sebenarnya Karyawan 014?",
+      "levels": {
+        "l1": {
+          "title": "Kembali ke Arsip",
+          "desc": "Sayap barat arsip, tiga berkas, dan pintu nomor 014."
+        },
+        "l2": {
+          "title": "Koneksi Kenangan",
+          "desc": "Hubungkan kenangan dari lima episode di Papan Kenangan."
+        },
+        "l3": {
+          "title": "Mimpi Asal",
+          "desc": "Dunia yang tersusun dari semua dunia. Bawa pulang empat serpihan."
+        },
+        "l4": {
+          "title": "Kenangan Terakhir",
+          "desc": "Fajar di bale-bale Mbah Sum. Sebuah pilihan."
+        }
+      }
     }
   }
 }

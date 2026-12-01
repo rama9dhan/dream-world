@@ -21,7 +21,7 @@ function safeSet(key, val) {
 }
 function safeDel(key) { try { localStorage.removeItem(key); } catch { /* ignore */ } }
 
-const empty = () => ({ version: 2, episodes: {}, last: null, unlockAll: false });
+const empty = () => ({ version: 3, episodes: {}, last: null, unlockAll: false, memories: [], achievements: [], minigames: {}, endings: [] });
 
 export class ProgressStore {
   constructor(namespace = 'player') {
@@ -33,6 +33,11 @@ export class ProgressStore {
       this.data = empty();
       if (namespace === 'player') this._migrateLegacy();
     }
+    // v2 → v3: cross-episode memory archive, achievements, mini-game records, endings
+    const e = empty();
+    for (const k of ['memories', 'achievements', 'endings']) if (!Array.isArray(this.data[k])) this.data[k] = e[k];
+    if (!this.data.minigames || typeof this.data.minigames !== 'object') this.data.minigames = {};
+    this.data.version = 3;
   }
 
   _migrateLegacy() {
@@ -111,6 +116,19 @@ export class ProgressStore {
     this.persist();
   }
   clearRun(epId) { this._ep(epId).save = null; if (this.data.last?.episode === epId) this.data.last = null; this.persist(); }
+  // ── memory archive / achievements / records (shared by all episodes)
+  hasMemory(id) { return this.data.memories.includes(id); }
+  addMemory(id) { if (this.hasMemory(id)) return false; this.data.memories.push(id); this.persist(); return true; }
+  hasAchievement(id) { return this.data.achievements.includes(id); }
+  addAchievement(id) { if (this.hasAchievement(id)) return false; this.data.achievements.push(id); this.persist(); return true; }
+  recordMinigame(id, result) {
+    const r = this.data.minigames[id] || (this.data.minigames[id] = { played: 0, won: 0 });
+    r.played++; if (result === 'win') r.won++;
+    this.persist();
+    return r;
+  }
+  addEnding(id) { if (!this.data.endings.includes(id)) { this.data.endings.push(id); this.persist(); } }
+
   setUnlockAll(v) { this.data.unlockAll = !!v; this.persist(); }
 
   resetLevel(epId, levelId) {

@@ -13,6 +13,12 @@ import { GasingArena } from './GasingArena.js';
 import { PetakUmpet } from './PetakUmpet.js';
 import { Kelereng } from './Kelereng.js';
 import { LompatTali } from './LompatTali.js';
+import { UlarNaga } from './UlarNaga.js';
+import { AbcLimaDasar } from './AbcLimaDasar.js';
+import { Bentengan } from './Bentengan.js';
+import { BoothGame } from './BoothGame.js';
+import { Fishing } from './Fishing.js';
+import { Bedug } from './Bedug.js';
 
 export const MINIGAMES = {
   petak: {
@@ -46,12 +52,12 @@ export const MINIGAMES = {
   taplak: {
     id: 'taplak', cls: TaplakGunung, host: { episode: 'ep02', level: 'l2' },
     options: [
-      { id: 'mode', values: ['solo', 'duo', 'team'], default: 'duo' },
-      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'mode', values: ['tutorial', 'solo', 'duo', 'team'], default: 'duo' },
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal', showIf: { mode: ['solo', 'duo', 'team'] } },
       { id: 'players', values: [2, 3, 4], default: 2, showIf: { mode: ['duo'] } },
       { id: 'opponents', type: 'multi', values: ['dimas', 'putri', 'bayu', 'sari'], default: ['dimas'], showIf: { mode: ['duo', 'team'] },
         count: (o) => (o.mode === 'team' ? 3 : Math.max(1, Number(o.players) - 1)) },
-      { id: 'length', values: ['short', 'full'], default: 'full' },
+      { id: 'length', values: ['short', 'full'], default: 'full', showIf: { mode: ['solo', 'duo', 'team'] } },
     ],
   },
   congklak: {
@@ -73,6 +79,38 @@ export const MINIGAMES = {
     ],
   },
 };
+
+// ── Episode 03 — The Last Class
+Object.assign(MINIGAMES, {
+  ularnaga: {
+    id: 'ularnaga', cls: UlarNaga, host: { episode: 'ep03', level: 'l1' },
+    options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }],
+  },
+  abc: {
+    id: 'abc', cls: AbcLimaDasar, host: { episode: 'ep03', level: 'l2' },
+    options: [
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'rivals', values: [1, 2, 3], default: 2 },
+      { id: 'categories', values: [3, 5], default: 5 },
+      { id: 'time', values: [0, 45, 90], default: 90 },
+      { id: 'rounds', values: [1, 3], default: 3 },
+    ],
+  },
+  bentengan: {
+    id: 'bentengan', cls: Bentengan, host: { episode: 'ep03', level: 'l3' },
+    options: [
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'rivals', values: [2, 3], default: 3 },
+      { id: 'time', values: [90, 150, 240], default: 150 },
+    ],
+  },
+  // ── Episode 05 — The Neverending Festival
+  ringtoss: { id: 'ringtoss', variant: 'ringtoss', cls: BoothGame, host: { episode: 'ep05', level: 'l2' }, options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }] },
+  target: { id: 'target', variant: 'target', cls: BoothGame, host: { episode: 'ep05', level: 'l2' }, options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }] },
+  balloon: { id: 'balloon', variant: 'balloon', cls: BoothGame, host: { episode: 'ep05', level: 'l2' }, options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }] },
+  fishing: { id: 'fishing', cls: Fishing, host: { episode: 'ep05', level: 'l3' }, options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }] },
+  bedug: { id: 'bedug', cls: Bedug, host: { episode: 'ep05', level: 'l4' }, options: [{ id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' }] },
+});
 
 export function defaultOptions(def) {
   const o = {};

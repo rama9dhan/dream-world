@@ -3,8 +3,10 @@
 // update, setEntityVisible, dispose). Register new types here.
 import { Environment } from './Environment.js';
 import { Kampung } from './Kampung.js';
+import { Scene } from './Scene.js';
 
 export const WORLD_TYPES = {
   room: Environment,
   kampung: Kampung,
+  scene: Scene,
 };

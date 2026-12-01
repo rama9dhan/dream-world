@@ -46,6 +46,18 @@ export class EpisodeManager {
         else if (c.document) await ui.document(this.documentFor(c.document));
         else if (c.note) await ui.thought(t(this.k(`notes.${c.note}`)), g);
         else if (c.narrate) await ui.dialogue(this.narration(c.narrate), this.ep.speakers, g);
+        else if (c.if) { await this.run(this.state.test(c.if) ? (c.then || []) : (c.else || [])); if (g.runToken !== runToken) return; }
+        else if (c.memory) g.giveMemory(c.memory);
+        else if (c.choice) {
+          const def = this.ep.choices?.[c.choice];
+          if (def) {
+            const pick = await ui.choice(t(this.k(`choices.${c.choice}.title`)), def.options.map((o) => ({ id: o.id, label: t(this.k(`choices.${c.choice}.${o.id}`)), sub: t(this.k(`choices.${c.choice}.${o.id}_sub`)) })));
+            const opt = def.options.find((o) => o.id === pick);
+            if (opt) { await this.run(opt.do); return; }
+          }
+        }
+        else if (c.endGame) { await g.endGame(c.endGame); return; }
+        else if (c.achieve) g.achieve(c.achieve);
         else if (c.flag) this.state.flags.add(c.flag);
         else if (c.unflag) this.state.flags.delete(c.unflag);
         else if (c.give) {

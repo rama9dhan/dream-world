@@ -13,7 +13,8 @@
     "confirmNew": "Start over? Your current Episode 01 run will be lost.",
     "confirmRestart": "Restart this level from its beginning?",
     "nextLevelPrompt": "Continue to the next level: {level}?",
-    "returnToMenu": "Return to Main Menu"
+    "returnToMenu": "Return to Main Menu",
+    "freePlay": "FREE PLAY"
   },
   "select": {
     "kicker": "CASE FILES",
@@ -27,7 +28,11 @@
     "play": "PLAY",
     "resume": "RESUME",
     "testMinigame": "TEST MINI-GAME",
-    "lockedHint": "Finish the previous level to unlock this one."
+    "lockedHint": "Finish the previous level to unlock this one.",
+    "finale": "FINALE",
+    "playDirect": "Play directly:",
+    "freeNote": "Play any unlocked mini-game. Story progress is not affected.",
+    "record": "won {won}/{played}"
   },
   "pause": {
     "title": "PAUSED",

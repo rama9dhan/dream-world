@@ -459,6 +459,784 @@
           "dimas",
           "Grab your gaco. Same lucky tile as always."
         ]
+      ],
+      "tono_idle": [
+        [
+          "tono",
+          "I'm looking for my ball. It got stuck on Mr RT's roof yesterday."
+        ]
+      ],
+      "wulan_idle": [
+        [
+          "wulan",
+          "You're the kite champion, right? With the glass-coated string?"
+        ]
+      ],
+      "yudi_idle": [
+        [
+          "yudi",
+          "Bayu cheats at marbles. His shooter is huge!"
+        ]
+      ],
+      "lina_idle": [
+        [
+          "lina",
+          "After jump rope I'm buying an ice lolly from Granny Sum."
+        ]
+      ]
+    },
+    "ep03": {
+      "guru_gate": [
+        [
+          "guru",
+          "Morning! Are you… a new pupil?"
+        ],
+        [
+          "guru",
+          "No, wait. I feel like I've seen your face before. Every morning, once."
+        ],
+        [
+          "guru",
+          "Well, before the bell, go and play with the others. Putri is looking for ular naga players."
+        ]
+      ],
+      "guru_gate_idle": [
+        [
+          "guru",
+          "No running near the flagpole, please."
+        ]
+      ],
+      "putri_early": [
+        [
+          "putri",
+          "Say good morning to Mrs Ratna first! You'll get told off."
+        ]
+      ],
+      "putri_ular": [
+        [
+          "putri",
+          "Ular naga! Dimas and I are the gate."
+        ],
+        [
+          "putri",
+          "You go at the tail. Hold the shoulders in front, follow the song — and don't be under the gate when the song ends!"
+        ]
+      ],
+      "putri_idle": [
+        [
+          "putri",
+          "The bell's about to ring. Where do you sit now?"
+        ]
+      ],
+      "dimas_ular": [
+        [
+          "dimas",
+          "Play ular naga with Putri first! I'm the gate."
+        ]
+      ],
+      "dimas_bt": [
+        [
+          "dimas",
+          "Bentengan! Our team: me, you, Sari. Our base is the left tree."
+        ],
+        [
+          "dimas",
+          "Remember: whoever touched base most recently is strongest. If you get caught, wait to be rescued."
+        ]
+      ],
+      "dimas_idle": [
+        [
+          "dimas",
+          "This is fun. Like before."
+        ]
+      ],
+      "bayu_idle": [
+        [
+          "bayu",
+          "Spinning tops again after school, okay!"
+        ]
+      ],
+      "sari_idle": [
+        [
+          "sari",
+          "I'm on duty today. Wipe the board, water the flowers."
+        ]
+      ],
+      "raka_idle": [
+        [
+          "raka",
+          "I heard a pupil's name disappeared from the register. Creepy, right?"
+        ]
+      ],
+      "tono_idle": [
+        [
+          "tono",
+          "The canteen isn't open yet. My stomach is giving a concert."
+        ]
+      ],
+      "wulan_idle": [
+        [
+          "wulan",
+          "I brought fried rice. Want some?"
+        ]
+      ],
+      "ular_win": [
+        [
+          "putri",
+          "Wow, you kept getting away!"
+        ],
+        [
+          "dimas",
+          "The bell! Let's go to class!"
+        ]
+      ],
+      "ular_lose": [
+        [
+          "putri",
+          "Caught you! Hehe. Again?"
+        ]
+      ],
+      "kantin_closed": [
+        [
+          "kantin",
+          "It's not recess yet, dear. Later."
+        ]
+      ],
+      "kantin_buy": [
+        [
+          "kantin",
+          "Sweet iced tea? Here, free for you. You used to be my regular."
+        ]
+      ],
+      "kantin_idle": [
+        [
+          "kantin",
+          "Careful, it's slippery by the tap."
+        ]
+      ],
+      "guru_recess": [
+        [
+          "guru",
+          "Play nicely. No pushing."
+        ]
+      ],
+      "guru_sit": [
+        [
+          "guru",
+          "Sit at your desk first. I'm taking the register."
+        ]
+      ],
+      "absen": [
+        [
+          "guru",
+          "Register. Number one, Agus."
+        ],
+        [
+          "system",
+          "\"Present!\""
+        ],
+        [
+          "guru",
+          "Number twelve, Putri… number thirteen, Raka…"
+        ],
+        [
+          "guru",
+          "Number fifteen, Sari."
+        ],
+        [
+          "player",
+          "(She skipped number fourteen.)"
+        ],
+        [
+          "guru",
+          "Everyone's here."
+        ]
+      ],
+      "guru_book_hint": [
+        [
+          "guru",
+          "The register is on my desk. Why? Is something odd?"
+        ]
+      ],
+      "guru_book": [
+        [
+          "guru",
+          "Number fourteen? There is no number fourteen, dear. There never was."
+        ],
+        [
+          "guru",
+          "…Why do I feel dizzy. Anyway, before the lesson let's play ABC Lima Dasar."
+        ]
+      ],
+      "guru_abc": [
+        [
+          "guru",
+          "ABC Lima Dasar! Show your fingers, count the letter, then write one word for each category."
+        ],
+        [
+          "guru",
+          "A word only you wrote scores ten. If someone else wrote it too, five."
+        ]
+      ],
+      "guru_class_idle": [
+        [
+          "guru",
+          "Do page fourteen, please."
+        ]
+      ],
+      "abc_win": [
+        [
+          "guru",
+          "Clever! What a vocabulary."
+        ],
+        [
+          "guru",
+          "Ding-ding-ding — recess! Everyone out, and buy something healthy."
+        ]
+      ],
+      "abc_lose": [
+        [
+          "guru",
+          "So close! Try again?"
+        ]
+      ],
+      "dimas_class": [
+        [
+          "dimas",
+          "Psst. Did you do the homework?"
+        ]
+      ],
+      "putri_class": [
+        [
+          "putri",
+          "That desk over there… whose is it? It's always empty."
+        ]
+      ],
+      "bayu_class": [
+        [
+          "bayu",
+          "I'm sleeping. Wake me if there's a test."
+        ]
+      ],
+      "wulan_class": [
+        [
+          "wulan",
+          "I lost my pencil again."
+        ]
+      ],
+      "tono_class": [
+        [
+          "tono",
+          "I'm hungry."
+        ]
+      ],
+      "raka_class": [
+        [
+          "raka",
+          "Mrs Ratna never calls number 14. Did you notice?"
+        ]
+      ],
+      "bt_win": [
+        [
+          "dimas",
+          "WE TOOK THEIR BASE!"
+        ],
+        [
+          "dimas",
+          "…Huh, it's afternoon already? Recess just started."
+        ]
+      ],
+      "bt_lose": [
+        [
+          "dimas",
+          "Aw, we lost. One more round!"
+        ]
+      ],
+      "guru_forget": [
+        [
+          "guru",
+          "You're still here? It's late, dear."
+        ],
+        [
+          "guru",
+          "Pupil number fourteen? I… remember a child who drew kites on his desk."
+        ],
+        [
+          "guru",
+          "He moved to the city. Or… did I forget? His name is on the tip of my tongue."
+        ],
+        [
+          "guru",
+          "Why does it feel like something erases it every time I try to remember?"
+        ]
+      ],
+      "guru_late_idle": [
+        [
+          "guru",
+          "Go home, dear. Someone is waiting for you, aren't they?"
+        ]
+      ]
+    },
+    "ep04": {
+      "radio_self": [
+        [
+          "radio",
+          "…kssshh… a keroncong song for our listeners in the next alley… kssshh…"
+        ],
+        [
+          "radio",
+          "…for a grandchild far away in the city, from Granny… kssshh… don't forget to eat…"
+        ]
+      ],
+      "tape": [
+        [
+          "mbah",
+          "(Granny's voice, recording herself) Testing… testing. Is this thing on?"
+        ],
+        [
+          "mbah",
+          "It's Granny. You hardly ever call, so I'm recording this."
+        ],
+        [
+          "mbah",
+          "Yesterday I made your favourite sour soup. Too much. I gave some to Dimas."
+        ],
+        [
+          "mbah",
+          "If you hear this… don't rush. I'm right here. Waiting."
+        ]
+      ],
+      "mbah_echo": [
+        [
+          "mbah",
+          "(faint, like a photo left in the sun) Oh, you're home?"
+        ],
+        [
+          "mbah",
+          "The photos are everywhere, aren't they. I always did tuck photos in odd places."
+        ]
+      ],
+      "mbah_echo_end": [
+        [
+          "mbah",
+          "The house remembers everything now. Only you are left."
+        ]
+      ]
+    },
+    "ep05": {
+      "sate_hi": [
+        [
+          "sate",
+          "Satay! Hey, you're Granny Sum's grandson! All grown up."
+        ],
+        [
+          "sate",
+          "Wait, why did I say grown up? You were this small a minute ago…"
+        ]
+      ],
+      "sate_idle": [
+        [
+          "sate",
+          "The fair never closes. I never go home either. Heh."
+        ]
+      ],
+      "balon_hi": [
+        [
+          "balon",
+          "One balloon? The teal one, like the tee you used to wear."
+        ]
+      ],
+      "jaga_map": [
+        [
+          "jaga",
+          "Get a map by the gate first."
+        ]
+      ],
+      "jaga_tokens": [
+        [
+          "jaga",
+          "The booths open when you bring five tokens. They're scattered all over the fair."
+        ]
+      ],
+      "jaga_open": [
+        [
+          "jaga",
+          "Five tokens! Go on, every booth is open for you."
+        ],
+        [
+          "jaga",
+          "Ring toss, target shoot, balloon pop. Win all three!"
+        ]
+      ],
+      "jaga_idle": [
+        [
+          "jaga",
+          "The prize is a stuffed toy. It's been the same toy for years."
+        ]
+      ],
+      "booth_win": [
+        [
+          "jaga",
+          "Brilliant! Take your prize!"
+        ]
+      ],
+      "booth_lose": [
+        [
+          "jaga",
+          "So close! Have another go."
+        ]
+      ],
+      "booths_done": [
+        [
+          "jaga",
+          "All three! Off you go, try the fishing pond on the east side."
+        ]
+      ],
+      "pancing_hi": [
+        [
+          "raka",
+          "Fishing? Pick a bait first. Catfish like worms, carp like bread."
+        ],
+        [
+          "raka",
+          "They say there's a golden carp in this pond. Nobody's caught it yet."
+        ]
+      ],
+      "pancing_closed": [
+        [
+          "raka",
+          "The pond opens once the booths are busy."
+        ]
+      ],
+      "pancing_idle": [
+        [
+          "raka",
+          "The fish just go round and round. Like this fair."
+        ]
+      ],
+      "fish_win": [
+        [
+          "raka",
+          "Nice! Hey — hear that? An announcement from the stage. Something about a midnight show."
+        ]
+      ],
+      "fish_lose": [
+        [
+          "raka",
+          "It got away! Try again."
+        ]
+      ],
+      "mc_wait": [
+        [
+          "mc",
+          "Patience, patience! The midnight show hasn't started yet!"
+        ]
+      ],
+      "mc_bedug": [
+        [
+          "mc",
+          "Ladies and gentlemen! The drum competition begins!"
+        ],
+        [
+          "mc",
+          "Follow the rhythm — DUNG in the middle, TAK on the rim. The best timing takes home the trophy!"
+        ]
+      ],
+      "bedug_win": [
+        [
+          "mc",
+          "Champion! Everyone, a round of applause!"
+        ],
+        [
+          "mc",
+          "And now… an important announcement. But the note is missing! Has anyone seen it?"
+        ],
+        [
+          "player",
+          "(There must be clues around the stage.)"
+        ]
+      ],
+      "bedug_lose": [
+        [
+          "mc",
+          "A round of applause for trying! Another go?"
+        ]
+      ],
+      "mc_clues": [
+        [
+          "mc",
+          "The announcement note… it was around here. Look near the stage."
+        ]
+      ],
+      "mc_idle": [
+        [
+          "mc",
+          "This fair won't close until everything lost is found."
+        ]
+      ],
+      "mbah_search": [
+        [
+          "mbah",
+          "(Granny searches the crowd, she doesn't see you) Dear? Where are you?"
+        ],
+        [
+          "mbah",
+          "You were on the carousel a moment ago…"
+        ]
+      ],
+      "announcement": [
+        [
+          "mc",
+          "Attention, please."
+        ],
+        [
+          "mc",
+          "Little Bima, teal tee, green shorts, brown bag."
+        ],
+        [
+          "mc",
+          "Your granny is waiting for you in front of the stage. Once more — little Bima, your granny is waiting."
+        ]
+      ],
+      "mbah_found": [
+        [
+          "mbah",
+          "There you are! Thank God."
+        ],
+        [
+          "mbah",
+          "Don't wander off again. I can't run after you any more."
+        ],
+        [
+          "mbah",
+          "Let's go home. Still got a token left? Keep it."
+        ]
+      ],
+      "dimas_f_idle": [
+        [
+          "dimas",
+          "You won a toy? I only got a keyring."
+        ]
+      ],
+      "putri_f_idle": [
+        [
+          "putri",
+          "The candy floss is stuck in my hair!"
+        ]
+      ],
+      "bayu_f_idle": [
+        [
+          "bayu",
+          "The ring toss is rigged, the necks are too small."
+        ]
+      ],
+      "sari_f_idle": [
+        [
+          "sari",
+          "I'm taking photos of the lights. Pretty, huh."
+        ]
+      ],
+      "tono_f_idle": [
+        [
+          "tono",
+          "The swinging boat! I sat at the very end!"
+        ]
+      ],
+      "wulan_f_idle": [
+        [
+          "wulan",
+          "Did you see a little kid in a teal tee? He went past here."
+        ]
+      ],
+      "yudi_f_idle": [
+        [
+          "yudi",
+          "The Ferris wheel never stops turning."
+        ]
+      ],
+      "lina_f_idle": [
+        [
+          "lina",
+          "I want the carousel, the yellow horse!"
+        ]
+      ]
+    },
+    "ep06": {
+      "sup_hello": [
+        [
+          "supervisor",
+          "Welcome back, 014. Your desk is tidy."
+        ],
+        [
+          "supervisor",
+          "The west wing? Just storage. There's nothing there you need to read."
+        ]
+      ],
+      "sup_warn": [
+        [
+          "supervisor",
+          "You read your own file."
+        ],
+        [
+          "supervisor",
+          "That isn't your job, 014. Your job is filing. So that nothing hurts."
+        ]
+      ],
+      "sup_board": [
+        [
+          "supervisor",
+          "If you connect everything, you will remember. Are you sure you want that?"
+        ]
+      ],
+      "sup_idle": [
+        [
+          "supervisor",
+          "Good work doesn't need feelings."
+        ]
+      ],
+      "wren_final": [
+        [
+          "wren",
+          "You look different today. Like someone who just remembered something."
+        ],
+        [
+          "wren",
+          "If you find a way out… let me know, okay?"
+        ]
+      ],
+      "kid_hello": [
+        [
+          "kid",
+          "You took so long."
+        ],
+        [
+          "kid",
+          "I've been waiting. Please bring back the four lost things. So I can remember the way home."
+        ]
+      ],
+      "kid_more": [
+        [
+          "kid",
+          "Something's still missing. Keep looking."
+        ]
+      ],
+      "kid_order": [
+        [
+          "kid",
+          "They're all back."
+        ],
+        [
+          "kid",
+          "Now put them in order. Our life. Earliest first."
+        ]
+      ],
+      "kid_go": [
+        [
+          "kid",
+          "There. That's it."
+        ],
+        [
+          "kid",
+          "Granny is waiting at the end. She always was."
+        ]
+      ],
+      "echo_dimas": [
+        [
+          "dimas",
+          "Let's play again sometime! Don't go far!"
+        ]
+      ],
+      "echo_guru": [
+        [
+          "guru",
+          "Bima. Number fourteen. I remember now."
+        ]
+      ],
+      "echo_mc": [
+        [
+          "mc",
+          "Little Bima… you've been found, haven't you?"
+        ]
+      ],
+      "echo_wren": [
+        [
+          "wren",
+          "Turns out that office isn't on any map."
+        ]
+      ],
+      "sup_dawn": [
+        [
+          "supervisor",
+          "Sit with her first. Then choose."
+        ]
+      ],
+      "mbah_final": [
+        [
+          "mbah",
+          "Come, sit here."
+        ],
+        [
+          "mbah",
+          "The tea is still warm. I knew you'd come. I always knew."
+        ],
+        [
+          "player",
+          "Granny… I'm sorry. I didn't come home that time."
+        ],
+        [
+          "mbah",
+          "Hush. I was never angry."
+        ],
+        [
+          "mbah",
+          "You were busy. You were sad. So you built an office in your head to keep everything that hurt. Clever boy, always were."
+        ],
+        [
+          "mbah",
+          "But memories aren't files, Bima. Memories are home."
+        ],
+        [
+          "player",
+          "…Bima."
+        ],
+        [
+          "mbah",
+          "Yes. That's your name. Not a number."
+        ]
+      ],
+      "sup_final": [
+        [
+          "supervisor",
+          "(at the end of the alley, in your own voice) You could archive this too."
+        ],
+        [
+          "supervisor",
+          "Go back to work. Nothing will hurt again. Nothing will be anything again."
+        ],
+        [
+          "mbah",
+          "It's up to you, dear. I'll be right here."
+        ]
+      ],
+      "end_archive_line": [
+        [
+          "player",
+          "…I'm sorry, Granny."
+        ],
+        [
+          "mbah",
+          "It's all right. The house is patient."
+        ]
+      ],
+      "end_home_line": [
+        [
+          "player",
+          "I want to go home, Granny."
+        ],
+        [
+          "mbah",
+          "Then drink your tea first."
+        ]
       ]
     }
   }

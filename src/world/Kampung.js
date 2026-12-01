@@ -19,17 +19,17 @@ function cyl(rt, rb, h, mat, x = 0, y = 0, z = 0, seg = 10) { const m = mk(new T
 function sph(r, mat, x = 0, y = 0, z = 0, ws = 10, hs = 8) { const m = mk(new THREE.SphereGeometry(r, ws, hs), mat); m.position.set(x, y, z); return m; }
 function glow(color, intensity = 1.2) { return toon(color, { emissive: color, emissiveIntensity: intensity }); }
 
-function canvasTex(w, h, draw, repeat = [1, 1]) {
+export function canvasTex(w, h, draw, repeat = [1, 1]) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
   tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(...repeat); tx.anisotropy = 4;
   return tx;
 }
-function rng(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+export function rng(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
 
 // ── textures ────────────────────────────────────────────────
-function pavingTexture() {
+export function pavingTexture() {
   return canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = '#a99e8c'; g.fillRect(0, 0, w, h);
     const r = rng(5);
@@ -160,7 +160,7 @@ function muralTexture(kind, base) {
 }
 
 // ── builders (local space, facade/front facing +Z) ───────────
-class KampungBuilder {
+export class KampungBuilder {
   constructor(env) {
     this.env = env;
     this.stucco = stuccoTexture();
@@ -241,6 +241,35 @@ class KampungBuilder {
     g.add(box(0.04, h, 0.06, woodM, x, y, 0.08));
     g.add(box(w, 0.04, 0.06, woodM, x, y + 0.1, 0.08));
     for (const s of [-1, 1]) { const sh = box(w / 2, h, 0.04, woodM, x + s * (w * 0.75 + 0.05), y, 0.12); sh.rotation.y = s * 0.5; g.add(sh); }
+  }
+
+  // ── activity spots for Level 01 (each mini-game has its own place) ──
+  ropeCoil() {
+    const g = new THREE.Group();
+    const rope = toon('#e2574c');
+    for (let i = 0; i < 4; i++) { const t2 = new THREE.Mesh(new THREE.TorusGeometry(0.22 - i * 0.03, 0.02, 5, 20), rope); t2.rotation.x = -Math.PI / 2; t2.position.y = 0.02 + i * 0.03; t2.castShadow = true; g.add(t2); }
+    const tail = box(1.1, 0.03, 0.04, rope, 0.7, 0.02, 0.1); tail.rotation.y = 0.3; g.add(tail);
+    // two chalk crosses where the holders stand
+    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.8, depthWrite: false });
+    for (const z of [-1.85, 1.85]) for (const r of [0.6, -0.6]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.05), chalk); m.rotation.set(-Math.PI / 2, 0, r); m.position.set(0, 0.012, z); m.userData.noOutline = true; g.add(m); }
+    g.userData.colliders = [];
+    return g;
+  }
+  marbleRing() {
+    const g = new THREE.Group();
+    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.75, depthWrite: false });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.78, 0.82, 48), chalk); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; ring.userData.noOutline = true; g.add(ring);
+    const r = rng(12);
+    ['#7ec8e3', '#f2c33d', '#9be37e', '#f29bb8', '#c8a8ff'].forEach((c, i) => g.add(sph(0.045, toon(c), (r() - 0.5) * 0.3, 0.045, (r() - 0.5) * 0.3, 8, 6)));
+    g.userData.colliders = [];
+    return g;
+  }
+  chalkSign(text) {
+    const g = new THREE.Group();
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.45), new THREE.MeshBasicMaterial({ map: textTexture(text || 'BENTENG', { width: 512, height: 160, font: '80px "Patrick Hand"', color: '#f4efe2' }), transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.013; m.userData.noOutline = true; g.add(m);
+    g.userData.colliders = [];
+    return g;
   }
 
   lantern() {
@@ -716,6 +745,7 @@ export class Kampung {
       radio: () => B.radio(), cat: () => B.cat(), ball: () => B.ball(), bicycle: () => B.bicycle(), sandals: () => B.sandals(),
       jerrycan: () => B.jerrycan(), potPlant: () => B.potPlant(o), palm: () => B.palm(o), bigTree: () => B.bigTree(),
       lampPost: () => B.lampPost(), wallMural: () => B.wallMural(o),
+      ropeCoil: () => B.ropeCoil(), marbleRing: () => B.marbleRing(), chalkSign: () => B.chalkSign(o.text ? this.T(o.text) : ''),
     }[p.type];
     if (!build) { console.warn('Unknown kampung prop', p.type); return; }
     const obj = build();

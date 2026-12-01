@@ -29,8 +29,10 @@ export class TaplakGunung extends MiniGame {
     const env = g.env;
     if (!env.court) { g.ui.toast(t('common.errors.minigameWorld'), 'hint'); setTimeout(() => this.finish('quit'), 50); return; }
     this.court = env.court;
-    this.D = DIFF[this.opts.difficulty] || DIFF.normal;
-    this.lastBox = this.opts.length === 'short' ? 4 : 8;
+    this.tutorial = this.opts.mode === 'tutorial';
+    // Tutorial: slow meters, wide zones, no lives, boxes 1–2 only, a tip for every step
+    this.D = this.tutorial ? { aim: 0.8, power: 0.45, hop: 1.9, zone: 0.24, scatter: 0.02, balance: 0.55, lives: 99, npc: 0 } : (DIFF[this.opts.difficulty] || DIFF.normal);
+    this.lastBox = this.tutorial ? 2 : this.opts.length === 'short' ? 4 : 8;
     this.speed = 1;
     this.tempNpcs = [];
     this._buildParticipants();
@@ -52,7 +54,7 @@ export class TaplakGunung extends MiniGame {
 
   _buildParticipants() {
     const g = this.game;
-    const mode = this.opts.mode || 'duo';
+    const mode = this.opts.mode === 'tutorial' ? 'solo' : (this.opts.mode || 'duo');
     let opp = [...(this.opts.opponents || [])].filter((id) => ROSTER.includes(id));
     const need = mode === 'solo' ? 0 : mode === 'team' ? 3 : Math.max(1, (this.opts.players || 2) - 1);
     for (const id of ROSTER) { if (opp.length >= need) break; if (!opp.includes(id)) opp.push(id); }
@@ -161,6 +163,13 @@ export class TaplakGunung extends MiniGame {
       this.game.audio.play('fail');
       this._msg(reason, 'bad', 1.8);
       this._drive(p, { pose: 'sad', airborne: false });
+      if (this.tutorial) {
+        this._msg(`${reason} — ${this.T('tut.retry')}`, 'bad', 2.4);
+        this._after(2.0, () => this._beginTurn());
+        this.phase = 'wait';
+        this._renderHud(true);
+        return;
+      }
       if (this.mode === 'solo') {
         p.lives--;
         if (p.lives <= 0) {
@@ -507,6 +516,15 @@ export class TaplakGunung extends MiniGame {
     }
     prompt.innerHTML = html;
     meter.innerHTML = mhtml;
+    if (this.tutorial) {
+      let tip = this.hud.querySelector('.mg-tip');
+      if (!tip) { tip = document.createElement('div'); tip.className = 'mg-tip'; this.hud.appendChild(tip); }
+      const s0 = this.steps?.[this.stepIdx];
+      const key = ph === 'hop' ? (s0?.type === 'two' ? 'two' : s0?.long ? 'long' : 'one') : ph;
+      const txt = { aim: 1, power: 1, one: 1, two: 1, long: 1, pickup: 1, over: 1 }[key] ? this.T(`tut.${key}`) : '';
+      tip.innerHTML = txt ? `<b>${this.T('tut.title')}</b> ${txt}` : '';
+      tip.style.display = txt ? '' : 'none';
+    }
     btns.innerHTML = bhtml;
     btns.querySelectorAll('[data-tap]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.tap = b.dataset.tap; }));
     btns.querySelectorAll('[data-hold]').forEach((b) => {

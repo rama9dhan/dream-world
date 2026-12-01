@@ -34,7 +34,7 @@ export class LompatTali extends MiniGame {
     this.yawAxis = L.yaw || 0; // rope axis direction (around Y); 0 = along X
     const ax = new THREE.Vector3(Math.cos(this.yawAxis), 0, -Math.sin(this.yawAxis));
     this.axis = ax;
-    this.front = new THREE.Vector3(-ax.z, 0, ax.x); // toward camera (away from the basin)
+    this.front = new THREE.Vector3(-ax.z, 0, ax.x).multiplyScalar(L.front || 1); // toward the camera side
     // holders
     const [aId, bId] = L.holders || ['putri', 'sari'];
     this.hA = this.borrow(aId); this.hB = this.borrow(bId);

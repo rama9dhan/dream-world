@@ -51,10 +51,35 @@ export class AudioManager {
     this.kind = kind;
     if (!this.ctx || !this.humGain) return;
     const t = this.ctx.currentTime;
-    const outdoor = kind === 'kampung';
-    this.humGain.gain.setTargetAtTime(outdoor ? 0 : (kind === 'archive' ? 0.03 : 0.018), t, 0.8);
-    this.roomGain.gain.setTargetAtTime(outdoor ? 0.03 : 0.08, t, 0.8);
-    this.nightGain.gain.setTargetAtTime(outdoor ? 0.5 : 0, t, 1.2);
+    const outdoor = ['kampung', 'school', 'festival'].includes(kind);
+    const hum = { office: 0.018, archive: 0.03, house: 0.004, dream: 0, school: 0, kampung: 0, festival: 0 }[kind] ?? 0.018;
+    this.humGain.gain.setTargetAtTime(hum, t, 0.8);
+    this.roomGain.gain.setTargetAtTime(outdoor ? 0.03 : kind === 'dream' ? 0.02 : 0.08, t, 0.8);
+    this.nightGain.gain.setTargetAtTime(['kampung', 'school', 'festival', 'house', 'dream'].includes(kind) ? 0.5 : 0, t, 1.2);
+    if (this.pad) this.pad.gain.setTargetAtTime(kind === 'dream' ? 1.2 : kind === 'festival' ? 0.15 : 0.5, t, 2);
+  }
+
+  /** Short recognisable sound motifs (Episode 04 sound puzzle, ambience beds). */
+  motif(name) {
+    if (!this.ctx) return;
+    const N = (d, o) => this._noise(d, o), T = (f, d, o) => this._tone(f, d, o);
+    switch (name) {
+      case 'clock': for (let i = 0; i < 6; i++) T(i % 2 ? 1900 : 2300, 0.03, { type: 'square', vol: 0.04, delay: i * 0.5 }); break;
+      case 'kettle': T(1700, 2.2, { vol: 0.05, slide: 500 }); T(1720, 2.2, { vol: 0.03, slide: 520 }); N(2.2, { freq: 3000, q: 2, vol: 0.03 }); break;
+      case 'radio': N(0.6, { freq: 2500, q: 0.4, vol: 0.05 }); [440, 494, 523, 587, 523, 494].forEach((f, i) => T(f, 0.25, { type: 'square', vol: 0.025, delay: 0.6 + i * 0.27 })); break;
+      case 'rooster': T(600, 0.25, { type: 'sawtooth', vol: 0.04, slide: 400 }); T(1000, 0.25, { type: 'sawtooth', vol: 0.04, delay: 0.25 }); T(1000, 0.6, { type: 'sawtooth', vol: 0.04, slide: -500, delay: 0.5 }); break;
+      case 'bell': [0, 0.35, 0.7, 1.05].forEach((d) => { T(1320, 0.3, { vol: 0.06, delay: d }); T(1980, 0.2, { vol: 0.03, delay: d }); }); break;
+      case 'rain': N(2.5, { freq: 4000, q: 0.3, vol: 0.06 }); for (let i = 0; i < 14; i++) N(0.02, { freq: 2000 + Math.random() * 2000, q: 3, vol: 0.06 }); break;
+      case 'sewing': for (let i = 0; i < 16; i++) { T(140, 0.05, { type: 'square', vol: 0.03, delay: i * 0.12 }); } break;
+      case 'school': T(784, 0.4, { vol: 0.07 }); T(659, 0.4, { vol: 0.07, delay: 0.45 }); T(784, 0.4, { vol: 0.07, delay: 0.9 }); T(523, 0.8, { vol: 0.07, delay: 1.35 }); break;
+      case 'gong': T(110, 2.5, { vol: 0.14, slide: -6 }); T(220, 2.0, { vol: 0.05 }); break;
+      case 'drum': T(90, 0.25, { vol: 0.2, slide: -40 }); N(0.08, { freq: 200, q: 1, vol: 0.3, type: 'lowpass' }); break;
+      case 'drumHi': T(220, 0.15, { vol: 0.12, slide: -60 }); N(0.05, { freq: 900, q: 1, vol: 0.2 }); break;
+      case 'splash': N(0.4, { freq: 1500, q: 0.6, vol: 0.12 }); break;
+      case 'pop': N(0.06, { freq: 3000, q: 2, vol: 0.3 }); T(1200, 0.05, { type: 'square', vol: 0.03 }); break;
+      case 'chant': [523, 587, 659, 587, 523, 440].forEach((f, i) => T(f, 0.28, { type: 'triangle', vol: 0.05, delay: i * 0.32 })); break;
+      default: break;
+    }
   }
 
   _crickets() {
@@ -62,7 +87,7 @@ export class AudioManager {
     this.nightGain = c.createGain(); this.nightGain.gain.value = 0; this.nightGain.connect(this.ambBus);
     const chirp = () => {
       if (!this.ctx) return;
-      if (this.kind === 'kampung') {
+      if (['kampung', 'school', 'festival', 'house', 'dream'].includes(this.kind)) {
         const t = c.currentTime;
         const f = 4200 + Math.random() * 600;
         for (let i = 0; i < 3; i++) {
@@ -72,8 +97,12 @@ export class AudioManager {
           o.connect(g).connect(this.nightGain); o.start(t + i * 0.06); o.stop(t + i * 0.06 + 0.06);
         }
         // distant evening sounds: a far-off motorbike, a gamelan-ish chime
-        if (Math.random() < 0.04) this._tone(80 + Math.random() * 20, 1.8, { type: 'sawtooth', vol: 0.006, slide: 30 });
-        if (Math.random() < 0.05) [392, 440, 523].forEach((fr, i) => this._tone(fr * (Math.random() > 0.5 ? 1 : 2), 1.2, { vol: 0.012, delay: i * 0.4 }));
+        const k = this.kind;
+        if (k === 'kampung' && Math.random() < 0.04) this._tone(80 + Math.random() * 20, 1.8, { type: 'sawtooth', vol: 0.006, slide: 30 });
+        if ((k === 'kampung' || k === 'dream') && Math.random() < 0.05) [392, 440, 523].forEach((fr, i) => this._tone(fr * (Math.random() > 0.5 ? 1 : 2), 1.2, { vol: 0.012, delay: i * 0.4 }));
+        if (k === 'school' && Math.random() < 0.05) this._noise(0.5, { freq: 1500, q: 0.5, vol: 0.02 });           // kids far away
+        if (k === 'house' && Math.random() < 0.12) this._tone(2100, 0.025, { type: 'square', vol: 0.012 });       // the old clock
+        if (k === 'festival' && Math.random() < 0.3) { this._noise(0.8, { freq: 900, q: 0.4, vol: 0.025 }); if (Math.random() < 0.25) [523, 659, 784, 659].forEach((f, i) => this._tone(f, 0.18, { type: 'square', vol: 0.012, delay: i * 0.2 })); }
       }
       this._cricketT = setTimeout(chirp, 260 + Math.random() * 700);
     };

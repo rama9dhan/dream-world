@@ -459,6 +459,784 @@
           "dimas",
           "Ambil gacomu. Pecahan genteng keberuntungan yang biasa."
         ]
+      ],
+      "tono_idle": [
+        [
+          "tono",
+          "Aku lagi nyari bola. Kemarin nyangkut di genteng Pak RT."
+        ]
+      ],
+      "wulan_idle": [
+        [
+          "wulan",
+          "Kamu yang dulu jago layangan itu, kan? Yang benangnya gelasan?"
+        ]
+      ],
+      "yudi_idle": [
+        [
+          "yudi",
+          "Bayu curang tuh main kelerengnya. Gacoannya gede banget!"
+        ]
+      ],
+      "lina_idle": [
+        [
+          "lina",
+          "Habis lompat tali, aku mau beli es lilin di Mbah Sum."
+        ]
+      ]
+    },
+    "ep03": {
+      "guru_gate": [
+        [
+          "guru",
+          "Pagi! Kamu… murid baru?"
+        ],
+        [
+          "guru",
+          "Eh, bukan. Mukamu kayak pernah Ibu lihat. Tiap pagi, dulu."
+        ],
+        [
+          "guru",
+          "Ya sudah, sebelum bel bunyi, main dulu sana sama yang lain. Putri lagi nyari pemain ular naga."
+        ]
+      ],
+      "guru_gate_idle": [
+        [
+          "guru",
+          "Jangan lari-larian dekat tiang bendera, ya."
+        ]
+      ],
+      "putri_early": [
+        [
+          "putri",
+          "Sapa Bu Ratna dulu! Nanti dimarahin, lho."
+        ]
+      ],
+      "putri_ular": [
+        [
+          "putri",
+          "Ular naga! Aku sama Dimas jadi gerbangnya."
+        ],
+        [
+          "putri",
+          "Kamu ikut di ekor. Pegang bahu yang di depan, ikutin nyanyinya — jangan sampai pas lagunya habis kamu lagi di bawah gerbang!"
+        ]
+      ],
+      "putri_idle": [
+        [
+          "putri",
+          "Bentar lagi bel. Kamu duduk di mana sekarang?"
+        ]
+      ],
+      "dimas_ular": [
+        [
+          "dimas",
+          "Main ular naga dulu sama Putri! Aku jadi gerbangnya."
+        ]
+      ],
+      "dimas_bt": [
+        [
+          "dimas",
+          "Bentengan! Tim kita: aku, kamu, Sari. Benteng kita pohon yang kiri."
+        ],
+        [
+          "dimas",
+          "Ingat: yang paling baru nyentuh benteng, dia yang paling kuat. Kalau ketangkep, tunggu ditolong."
+        ]
+      ],
+      "dimas_idle": [
+        [
+          "dimas",
+          "Seru juga, ya. Kayak dulu."
+        ]
+      ],
+      "bayu_idle": [
+        [
+          "bayu",
+          "Nanti pulang sekolah tanding gasing lagi, ya!"
+        ]
+      ],
+      "sari_idle": [
+        [
+          "sari",
+          "Aku piket hari ini. Hapus papan tulis, nyiram bunga."
+        ]
+      ],
+      "raka_idle": [
+        [
+          "raka",
+          "Aku dengar ada murid yang namanya hilang dari absen. Serem, kan?"
+        ]
+      ],
+      "tono_idle": [
+        [
+          "tono",
+          "Kantin belum buka. Perutku udah konser."
+        ]
+      ],
+      "wulan_idle": [
+        [
+          "wulan",
+          "Aku bawa bekal nasi goreng. Mau nyicip?"
+        ]
+      ],
+      "ular_win": [
+        [
+          "putri",
+          "Wah, kamu lolos terus!"
+        ],
+        [
+          "dimas",
+          "Bel! Ayo masuk kelas!"
+        ]
+      ],
+      "ular_lose": [
+        [
+          "putri",
+          "Ketangkep! Hehe. Main lagi, yuk."
+        ]
+      ],
+      "kantin_closed": [
+        [
+          "kantin",
+          "Belum jam istirahat, Nak. Nanti ya."
+        ]
+      ],
+      "kantin_buy": [
+        [
+          "kantin",
+          "Es teh manis? Ini, gratis buat kamu. Kamu dulu langganan Ibu, lho."
+        ]
+      ],
+      "kantin_idle": [
+        [
+          "kantin",
+          "Hati-hati, licin dekat keran."
+        ]
+      ],
+      "guru_recess": [
+        [
+          "guru",
+          "Main yang akur, ya. Jangan dorong-dorongan."
+        ]
+      ],
+      "guru_sit": [
+        [
+          "guru",
+          "Duduk dulu di bangkumu. Ibu mau absen."
+        ]
+      ],
+      "absen": [
+        [
+          "guru",
+          "Ibu absen, ya. Nomor satu, Agus."
+        ],
+        [
+          "system",
+          "\"Hadir!\""
+        ],
+        [
+          "guru",
+          "Nomor dua belas, Putri… nomor tiga belas, Raka…"
+        ],
+        [
+          "guru",
+          "Nomor lima belas, Sari."
+        ],
+        [
+          "player",
+          "(Dia melompati nomor empat belas.)"
+        ],
+        [
+          "guru",
+          "Lengkap. Semua hadir."
+        ]
+      ],
+      "guru_book_hint": [
+        [
+          "guru",
+          "Daftar hadirnya di meja Ibu. Kenapa? Ada yang aneh?"
+        ]
+      ],
+      "guru_book": [
+        [
+          "guru",
+          "Nomor empat belas? Nggak ada nomor empat belas, Nak. Dari dulu juga begitu."
+        ],
+        [
+          "guru",
+          "…Kok Ibu jadi pusing, ya. Sudah, sebelum pelajaran kita main ABC lima dasar dulu."
+        ]
+      ],
+      "guru_abc": [
+        [
+          "guru",
+          "ABC lima dasar! Tunjukkan jari, hitung hurufnya, lalu tulis satu kata buat setiap kategori."
+        ],
+        [
+          "guru",
+          "Kata yang cuma kamu yang nulis dapat sepuluh. Kalau ada yang sama, lima."
+        ]
+      ],
+      "guru_class_idle": [
+        [
+          "guru",
+          "Kerjakan halaman empat belas, ya."
+        ]
+      ],
+      "abc_win": [
+        [
+          "guru",
+          "Pintar! Kosakatamu luas sekali."
+        ],
+        [
+          "guru",
+          "Teng-teng-teng — istirahat! Keluar semua, jangan lupa jajan yang sehat."
+        ]
+      ],
+      "abc_lose": [
+        [
+          "guru",
+          "Hampir! Coba lagi?"
+        ]
+      ],
+      "dimas_class": [
+        [
+          "dimas",
+          "Psst. Kamu ngerjain PR?"
+        ]
+      ],
+      "putri_class": [
+        [
+          "putri",
+          "Bangku yang di sana itu… punya siapa, ya? Kosong terus."
+        ]
+      ],
+      "bayu_class": [
+        [
+          "bayu",
+          "Aku tidur dulu. Bangunin kalau ada ulangan."
+        ]
+      ],
+      "wulan_class": [
+        [
+          "wulan",
+          "Pensilku hilang lagi."
+        ]
+      ],
+      "tono_class": [
+        [
+          "tono",
+          "Aku lapar."
+        ]
+      ],
+      "raka_class": [
+        [
+          "raka",
+          "Bu Ratna nggak pernah manggil nomor 14. Kamu sadar nggak?"
+        ]
+      ],
+      "bt_win": [
+        [
+          "dimas",
+          "BENTENGNYA KITA REBUT!"
+        ],
+        [
+          "dimas",
+          "…Eh, kok udah sore? Perasaan baru istirahat."
+        ]
+      ],
+      "bt_lose": [
+        [
+          "dimas",
+          "Yah, kalah. Satu ronde lagi!"
+        ]
+      ],
+      "guru_forget": [
+        [
+          "guru",
+          "Kamu masih di sini? Sudah sore, Nak."
+        ],
+        [
+          "guru",
+          "Murid nomor empat belas? Ibu… ingat ada anak yang suka gambar layang-layang di mejanya."
+        ],
+        [
+          "guru",
+          "Dia pindah ke kota. Atau… Ibu yang lupa? Namanya di ujung lidah."
+        ],
+        [
+          "guru",
+          "Kenapa setiap kali Ibu coba ingat, rasanya kayak ada yang menghapusnya?"
+        ]
+      ],
+      "guru_late_idle": [
+        [
+          "guru",
+          "Pulang, Nak. Ada yang nunggu kamu di rumah, kan?"
+        ]
+      ]
+    },
+    "ep04": {
+      "radio_self": [
+        [
+          "radio",
+          "…kssshh… lagu keroncong untuk pendengar di gang sebelah… kssshh…"
+        ],
+        [
+          "radio",
+          "…untuk cucu yang jauh di kota, dari Mbah… kssshh… jangan lupa makan…"
+        ]
+      ],
+      "tape": [
+        [
+          "mbah",
+          "(suara Mbah, merekam dirinya sendiri) Tes… tes. Sudah nyala belum ini?"
+        ],
+        [
+          "mbah",
+          "Le, ini Mbah. Kamu kan jarang telepon, jadi Mbah rekam aja."
+        ],
+        [
+          "mbah",
+          "Kemarin Mbah masak sayur asem kesukaanmu. Kebanyakan. Mbah kasih ke Dimas."
+        ],
+        [
+          "mbah",
+          "Kalau kamu dengar ini… nggak usah buru-buru. Mbah di sini aja. Nunggu."
+        ]
+      ],
+      "mbah_echo": [
+        [
+          "mbah",
+          "(bayangannya samar, kayak foto yang kena cahaya) Lho, kamu sudah pulang?"
+        ],
+        [
+          "mbah",
+          "Fotonya di mana-mana ya. Mbah memang suka nyelipin foto di tempat-tempat aneh."
+        ]
+      ],
+      "mbah_echo_end": [
+        [
+          "mbah",
+          "Rumahnya sudah ingat semua sekarang. Tinggal kamu."
+        ]
+      ]
+    },
+    "ep05": {
+      "sate_hi": [
+        [
+          "sate",
+          "Sate, Mas! Wah, kamu kan cucunya Mbah Sum! Sudah besar, ya."
+        ],
+        [
+          "sate",
+          "Lho, kok aku bilang sudah besar? Kan tadi kamu masih segini…"
+        ]
+      ],
+      "sate_idle": [
+        [
+          "sate",
+          "Pasar malamnya nggak pernah tutup, Mas. Aku juga nggak pernah pulang. Hehe."
+        ]
+      ],
+      "balon_hi": [
+        [
+          "balon",
+          "Balonnya satu? Yang warna toska, kayak kaosmu dulu."
+        ]
+      ],
+      "jaga_map": [
+        [
+          "jaga",
+          "Ambil peta dulu dekat gerbang, Dik."
+        ]
+      ],
+      "jaga_tokens": [
+        [
+          "jaga",
+          "Stannya buka kalau kamu bawa lima token. Tokennya tersebar di seluruh pasar malam."
+        ]
+      ],
+      "jaga_open": [
+        [
+          "jaga",
+          "Lima token! Silakan, semua stan buka buat kamu."
+        ],
+        [
+          "jaga",
+          "Lempar gelang, tembak sasaran, pecah balon. Menangkan ketiganya!"
+        ]
+      ],
+      "jaga_idle": [
+        [
+          "jaga",
+          "Hadiahnya boneka. Dari dulu bonekanya itu-itu aja."
+        ]
+      ],
+      "booth_win": [
+        [
+          "jaga",
+          "Hebat! Ambil hadiahnya!"
+        ]
+      ],
+      "booth_lose": [
+        [
+          "jaga",
+          "Hampir! Coba lagi, Dik."
+        ]
+      ],
+      "booths_done": [
+        [
+          "jaga",
+          "Tiga-tiganya menang! Sana, coba kolam pancing di sebelah timur."
+        ]
+      ],
+      "pancing_hi": [
+        [
+          "raka",
+          "Mancing? Pilih umpannya dulu. Lele suka cacing, ikan mas suka roti."
+        ],
+        [
+          "raka",
+          "Katanya ada ikan mas emas di kolam ini. Belum pernah ada yang dapat."
+        ]
+      ],
+      "pancing_closed": [
+        [
+          "raka",
+          "Kolamnya buka kalau stan-stan sudah ramai."
+        ]
+      ],
+      "pancing_idle": [
+        [
+          "raka",
+          "Ikannya muter-muter terus. Kayak pasar malam ini."
+        ]
+      ],
+      "fish_win": [
+        [
+          "raka",
+          "Mantap! Eh — dengar itu? Pengumuman dari panggung. Katanya ada pertunjukan tengah malam."
+        ]
+      ],
+      "fish_lose": [
+        [
+          "raka",
+          "Lepas! Coba lagi."
+        ]
+      ],
+      "mc_wait": [
+        [
+          "mc",
+          "Sabar, sabar! Pertunjukan tengah malamnya belum mulai!"
+        ]
+      ],
+      "mc_bedug": [
+        [
+          "mc",
+          "Hadirin sekalian! Lomba tabuh bedug, dimulai!"
+        ],
+        [
+          "mc",
+          "Ikuti iramanya — DUNG di tengah, TAK di pinggir. Yang paling pas, bawa pulang piala!"
+        ]
+      ],
+      "bedug_win": [
+        [
+          "mc",
+          "Juaraaa! Tepuk tangan semua!"
+        ],
+        [
+          "mc",
+          "Dan sekarang… ada pengumuman penting. Tapi kertasnya hilang! Ada yang lihat?"
+        ],
+        [
+          "player",
+          "(Di sekitar panggung pasti ada petunjuk.)"
+        ]
+      ],
+      "bedug_lose": [
+        [
+          "mc",
+          "Tepuk tangan buat usahanya! Mau coba lagi?"
+        ]
+      ],
+      "mc_clues": [
+        [
+          "mc",
+          "Kertas pengumumannya… tadi ada di sekitar sini. Coba cari di dekat panggung."
+        ]
+      ],
+      "mc_idle": [
+        [
+          "mc",
+          "Pasar malam ini nggak akan tutup sampai semua yang hilang ketemu."
+        ]
+      ],
+      "mbah_search": [
+        [
+          "mbah",
+          "(Mbah mencari-cari di kerumunan, nggak lihat kamu) Le? Le, kamu di mana?"
+        ],
+        [
+          "mbah",
+          "Tadi masih di komedi putar…"
+        ]
+      ],
+      "announcement": [
+        [
+          "mc",
+          "Perhatian, perhatian."
+        ],
+        [
+          "mc",
+          "Adik Bima, kaos toska, celana hijau, tas cokelat."
+        ],
+        [
+          "mc",
+          "Ditunggu Mbahnya di depan panggung. Sekali lagi — Adik Bima, ditunggu Mbahnya."
+        ]
+      ],
+      "mbah_found": [
+        [
+          "mbah",
+          "Le! Ya Allah, ketemu juga."
+        ],
+        [
+          "mbah",
+          "Jangan jauh-jauh lagi, ya. Mbah nggak bisa lari ngejar kamu."
+        ],
+        [
+          "mbah",
+          "Ayo pulang. Tokennya masih ada satu? Simpan aja."
+        ]
+      ],
+      "dimas_f_idle": [
+        [
+          "dimas",
+          "Kamu dapat boneka? Aku dapat gantungan kunci doang."
+        ]
+      ],
+      "putri_f_idle": [
+        [
+          "putri",
+          "Arum manisnya nempel di rambutku!"
+        ]
+      ],
+      "bayu_f_idle": [
+        [
+          "bayu",
+          "Lempar gelangnya curang, lehernya kekecilan."
+        ]
+      ],
+      "sari_f_idle": [
+        [
+          "sari",
+          "Aku foto-foto lampunya. Bagus, ya."
+        ]
+      ],
+      "tono_f_idle": [
+        [
+          "tono",
+          "Kora-kora! Aku duduk paling ujung!"
+        ]
+      ],
+      "wulan_f_idle": [
+        [
+          "wulan",
+          "Kamu lihat anak kecil pakai kaos toska? Tadi lewat sini."
+        ]
+      ],
+      "yudi_f_idle": [
+        [
+          "yudi",
+          "Bianglalanya muter terus, nggak pernah berhenti."
+        ]
+      ],
+      "lina_f_idle": [
+        [
+          "lina",
+          "Aku mau naik komedi putar, yang kuda kuning!"
+        ]
+      ]
+    },
+    "ep06": {
+      "sup_hello": [
+        [
+          "supervisor",
+          "Selamat datang kembali, 014. Mejamu sudah rapi."
+        ],
+        [
+          "supervisor",
+          "Sayap barat? Itu cuma gudang. Nggak ada yang perlu kamu baca di sana."
+        ]
+      ],
+      "sup_warn": [
+        [
+          "supervisor",
+          "Kamu membaca berkasmu sendiri."
+        ],
+        [
+          "supervisor",
+          "Itu bukan tugasmu, 014. Tugasmu mengarsipkan. Supaya tidak ada yang sakit."
+        ]
+      ],
+      "sup_board": [
+        [
+          "supervisor",
+          "Kalau kamu sambungkan semuanya, kamu akan ingat. Kamu yakin mau itu?"
+        ]
+      ],
+      "sup_idle": [
+        [
+          "supervisor",
+          "Kerja yang baik nggak butuh perasaan."
+        ]
+      ],
+      "wren_final": [
+        [
+          "wren",
+          "Kamu kelihatan beda hari ini. Kayak orang yang baru inget sesuatu."
+        ],
+        [
+          "wren",
+          "Kalau kamu nemu jalan keluar… jangan lupa ngabarin, ya."
+        ]
+      ],
+      "kid_hello": [
+        [
+          "kid",
+          "Kamu lama banget."
+        ],
+        [
+          "kid",
+          "Aku nungguin dari tadi. Tolong bawain empat barang yang hilang, ya. Biar aku bisa ingat jalan pulang."
+        ]
+      ],
+      "kid_more": [
+        [
+          "kid",
+          "Masih ada yang kurang. Cari lagi, ya."
+        ]
+      ],
+      "kid_order": [
+        [
+          "kid",
+          "Semuanya sudah balik."
+        ],
+        [
+          "kid",
+          "Sekarang urutin, ya. Hidup kita. Dari yang paling dulu."
+        ]
+      ],
+      "kid_go": [
+        [
+          "kid",
+          "Nah. Itu dia."
+        ],
+        [
+          "kid",
+          "Mbah nunggu di ujung sana. Dari dulu."
+        ]
+      ],
+      "echo_dimas": [
+        [
+          "dimas",
+          "Main lagi kapan-kapan, ya! Jangan pergi jauh-jauh!"
+        ]
+      ],
+      "echo_guru": [
+        [
+          "guru",
+          "Bima. Nomor empat belas. Ibu ingat sekarang."
+        ]
+      ],
+      "echo_mc": [
+        [
+          "mc",
+          "Adik Bima… sudah ketemu, kan?"
+        ]
+      ],
+      "echo_wren": [
+        [
+          "wren",
+          "Ternyata kantor itu nggak ada di peta mana pun."
+        ]
+      ],
+      "sup_dawn": [
+        [
+          "supervisor",
+          "Duduklah dulu bersamanya. Lalu pilih."
+        ]
+      ],
+      "mbah_final": [
+        [
+          "mbah",
+          "Le. Duduk sini."
+        ],
+        [
+          "mbah",
+          "Tehnya masih anget. Mbah tahu kamu bakal datang. Mbah selalu tahu."
+        ],
+        [
+          "player",
+          "Mbah… maaf. Aku nggak pulang waktu itu."
+        ],
+        [
+          "mbah",
+          "Hush. Mbah nggak pernah marah."
+        ],
+        [
+          "mbah",
+          "Kamu sibuk. Kamu sedih. Terus kamu bikin kantor di kepalamu buat nyimpen semua yang sakit. Pinter kamu, dari kecil."
+        ],
+        [
+          "mbah",
+          "Tapi kenangan itu bukan berkas, Bima. Kenangan itu rumah."
+        ],
+        [
+          "player",
+          "…Bima."
+        ],
+        [
+          "mbah",
+          "Iya. Itu namamu. Bukan nomor."
+        ]
+      ],
+      "sup_final": [
+        [
+          "supervisor",
+          "(muncul di ujung gang, dengan suaramu sendiri) Kamu bisa mengarsipkan ini juga."
+        ],
+        [
+          "supervisor",
+          "Kembali bekerja. Tidak akan ada yang sakit lagi. Tidak akan ada apa-apa lagi."
+        ],
+        [
+          "mbah",
+          "Terserah kamu, Le. Mbah tetap di sini."
+        ]
+      ],
+      "end_archive_line": [
+        [
+          "player",
+          "…Maaf, Mbah."
+        ],
+        [
+          "mbah",
+          "Nggak apa-apa. Rumahnya sabar."
+        ]
+      ],
+      "end_home_line": [
+        [
+          "player",
+          "Aku mau pulang, Mbah."
+        ],
+        [
+          "mbah",
+          "Ya sudah. Minum tehnya dulu."
+        ]
       ]
     }
   }

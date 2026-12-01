@@ -13,7 +13,8 @@
     "confirmNew": "Mulai dari awal? Progres Episode 01 kamu yang sekarang bakal hilang.",
     "confirmRestart": "Ulangi level ini dari awal?",
     "nextLevelPrompt": "Lanjut ke level berikutnya: {level}?",
-    "returnToMenu": "Kembali ke Menu Utama"
+    "returnToMenu": "Kembali ke Menu Utama",
+    "freePlay": "MAIN BEBAS"
   },
   "select": {
     "kicker": "BERKAS KASUS",
@@ -27,7 +28,11 @@
     "play": "MULAI",
     "resume": "LANJUTKAN",
     "testMinigame": "TES MINI-GAME",
-    "lockedHint": "Selesaikan level sebelumnya buat buka level ini."
+    "lockedHint": "Selesaikan level sebelumnya buat buka level ini.",
+    "finale": "FINALE",
+    "playDirect": "Main langsung:",
+    "freeNote": "Main mini-game mana aja yang sudah kebuka. Progres cerita nggak berubah.",
+    "record": "menang {won}/{played}"
   },
   "pause": {
     "title": "JEDA",
