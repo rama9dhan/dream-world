@@ -24,6 +24,10 @@ uniform float focus;      // 0..1
 uniform float fade;       // 0 = visible, 1 = black
 uniform float time;
 uniform float anomalyPulse;
+uniform float lens;       // barrel distortion strength (wide-angle "Messenger" lens)
+uniform float wobble;     // hand-drawn line wobble in px
+uniform float grade;      // 0..1 illustrated colour grade
+uniform vec3 shadeTint;   // colour pushed into the darks
 
 float linearDepth(vec2 uv) {
   float z = texture2D(tDepth, uv).x * 2.0 - 1.0;
@@ -35,37 +39,69 @@ vec3 toSRGB(vec3 c) {
   return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
 }
 
-void main() {
-  vec2 px = lineWidth / resolution;
-  vec3 col = texture2D(tColor, vUv).rgb;
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
 
-  float d  = linearDepth(vUv);
-  float dl = linearDepth(vUv - vec2(px.x, 0.0));
-  float dr = linearDepth(vUv + vec2(px.x, 0.0));
-  float du = linearDepth(vUv + vec2(0.0, px.y));
-  float dd = linearDepth(vUv - vec2(0.0, px.y));
+void main() {
+  // wide-angle barrel lens: corners stay pinned, the centre swells a little
+  vec2 uv = vUv;
+  if (lens > 0.0) {
+    float aspect = resolution.x / resolution.y;
+    vec2 dd = (vUv - 0.5) * vec2(aspect, 1.0);
+    float rmax2 = dot(vec2(aspect, 1.0) * 0.5, vec2(aspect, 1.0) * 0.5);
+    float k = (1.0 + lens * dot(dd, dd)) / (1.0 + lens * rmax2);
+    uv = 0.5 + (vUv - 0.5) * k;
+  }
+  // hand-drawn wobble: the line-detection grid is nudged by slow noise and
+  // the stroke width breathes along the line
+  vec2 pxBase = lineWidth / resolution;
+  vec2 wob = (vec2(vnoise(uv * resolution / 38.0), vnoise(uv * resolution / 38.0 + 17.3)) - 0.5) * wobble / resolution;
+  float widthVar = 0.75 + 0.6 * vnoise(uv * resolution / 23.0 + 5.1);
+  vec2 px = pxBase * mix(1.0, widthVar, step(0.001, wobble));
+  vec3 col = texture2D(tColor, uv).rgb;
+  vec2 eUv = uv + wob;
+
+  float d  = linearDepth(uv);
+  float dl = linearDepth(eUv - vec2(px.x, 0.0));
+  float dr = linearDepth(eUv + vec2(px.x, 0.0));
+  float du = linearDepth(eUv + vec2(0.0, px.y));
+  float dd = linearDepth(eUv - vec2(0.0, px.y));
   // relative depth discontinuity (scale-independent)
   float dEdge = (abs(dl + dr - 2.0 * d) + abs(du + dd - 2.0 * d)) / max(d, 0.001);
   dEdge = smoothstep(0.04, 0.12, dEdge);
 
-  vec3 n = nrm(vUv);
+  vec3 n = nrm(uv);
   float nEdge = 0.0;
-  nEdge += 1.0 - dot(n, nrm(vUv - vec2(px.x, 0.0)));
-  nEdge += 1.0 - dot(n, nrm(vUv + vec2(px.x, 0.0)));
-  nEdge += 1.0 - dot(n, nrm(vUv + vec2(0.0, px.y)));
-  nEdge += 1.0 - dot(n, nrm(vUv - vec2(0.0, px.y)));
+  nEdge += 1.0 - dot(n, nrm(eUv - vec2(px.x, 0.0)));
+  nEdge += 1.0 - dot(n, nrm(eUv + vec2(px.x, 0.0)));
+  nEdge += 1.0 - dot(n, nrm(eUv + vec2(0.0, px.y)));
+  nEdge += 1.0 - dot(n, nrm(eUv - vec2(0.0, px.y)));
   nEdge = smoothstep(0.35, 0.8, nEdge);
 
   // fade lines out with distance so the far room doesn't get noisy
   float distFade = 1.0 - smoothstep(18.0, 40.0, d);
   float edge = clamp(max(dEdge, nEdge) * distFade, 0.0, 1.0);
   // background (sky / clear) has depth 1 — don't outline against nothing
-  if (texture2D(tDepth, vUv).x >= 0.99999) edge = 0.0;
+  if (texture2D(tDepth, uv).x >= 0.99999) edge = 0.0;
 
-  col = mix(col, inkColor, edge * 0.92);
+  // illustrated grade: slightly desaturated, lifted blacks, teal-ish darks,
+  // creamy highlights — keeps every world in one painted family
+  bool isSky = texture2D(tDepth, uv).x >= 0.99999;
+  if (grade > 0.0 && !isSky) {
+    float lum = dot(col, vec3(0.299, 0.587, 0.114));
+    vec3 g = mix(vec3(lum), col, 0.86);
+    g = mix(g * mix(vec3(1.0), shadeTint * 1.25, 0.6), g, smoothstep(0.05, 0.45, lum));
+    g = g * 0.94 + 0.035;
+    col = mix(col, g, grade);
+  }
+  // ink takes a little of the surface colour so lines feel drawn, not stamped
+  vec3 ink = mix(inkColor, col * 0.32, 0.22);
+  col = mix(col, ink, edge * 0.94);
 
   // paper grain
-  float g = hash(floor(vUv * resolution / 1.5)) - 0.5;
+  float g = hash(floor(uv * resolution / 1.5)) - 0.5;
   col += g * 0.025;
 
   // Focus Mode: quieter colour, cool tint, slow breathing vignette
@@ -73,7 +109,7 @@ void main() {
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
     vec3 muted = mix(vec3(lum), col, 0.35) * vec3(0.92, 1.02, 1.0);
     col = mix(col, muted, focus);
-    vec2 c = vUv - 0.5;
+    vec2 c = uv - 0.5;
     float r = length(c * vec2(resolution.x / resolution.y, 1.0));
     float ring = smoothstep(0.02, 0.0, abs(fract(r * 1.6 - time * 0.18) - 0.5) - 0.48);
     col += vec3(0.25, 0.6, 0.5) * ring * 0.035 * focus;
@@ -81,7 +117,7 @@ void main() {
   }
 
   // gentle vignette
-  vec2 v = vUv - 0.5;
+  vec2 v = uv - 0.5;
   col *= 1.0 - dot(v, v) * 0.45;
   // anomaly sting
   col = mix(col, vec3(col.r * 1.1, col.g * 0.9, col.b * 0.95), anomalyPulse);
@@ -125,6 +161,10 @@ export class Renderer {
         fade: { value: 1 },
         time: { value: 0 },
         anomalyPulse: { value: 0 },
+        lens: { value: 0.16 },
+        wobble: { value: 1.6 },
+        grade: { value: 1 },
+        shadeTint: { value: new THREE.Color('#7fa7a4') },
       },
       depthTest: false,
       depthWrite: false,
@@ -158,7 +198,7 @@ export class Renderer {
     this.normalRT.setSize(pw, ph);
     this.composite.uniforms.resolution.value.set(pw, ph);
     // keep the ink line around ~1.3 CSS px regardless of DPR
-    this.composite.uniforms.lineWidth.value = Math.max(1, this.pixelRatio * 0.85);
+    this.composite.uniforms.lineWidth.value = Math.max(1, this.pixelRatio * 1.05);
     this.aspect = w / h;
   }
 
@@ -196,5 +236,25 @@ export class Renderer {
   get focus() { return this.composite.uniforms.focus.value; }
   set fade(v) { this.composite.uniforms.fade.value = v; }
   get fade() { return this.composite.uniforms.fade.value; }
+  /** Map an NDC point (in place) through the composite's barrel lens, so HUD
+   *  anchors line up with what's on screen. Inverts uv = 0.5 + d·k(d). */
+  lensPoint(p) {
+    const L = this.composite.uniforms.lens.value;
+    if (!L) return p;
+    const a = this.aspect || 1;
+    const rmax2 = (a * a + 1) * 0.25;
+    const tx = p.x * 0.5, ty = p.y * 0.5; // source offset from centre in uv
+    let x = tx, y = ty;
+    for (let i = 0; i < 6; i++) {
+      const k = (1 + L * ((x * a) ** 2 + y * y)) / (1 + L * rmax2);
+      x = tx / k; y = ty / k;
+    }
+    p.x = x * 2; p.y = y * 2;
+    return p;
+  }
+
+  set lens(v) { this.composite.uniforms.lens.value = v; }
+  set grade(v) { this.composite.uniforms.grade.value = v; }
+  setShadeTint(c) { this.composite.uniforms.shadeTint.value.set(c); }
   set anomalyPulse(v) { this.composite.uniforms.anomalyPulse.value = v; }
 }

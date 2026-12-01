@@ -29,6 +29,27 @@ export const KAMPUNG_LAYOUT = {
   court: { origin: [-6.0, 1.4], yaw: -Math.PI / 2, cell: 0.62 },     // runs west from the alley
   basin: { pos: [-10.6, -3.4], radius: 1.35 },
   congklak: { pos: [3.7, 6.6], rot: -Math.PI / 2 },                  // on Mbah's bale-bale
+  // Level 01 activities (all on the lapangan; only one runs at a time)
+  tali: { center: [-9.2, -0.7], span: 3.0, yaw: 0, holders: ['putri', 'sari'] },
+  kelereng: { center: [-9.0, -0.9] },
+  petak: {
+    base: [-4.2, 3.6], // the lamp post by the lapangan
+    spots: [
+      { pos: [4.55, 10.5], face: -Math.PI / 2 },   // behind Mbah's snack cart
+      { pos: [-4.45, -8.1], face: Math.PI / 2 },   // behind the bakso cart
+      { pos: [-13.0, -5.3], face: 0.6 },           // behind the big tree
+      { pos: [-4.6, -11.0], face: Math.PI / 2 },   // by the bicycle
+      { pos: [4.65, 14.1], face: -Math.PI / 2 },   // behind the jerrycan
+      { pos: [-13.3, -0.5], face: Math.PI / 2 },   // behind the bench
+      { pos: [-13.25, 4.0], face: Math.PI / 2 },   // behind the table
+      { pos: [-6.5, -6.0], face: 0.4 },            // behind the palm
+      { pos: [-4.65, 12.7], face: Math.PI / 2 },   // behind a potted plant
+      { pos: [4.65, -11.1], face: -Math.PI / 2 },  // behind a potted plant
+      { pos: [4.65, 5.7], face: -Math.PI / 2 },    // beside the bale-bale
+      { pos: [-12.3, -2.7], face: 1.2 },           // behind the gasing basin
+      { pos: [4.65, -2.7], face: -Math.PI / 2 },   // behind a potted plant
+    ],
+  },
 
   props: [
     { type: 'cart', pos: [3.4, 9.6], rot: -Math.PI / 2, entity: 'mbah_cart', anchor: [3.0, 1.3, 9.6], opts: { sign: 'sign_jajan', color: '#a7643a' } },
@@ -53,7 +74,7 @@ export const KAMPUNG_LAYOUT = {
     { type: 'bench', pos: [-12.9, 0.4], rot: Math.PI / 2 },
     { type: 'table', pos: [-12.6, 3.4], rot: 0.2 },
     { type: 'stool', pos: [-12.0, 3.9], rot: 0 },
-    { type: 'ball', pos: [-8.2, -1.6], rot: 0 },
+    { type: 'ball', pos: [-12.3, -1.9], rot: 0 },
     { type: 'bigTree', pos: [-12.4, -4.6], rot: 0 },
     { type: 'palm', pos: [-6.0, -5.4], rot: 0.4 },
     { type: 'palm', pos: [6.4, -13.2], rot: 1.2, opts: { decor: true } },

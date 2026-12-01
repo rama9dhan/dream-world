@@ -27,11 +27,32 @@
         "Solo: clear every box before you run out of hearts."
       ],
       "options": {
-        "mode": { "label": "Mode", "solo": "Solo", "duo": "Versus", "team": "Team 2v2" },
-        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
-        "players": { "label": "Players", "2": "2", "3": "3", "4": "4" },
-        "opponents": { "label": "NPC opponents" },
-        "length": { "label": "Match length", "short": "Short (boxes 1–4)", "full": "Full (boxes 1–8)" }
+        "mode": {
+          "label": "Mode",
+          "solo": "Solo",
+          "duo": "Versus",
+          "team": "Team 2v2"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "players": {
+          "label": "Players",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "opponents": {
+          "label": "NPC opponents"
+        },
+        "length": {
+          "label": "Match length",
+          "short": "Short (boxes 1–4)",
+          "full": "Full (boxes 1–8)"
+        }
       },
       "winLine": "Champion of the alley, again.",
       "loseLine": "So close. The mountain will still be there.",
@@ -66,8 +87,18 @@
         "pickup": "BALANCE with ← → and keep the needle in the middle",
         "watch": "{name} is playing… ({key} to fast-forward)"
       },
-      "btn": { "lock": "LOCK", "throw": "THROW", "one": "ONE FOOT", "two": "TWO FEET", "skip": "SKIP" },
-      "summary": { "box": "Boxes cleared: {box} / {total}", "throws": "Throws: {n}", "hops": "Hops: {n}" }
+      "btn": {
+        "lock": "LOCK",
+        "throw": "THROW",
+        "one": "ONE FOOT",
+        "two": "TWO FEET",
+        "skip": "SKIP"
+      },
+      "summary": {
+        "box": "Boxes cleared: {box} / {total}",
+        "throws": "Throws: {n}",
+        "hops": "Hops: {n}"
+      }
     },
     "congklak": {
       "name": "CONGKLAK",
@@ -82,10 +113,26 @@
         "Controls: ← → choose a hole, ✕ / Space / click to play. Hold ✕ to speed up the sowing."
       ],
       "options": {
-        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
-        "opponent": { "label": "Opponent" },
-        "seeds": { "label": "Seeds per hole", "4": "4 (quick)", "7": "7 (classic)" },
-        "first": { "label": "First move", "player": "You", "opponent": "Opponent", "random": "Random" }
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "opponent": {
+          "label": "Opponent"
+        },
+        "seeds": {
+          "label": "Seeds per hole",
+          "4": "4 (quick)",
+          "7": "7 (classic)"
+        },
+        "first": {
+          "label": "First move",
+          "player": "You",
+          "opponent": "Opponent",
+          "random": "Random"
+        }
       },
       "winLine": "Granny pretends to be annoyed. She's proud.",
       "loseLine": "\"Again?\" says Granny, already refilling the holes.",
@@ -113,10 +160,29 @@
         "5. A top is out when it stops spinning or leaves the basin. Last one spinning wins the round."
       ],
       "options": {
-        "difficulty": { "label": "Difficulty", "easy": "Easy", "normal": "Normal", "hard": "Hard" },
-        "opponents": { "label": "Opponents", "1": "1", "2": "2", "3": "3" },
-        "top": { "label": "Your top", "red": "Red", "yellow": "Yellow", "blue": "Blue" },
-        "rounds": { "label": "Rounds", "1": "1 round", "3": "Best of 3" }
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "opponents": {
+          "label": "Opponents",
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "top": {
+          "label": "Your top",
+          "red": "Red",
+          "yellow": "Yellow",
+          "blue": "Blue"
+        },
+        "rounds": {
+          "label": "Rounds",
+          "1": "1 round",
+          "3": "Best of 3"
+        }
       },
       "winLine": "Your top hums on, alone in the basin.",
       "loseLine": "Your top topples with a clatter. Bayu cheers.",
@@ -129,10 +195,210 @@
       "roundLose": "You lose the round!",
       "ringOut": "{name} flew out of the basin!",
       "stopped": "{name} stopped spinning!",
-      "prompt": { "aim": "AIM with ← → · {key} to lock", "power": "POWER — {key} in the green zone", "battle": "STEER · {key} dash" },
-      "btn": { "lock": "LOCK", "launch": "THROW", "dash": "DASH" },
+      "prompt": {
+        "aim": "AIM with ← → · {key} to lock",
+        "power": "POWER — {key} in the green zone",
+        "battle": "STEER · {key} dash"
+      },
+      "btn": {
+        "lock": "LOCK",
+        "launch": "THROW",
+        "dash": "DASH"
+      },
       "summary": "Rounds: you {me} — them {them}",
       "summaryHits": "Hits: {n}"
+    },
+    "petak": {
+      "name": "HIDE AND SEEK",
+      "desc": "Petak umpet around the alley. The lamp post by the square is base — whoever reaches it first shouts \"Hong!\".",
+      "rules": [
+        "1. SEEKER: count to ten at the lamp post, then find everyone before time runs out.",
+        "2. When you can see someone (very close, or in front of you with nothing in the way), press ✕ to call their name — found!",
+        "3. Hiders may sneak for base if you wander too far. If they get there first: \"Hong!\", they're safe.",
+        "4. You win the round if you find more hiders than reach base.",
+        "5. HIDER: Dimas seeks. Find a hiding place. Run for base while he's away and press ✕ — \"Hong!\". Get spotted and lose the race = round lost. You must have gone well away from base first — hiding next to the lamp post gets you caught at once."
+      ],
+      "options": {
+        "role": {
+          "label": "Role",
+          "seek": "Seeker",
+          "hide": "Hider"
+        },
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "hiders": {
+          "label": "Hiders",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "time": {
+          "label": "Time per round",
+          "60": "60 s",
+          "90": "90 s",
+          "120": "120 s"
+        },
+        "rounds": {
+          "label": "Rounds",
+          "1": "1 round",
+          "3": "Best of 3"
+        }
+      },
+      "roundN": "ROUND {n}",
+      "introSeek": "You're the seeker! Close your eyes…",
+      "introHide": "Dimas is seeking. Quick, hide!",
+      "countSeek": "Counting… {n}",
+      "countHide": "Dimas is counting… {n} — find a hiding spot!",
+      "readyOrNot": "\"Ready or not, here I come!\"",
+      "giggle": "hehe…",
+      "hong": "HONG!",
+      "hongBy": "{name} made it to base first — Hong!",
+      "foundPop": "{name}!",
+      "found": "Found {name}!",
+      "comingPop": "Ready or not…!",
+      "seekerComing": "Dimas is searching!",
+      "spottedPop": "Found you!",
+      "spotted": "Spotted! Run for base!",
+      "baseFirst": "Me first!",
+      "roundWin": "Round won!",
+      "roundLose": "Round lost.",
+      "roundSeekSum": "Found {found}, safe {safe}.",
+      "roundHideTime": "Time's up, he never found you!",
+      "roundHideHong": "You reached base first.",
+      "roundHideLose": "Dimas reached base first.",
+      "roundsChip": "Rounds {w}–{l}",
+      "roleSeek": "You seek",
+      "roleHide": "You hide",
+      "st": {
+        "hidden": "hiding",
+        "run": "running!",
+        "found": "found",
+        "safe": "hong"
+      },
+      "promptSeek": "Find the hiders · listen for giggles",
+      "promptCall": "{key} — call {name}!",
+      "promptHide": "Hide! Reach base & press {key} when it's safe",
+      "promptRace": "RUN to the lamp post! {key} = Hong!",
+      "btn": {
+        "call": "FOUND {name}!",
+        "hong": "HONG!"
+      },
+      "summaryRounds": "Rounds: won {w} — lost {l}",
+      "summarySeek": "Found: {found} · Hong: {hong}",
+      "summaryHide": "Hong: {hong}",
+      "winLine": "Everyone laughs their way back to the lamp post.",
+      "loseLine": "\"Hong!\" — it echoes down the alley.",
+      "roundHideLazy": "Hiding at base? Caught!"
+    },
+    "kelereng": {
+      "name": "MARBLES",
+      "desc": "The circle game: flick your shooter and knock marbles out of the chalk circle. Whatever leaves the circle is yours.",
+      "rules": [
+        "1. The stake marbles sit in the middle of a chalk circle.",
+        "2. Pick a spot on the shooting line (⟲ ⟳ / ↑ ↓), aim (◀ ▶), press ✕, then stop the power meter.",
+        "3. Marbles that end up outside the circle are yours — and you shoot again from where your shooter stopped.",
+        "4. If your shooter stops INSIDE the circle you're \"out\": one of your marbles goes back in the middle and the turn passes.",
+        "5. Empty circle = game over. Most marbles wins."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "count": {
+          "label": "Opponents",
+          "1": "1",
+          "2": "2"
+        },
+        "opponents": {
+          "label": "Players"
+        },
+        "marbles": {
+          "label": "Stake marbles",
+          "7": "7",
+          "9": "9",
+          "13": "13"
+        },
+        "bonus": {
+          "label": "Shoot again on a hit",
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "ready": "Marbles are set!",
+      "yourTurn": "Your turn!",
+      "bonus": "Got one! Shoot again from there.",
+      "theirTurn": "{name}'s turn",
+      "dead": "{name} is out — the shooter stopped inside!",
+      "gotN": "{name} won {n}!",
+      "miss": "{name} missed.",
+      "winMsg": "Your pockets are the fullest!",
+      "loseMsg": "Lost at marbles…",
+      "draw": "A draw! No champion yet.",
+      "chip": "{n} marbles",
+      "left": "{n} left",
+      "prompt": {
+        "aim": "⟲ ⟳ move · ◀ ▶ aim · {key} lock",
+        "aimBonus": "Aim from where your shooter stopped · {key} lock",
+        "power": "POWER — {key} to flick",
+        "watch": "{name} is aiming…"
+      },
+      "btn": {
+        "lock": "LOCK",
+        "flick": "FLICK"
+      },
+      "summaryLine": "{name}: {n} marbles",
+      "winLine": "Marbles clink in your pocket.",
+      "loseLine": "Bayu jingles his noisy pocket."
+    },
+    "tali": {
+      "name": "JUMP ROPE",
+      "desc": "Putri and Sari turn a rubber-band rope. Jump every time it sweeps under your feet.",
+      "rules": [
+        "1. The rope turns over your head, down in front of you and under your feet.",
+        "2. Press ✕ / Space so you're in the air as it passes underneath. The yellow zone on the meter is the moment to jump.",
+        "3. Every 3 clean jumps the rope turns faster.",
+        "4. Reach the target to win. Getting caught costs a life."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Difficulty",
+          "easy": "Easy",
+          "normal": "Normal",
+          "hard": "Hard"
+        },
+        "target": {
+          "label": "Target jumps",
+          "15": "15",
+          "25": "25",
+          "40": "40"
+        },
+        "lives": {
+          "label": "Lives",
+          "1": "1",
+          "3": "3"
+        }
+      },
+      "go": "GO!",
+      "ready": "Get ready…",
+      "streak": "{n} jumps!",
+      "winMsg": "Target reached!",
+      "snag": "Caught! {n} lives left",
+      "snagOut": "Caught! That's it.",
+      "countChip": "{n}/{target} jumps",
+      "prompt": "{key} just before the rope reaches your feet",
+      "btn": {
+        "jump": "JUMP"
+      },
+      "summary": "Best run: {n} (target {target})",
+      "winLine": "Sari counts out loud until her voice cracks.",
+      "loseLine": "The rope snags on your sandal."
     }
   }
 }

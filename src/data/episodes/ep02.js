@@ -7,6 +7,12 @@
 // ─────────────────────────────────────────────────────────────
 import { KAMPUNG_LAYOUT } from './ep02Layout.js';
 
+const PETAK_WIN = [{ say: 'dimas_petak_win' }, { flag: 'pu_won' }, { counter: 'games' }, { save: true }];
+const PETAK_LOSE = [{ say: 'dimas_petak_lose' }, { save: true }];
+const KEL_WIN = [{ say: 'bayu_kel_win' }, { flag: 'kel_won' }, { counter: 'games' }, { save: true }];
+const KEL_LOSE = [{ say: 'bayu_kel_lose' }, { save: true }];
+const TALI_WIN = [{ say: 'putri_tali_win' }, { flag: 'tali_won' }, { counter: 'games' }, { save: true }];
+const TALI_LOSE = [{ say: 'putri_tali_lose' }, { save: true }];
 const TAPLAK_WIN = [{ say: 'dimas_win' }, { complete: 'taplak_win' }, { completeLevel: true }, { objective: 'congklak' }, { save: true }, { nextLevel: true }];
 const TAPLAK_LOSE = [{ say: 'dimas_lose' }, { objective: 'taplak_retry' }, { save: true }];
 const CONGKLAK_WIN = [{ say: 'mbah_win' }, { complete: 'congklak_win' }, { completeLevel: true }, { objective: 'gasing' }, { save: true }, { nextLevel: true }];
@@ -30,16 +36,16 @@ export const EPISODE_02 = {
 
   levels: [
     {
-      id: 'l1', world: 'kampung', thumb: 'kampung',
+      id: 'l1', world: 'kampung', thumb: 'kampung', activities: ['petak', 'kelereng', 'tali'],
       spawn: { pos: [2.2, 15.2], facing: Math.PI },
       start: [{ message: 'intro' }, { stage: 'arrive' }, { objective: 'explore' }, { save: true }],
-      devComplete: [{ flag: 'met_mbah' }, { flag: 'snack' }, { give: 'kerupuk' }, { flag: 'met_kids' }, { complete: 'find_kids' }, { completeLevel: true }],
+      devComplete: [{ flag: 'met_mbah' }, { flag: 'snack' }, { give: 'kerupuk' }, { flag: 'met_kids' }, { complete: 'find_kids' }, { flag: 'pu_won' }, { flag: 'kel_won' }, { flag: 'tali_won' }, { flag: 'three_done' }, { complete: 'play_three' }, { completeLevel: true }],
       points: { gang: [2.2, 15.2], mbah: [2.6, 8.4], plaza: [-7.2, -1.0], court: [-5.4, 1.4], basin: [-8.6, -3.4], stairs: [1.6, -12.6] },
     },
     {
       id: 'l2', world: 'kampung', thumb: 'taplak', minigame: 'taplak',
       spawn: { pos: [-5.3, 1.4], facing: -Math.PI / 2 },
-      preset: { items: ['kerupuk'], flags: ['met_mbah', 'snack', 'met_kids'], done: ['explore', 'buy_snack', 'find_kids'], stage: 'taplak' },
+      preset: { items: ['kerupuk'], flags: ['met_mbah', 'snack', 'met_kids', 'pu_won', 'kel_won', 'tali_won', 'three_done'], done: ['explore', 'buy_snack', 'find_kids', 'play_three'], stage: 'taplak' },
       start: [{ stage: 'taplak' }, { objective: 'taplak_win' }, { give: 'gaco' }, { say: 'dimas_rules' }, { minigame: 'taplak', win: TAPLAK_WIN, lose: TAPLAK_LOSE }],
       devComplete: [{ complete: 'taplak_win' }, { completeLevel: true }],
       points: { court: [-5.3, 1.4], plaza: [-7.2, -1.0], mbah: [2.6, 8.4] },
@@ -47,7 +53,7 @@ export const EPISODE_02 = {
     {
       id: 'l3', world: 'kampung', thumb: 'congklak', minigame: 'congklak',
       spawn: { pos: [2.5, 6.6], facing: Math.PI / 2 },
-      preset: { items: ['kerupuk', 'gaco'], flags: ['met_mbah', 'snack', 'met_kids', 'taplak_done'], done: ['explore', 'buy_snack', 'find_kids', 'taplak_win'], stage: 'congklak' },
+      preset: { items: ['kerupuk', 'gaco'], flags: ['met_mbah', 'snack', 'met_kids', 'pu_won', 'kel_won', 'tali_won', 'three_done', 'taplak_done'], done: ['explore', 'buy_snack', 'find_kids', 'play_three', 'taplak_win'], stage: 'congklak' },
       start: [{ stage: 'congklak' }, { objective: 'congklak_win' }, { say: 'mbah_congklak' }, { minigame: 'congklak', win: CONGKLAK_WIN, lose: CONGKLAK_LOSE }],
       devComplete: [{ complete: 'congklak_win' }, { completeLevel: true }],
       points: { bale: [2.5, 6.6], gang: [2.2, 15.2] },
@@ -55,7 +61,7 @@ export const EPISODE_02 = {
     {
       id: 'l4', world: 'kampung', thumb: 'gasing', minigame: 'gasing',
       spawn: { pos: [-8.4, -3.4], facing: -Math.PI / 2 },
-      preset: { items: ['kerupuk', 'gaco'], flags: ['met_mbah', 'snack', 'met_kids', 'taplak_done', 'congklak_done'], done: ['explore', 'buy_snack', 'find_kids', 'taplak_win', 'congklak_win'], stage: 'gasing' },
+      preset: { items: ['kerupuk', 'gaco'], flags: ['met_mbah', 'snack', 'met_kids', 'pu_won', 'kel_won', 'tali_won', 'three_done', 'taplak_done', 'congklak_done'], done: ['explore', 'buy_snack', 'find_kids', 'play_three', 'taplak_win', 'congklak_win'], stage: 'gasing' },
       start: [{ stage: 'gasing' }, { objective: 'gasing_win' }, { give: 'gasing' }, { say: 'bayu_gasing' }, { minigame: 'gasing', win: GASING_WIN, lose: GASING_LOSE }],
       devComplete: [{ complete: 'gasing_win' }, { completeLevel: true }, { endEpisode: 'complete' }],
       points: { basin: [-8.4, -3.4], plaza: [-7.2, -1.0] },
@@ -65,7 +71,7 @@ export const EPISODE_02 = {
   stages: ['arrive', 'taplak', 'congklak', 'gasing'],
 
   objectives: {
-    explore: {}, buy_snack: {}, find_kids: {}, play_taplak: {},
+    explore: {}, buy_snack: {}, find_kids: {}, play_three: { counter: 'games', target: 3 }, play_taplak: {},
     taplak_win: {}, taplak_retry: {}, congklak: {}, congklak_win: {}, congklak_retry: {},
     gasing: {}, gasing_win: {}, gasing_retry: {},
   },
@@ -97,7 +103,9 @@ export const EPISODE_02 = {
       id: 'dimas', world: 'kampung', position: [-6.4, 0, 2.9], facing: -2.2, pose: 'stand',
       interact: [
         { when: ['!snack'], do: [{ say: 'dimas_hungry' }] },
-        { when: ['!met_kids'], do: [{ say: 'kids_invite' }, { flag: 'met_kids' }, { complete: 'find_kids' }, { completeLevel: true }, { objective: 'play_taplak' }, { save: true }, { nextLevel: true }] },
+        { when: ['!met_kids'], do: [{ say: 'kids_invite' }, { flag: 'met_kids' }, { complete: 'find_kids' }, { objective: 'play_three' }, { save: true }] },
+        { when: ['!pu_won'], do: [{ say: 'dimas_petak' }, { minigame: 'petak', win: PETAK_WIN, lose: PETAK_LOSE }] },
+        { when: ['!three_done'], do: [{ say: 'dimas_wait' }] },
         { when: ['!taplak_done'], do: [{ say: 'dimas_ready' }, { minigame: 'taplak', win: TAPLAK_WIN, lose: TAPLAK_LOSE }] },
         { do: [{ say: 'dimas_idle' }] },
       ],
@@ -106,12 +114,14 @@ export const EPISODE_02 = {
       id: 'putri', world: 'kampung', position: [-7.8, 0, -0.2], facing: 0.4, pose: 'stand', behavior: 'wander', wanderRadius: 1.2,
       interact: [
         { when: ['!met_kids'], do: [{ say: 'putri_early' }] },
+        { when: ['!tali_won'], do: [{ say: 'putri_tali' }, { minigame: 'tali', win: TALI_WIN, lose: TALI_LOSE }] },
         { do: [{ say: 'putri_idle' }] },
       ],
     },
     {
       id: 'bayu', world: 'kampung', position: [-9.0, 0, -4.9], facing: 0.6, pose: 'stand',
       interact: [
+        { when: ['met_kids', '!kel_won'], do: [{ say: 'bayu_kelereng' }, { minigame: 'kelereng', win: KEL_WIN, lose: KEL_LOSE }] },
         { when: ['!congklak_done'], do: [{ say: 'bayu_early' }] },
         { when: ['!gasing_done'], do: [{ say: 'bayu_gasing' }, { minigame: 'gasing', win: GASING_WIN, lose: GASING_LOSE }] },
         { do: [{ say: 'bayu_idle' }] },
@@ -137,6 +147,7 @@ export const EPISODE_02 = {
     { id: 'court', world: 'kampung', prompt: 'play', radius: 1.6,
       interact: [
         { when: ['!met_kids'], do: [{ note: 'court_before' }] },
+        { when: ['!three_done'], do: [{ note: 'court_wait' }] },
         { do: [{ minigame: 'taplak', win: TAPLAK_WIN, lose: TAPLAK_LOSE }] },
       ] },
     { id: 'bale', world: 'kampung', prompt: 'play', radius: 1.7,
@@ -151,6 +162,10 @@ export const EPISODE_02 = {
       ] },
   ],
 
+  counters: { games: ['pu_won', 'kel_won', 'tali_won'] },
+  onCounter: {
+    games: [{ when: ['pu_won', 'kel_won', 'tali_won'], do: [{ flag: 'three_done' }, { say: 'kids_all_done' }, { complete: 'play_three' }, { completeLevel: true }, { objective: 'play_taplak' }, { save: true }, { nextLevel: true }] }],
+  },
   world: {},
   markings: [],
   puzzles: {},

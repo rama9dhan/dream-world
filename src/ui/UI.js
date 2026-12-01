@@ -85,6 +85,7 @@ export class UI {
     const cam = this.game.cameraCtl.camera;
     const p = this._v.copy(v3).project(cam);
     const behind = p.z > 1;
+    this.game.renderer.lensPoint?.(p);
     return { x: (p.x * 0.5 + 0.5) * innerWidth, y: (-p.y * 0.5 + 0.5) * innerHeight, visible: !behind && Math.abs(p.x) < 1.15 && Math.abs(p.y) < 1.15 };
   }
 
@@ -505,7 +506,7 @@ export class UI {
                 return `<button class="es-lv ${i === lvlIdx ? 'sel' : ''} st-${stt}" data-nav data-lv="${i}" ${(!ok && !g.devEnabled) ? 'aria-disabled="true"' : ''}>
                   <span class="es-lv-n">${String(i + 1).padStart(2, '0')}</span>
                   <span class="es-lv-t"><b>${esc(t(`episodes.${ep.id}.levels.${l.id}.title`))}</b><small>${esc(t(`episodes.${ep.id}.levels.${l.id}.desc`))}</small></span>
-                  ${l.minigame ? `<span class="es-badge">${esc(t('select.minigame'))}</span>` : ''}
+                  ${l.minigame || l.activities ? `<span class="es-badge">${l.activities ? `${l.activities.length}× ` : ''}${esc(t('select.minigame'))}</span>` : ''}
                   <span class="es-st">${stt === 'done' ? ICONS.check : stt === 'locked' ? ICONS.lock : stt === 'current' ? '●' : ''}</span>
                 </button>`;
               }).join('')}

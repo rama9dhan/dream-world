@@ -27,7 +27,7 @@ export class CameraController {
   setAspect(a) {
     this.camera.aspect = a;
     // a little wider on portrait phones so you can still see the room
-    this.camera.fov = a < 1 ? 74 : 66;
+    this.camera.fov = a < 1 ? 82 : 74;
     this.camera.updateProjectionMatrix();
   }
 

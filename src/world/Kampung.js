@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { paintedSkyDome } from './sky.js';
 import { toon, flat, textTexture } from '../core/materials.js';
 import { CollisionWorld } from './Collision.js';
 import { t, tr } from '../i18n/i18n.js';
@@ -519,8 +520,9 @@ export class Kampung {
     this.time = 0;
     this.roomHeight = 30;
     this.outdoor = true;
-    this.fog = new THREE.Fog('#e9b48c', 22, 62);
-    this.background = new THREE.Color('#e9b48c');
+    this.fog = new THREE.Fog('#e6c3a0', 24, 64);
+    this.background = new THREE.Color('#e6c3a0');
+    this.shadeTint = '#8aa9b0';
     this.B = new KampungBuilder(this);
     this.lightSpots = [];
     this._build();
@@ -560,12 +562,9 @@ export class Kampung {
     earth.rotation.x = -Math.PI / 2; earth.position.set((pz.x[0] + pz.x[1]) / 2, 0.006, (pz.z[0] + pz.z[1]) / 2); earth.receiveShadow = true;
     this.group.add(earth);
 
-    // sky dome + clouds
-    const sky = new THREE.Mesh(new THREE.SphereGeometry(70, 24, 16), new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, fog: false, depthWrite: false }));
-    sky.userData.noOutline = true; sky.userData.keep = true; sky.renderOrder = -1; this.group.add(sky);
-    this.clouds = cloudTexture();
-    const cloudBand = new THREE.Mesh(new THREE.CylinderGeometry(60, 60, 26, 32, 1, true), new THREE.MeshBasicMaterial({ map: this.clouds, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false }));
-    cloudBand.position.y = 14; cloudBand.userData.noOutline = true; cloudBand.userData.keep = true; this.group.add(cloudBand);
+    // painted late-afternoon sky (Messenger-style gouache blotches)
+    this.sky = paintedSkyDome('dusk');
+    this.group.add(this.sky);
 
     // houses
     for (const h of L.houses) {
@@ -745,9 +744,9 @@ export class Kampung {
   }
 
   _lighting() {
-    const hemi = new THREE.HemisphereLight('#ffd4a8', '#5a6a7a', 1.05);
+    const hemi = new THREE.HemisphereLight('#fff0dc', '#8aa3a2', 1.45);
     this.group.add(hemi);
-    const sun = new THREE.DirectionalLight('#ffb27a', 2.1);
+    const sun = new THREE.DirectionalLight('#ffc996', 2.3);
     sun.position.set(-8, 9, -26);
     sun.target.position.set(0, 0, 2);
     sun.castShadow = true;
@@ -790,7 +789,7 @@ export class Kampung {
   update(dt, ctx = {}) {
     this.time += dt;
     if (this.waterTex) this.waterTex.offset.y = (this.waterTex.offset.y + dt * 0.12) % 1;
-    if (this.clouds) this.clouds.offset.x = (this.time * 0.002) % 1;
+    if (this.sky) this.sky.rotation.y = this.time * 0.004;
     for (const d of this.dynamics) {
       if (d.type === 'cat') { d.obj.userData.anim?.(this.time); continue; }
       // ball: roll, slow down, bounce off walls; the player can dribble it

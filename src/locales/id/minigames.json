@@ -27,11 +27,32 @@
         "Mode Solo: selesaikan semua kotak sebelum nyawamu habis."
       ],
       "options": {
-        "mode": { "label": "Mode", "solo": "Solo", "duo": "Lawan", "team": "Tim 2v2" },
-        "difficulty": { "label": "Tingkat kesulitan", "easy": "Mudah", "normal": "Normal", "hard": "Sulit" },
-        "players": { "label": "Jumlah pemain", "2": "2", "3": "3", "4": "4" },
-        "opponents": { "label": "Lawan NPC" },
-        "length": { "label": "Panjang pertandingan", "short": "Pendek (kotak 1–4)", "full": "Penuh (kotak 1–8)" }
+        "mode": {
+          "label": "Mode",
+          "solo": "Solo",
+          "duo": "Lawan",
+          "team": "Tim 2v2"
+        },
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "players": {
+          "label": "Jumlah pemain",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "opponents": {
+          "label": "Lawan NPC"
+        },
+        "length": {
+          "label": "Panjang pertandingan",
+          "short": "Pendek (kotak 1–4)",
+          "full": "Penuh (kotak 1–8)"
+        }
       },
       "winLine": "Juara gang ini, lagi-lagi.",
       "loseLine": "Dikit lagi. Gunungnya nggak ke mana-mana, kok.",
@@ -66,8 +87,18 @@
         "pickup": "JAGA KESEIMBANGAN pakai ← → , tahan jarumnya di tengah",
         "watch": "{name} lagi main… ({key} buat percepat)"
       },
-      "btn": { "lock": "KUNCI", "throw": "LEMPAR", "one": "SATU KAKI", "two": "DUA KAKI", "skip": "LEWATI" },
-      "summary": { "box": "Kotak selesai: {box} / {total}", "throws": "Lemparan: {n}", "hops": "Lompatan: {n}" }
+      "btn": {
+        "lock": "KUNCI",
+        "throw": "LEMPAR",
+        "one": "SATU KAKI",
+        "two": "DUA KAKI",
+        "skip": "LEWATI"
+      },
+      "summary": {
+        "box": "Kotak selesai: {box} / {total}",
+        "throws": "Lemparan: {n}",
+        "hops": "Lompatan: {n}"
+      }
     },
     "congklak": {
       "name": "CONGKLAK",
@@ -82,10 +113,26 @@
         "Kontrol: ← → pilih lubang, ✕ / Spasi / klik buat jalan. Tahan ✕ biar jalannya lebih cepat."
       ],
       "options": {
-        "difficulty": { "label": "Tingkat kesulitan", "easy": "Mudah", "normal": "Normal", "hard": "Sulit" },
-        "opponent": { "label": "Lawan" },
-        "seeds": { "label": "Biji per lubang", "4": "4 (cepat)", "7": "7 (klasik)" },
-        "first": { "label": "Jalan duluan", "player": "Kamu", "opponent": "Lawan", "random": "Acak" }
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "opponent": {
+          "label": "Lawan"
+        },
+        "seeds": {
+          "label": "Biji per lubang",
+          "4": "4 (cepat)",
+          "7": "7 (klasik)"
+        },
+        "first": {
+          "label": "Jalan duluan",
+          "player": "Kamu",
+          "opponent": "Lawan",
+          "random": "Acak"
+        }
       },
       "winLine": "Mbah pura-pura kesal. Padahal bangga.",
       "loseLine": "\"Lagi?\" kata Mbah, sambil udah ngisi lubangnya lagi.",
@@ -113,10 +160,29 @@
         "5. Gasing kalah kalau berhenti berputar atau keluar dari baskom. Yang terakhir berputar memenangkan ronde."
       ],
       "options": {
-        "difficulty": { "label": "Tingkat kesulitan", "easy": "Mudah", "normal": "Normal", "hard": "Sulit" },
-        "opponents": { "label": "Jumlah lawan", "1": "1", "2": "2", "3": "3" },
-        "top": { "label": "Gasingmu", "red": "Merah", "yellow": "Kuning", "blue": "Biru" },
-        "rounds": { "label": "Ronde", "1": "1 ronde", "3": "Best of 3" }
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "opponents": {
+          "label": "Jumlah lawan",
+          "1": "1",
+          "2": "2",
+          "3": "3"
+        },
+        "top": {
+          "label": "Gasingmu",
+          "red": "Merah",
+          "yellow": "Kuning",
+          "blue": "Biru"
+        },
+        "rounds": {
+          "label": "Ronde",
+          "1": "1 ronde",
+          "3": "Best of 3"
+        }
       },
       "winLine": "Gasingmu terus berdengung, sendirian di baskom.",
       "loseLine": "Gasingmu roboh berkelotak. Bayu bersorak.",
@@ -129,10 +195,210 @@
       "roundLose": "Kamu kalah ronde ini!",
       "ringOut": "{name} terpental keluar baskom!",
       "stopped": "{name} berhenti berputar!",
-      "prompt": { "aim": "BIDIK pakai ← → · {key} buat kunci", "power": "TENAGA — {key} pas di zona hijau", "battle": "KENDALIKAN · {key} seruduk" },
-      "btn": { "lock": "KUNCI", "launch": "LEMPAR", "dash": "SERUDUK" },
+      "prompt": {
+        "aim": "BIDIK pakai ← → · {key} buat kunci",
+        "power": "TENAGA — {key} pas di zona hijau",
+        "battle": "KENDALIKAN · {key} seruduk"
+      },
+      "btn": {
+        "lock": "KUNCI",
+        "launch": "LEMPAR",
+        "dash": "SERUDUK"
+      },
       "summary": "Ronde: kamu {me} — lawan {them}",
       "summaryHits": "Tabrakan: {n}"
+    },
+    "petak": {
+      "name": "PETAK UMPET",
+      "desc": "Petak umpet keliling gang. Tiang lampu dekat lapangan jadi bentengnya — siapa yang sampai duluan teriak \"Hong!\".",
+      "rules": [
+        "1. JAGA: hitung sampai sepuluh di tiang lampu, lalu cari semua yang ngumpet sebelum waktu habis.",
+        "2. Kalau kamu bisa lihat seseorang (dekat banget, atau kelihatan di depanmu tanpa ketutupan), tekan ✕ buat manggil namanya — ketemu!",
+        "3. Yang ngumpet bisa nyelinap ke benteng kalau kamu jalan terlalu jauh. Kalau mereka sampai duluan: \"Hong!\", mereka selamat.",
+        "4. Ronde menang kalau yang ketemu lebih banyak dari yang selamat.",
+        "5. NGUMPET: Dimas jaga. Cari tempat sembunyi. Lari ke benteng pas dia jauh, terus tekan ✕ — \"Hong!\". Ketahuan dan kalah balapan = kalah ronde. Kamu harus sudah pergi jauh dari benteng dulu — ngumpet di dekat tiang lampu langsung ketahuan."
+      ],
+      "options": {
+        "role": {
+          "label": "Peran",
+          "seek": "Jaga (cari)",
+          "hide": "Ngumpet"
+        },
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "hiders": {
+          "label": "Jumlah yang ngumpet",
+          "2": "2",
+          "3": "3",
+          "4": "4"
+        },
+        "time": {
+          "label": "Waktu per ronde",
+          "60": "60 detik",
+          "90": "90 detik",
+          "120": "120 detik"
+        },
+        "rounds": {
+          "label": "Ronde",
+          "1": "1 ronde",
+          "3": "Best of 3"
+        }
+      },
+      "roundN": "RONDE {n}",
+      "introSeek": "Kamu yang jaga! Tutup mata dulu…",
+      "introHide": "Dimas jaga. Cepat, ngumpet!",
+      "countSeek": "Menghitung… {n}",
+      "countHide": "Dimas menghitung… {n} — cari tempat ngumpet!",
+      "readyOrNot": "\"Siap nggak siap, aku datang!\"",
+      "giggle": "hihi…",
+      "hong": "HONG!",
+      "hongBy": "{name} sampai di benteng duluan — Hong!",
+      "foundPop": "{name}!",
+      "found": "Ketemu {name}!",
+      "comingPop": "Siap nggak siap…!",
+      "seekerComing": "Dimas mulai nyari!",
+      "spottedPop": "Ketemu kamu!",
+      "spotted": "Ketahuan! Lari ke benteng!",
+      "baseFirst": "Aku duluan!",
+      "roundWin": "Ronde menang!",
+      "roundLose": "Ronde kalah.",
+      "roundSeekSum": "Ketemu {found}, selamat {safe}.",
+      "roundHideTime": "Waktu habis, kamu nggak ketemu!",
+      "roundHideHong": "Kamu sampai benteng duluan.",
+      "roundHideLose": "Dimas sampai benteng duluan.",
+      "roundsChip": "Ronde {w}–{l}",
+      "roleSeek": "Kamu jaga",
+      "roleHide": "Kamu ngumpet",
+      "st": {
+        "hidden": "ngumpet",
+        "run": "lari!",
+        "found": "ketemu",
+        "safe": "hong"
+      },
+      "promptSeek": "Cari yang ngumpet · dengarkan cekikikan mereka",
+      "promptCall": "{key} — panggil {name}!",
+      "promptHide": "Ngumpet! Ke benteng & {key} kalau aman",
+      "promptRace": "LARI ke tiang lampu! {key} = Hong!",
+      "btn": {
+        "call": "KETEMU {name}!",
+        "hong": "HONG!"
+      },
+      "summaryRounds": "Ronde: menang {w} — kalah {l}",
+      "summarySeek": "Ketemu: {found} · Hong: {hong}",
+      "summaryHide": "Hong: {hong}",
+      "winLine": "Semua orang ketawa-ketawa balik ke tiang lampu.",
+      "loseLine": "\"Hong!\" — suaranya bergema di gang.",
+      "roundHideLazy": "Masa ngumpet di benteng? Ketahuan!"
+    },
+    "kelereng": {
+      "name": "KELERENG",
+      "desc": "Main bunderan: sentil gacoanmu, keluarkan kelereng dari lingkaran kapur. Yang keluar jadi milikmu.",
+      "rules": [
+        "1. Kelereng taruhan ada di tengah lingkaran kapur.",
+        "2. Pilih tempat di garis tembak (⟲ ⟳ / ↑ ↓), bidik (◀ ▶), tekan ✕, lalu hentikan meteran tenaga.",
+        "3. Kelereng yang berhenti di luar lingkaran jadi milikmu — dan kamu boleh nyentil lagi dari tempat gacoanmu berhenti.",
+        "4. Kalau gacoanmu berhenti DI DALAM lingkaran, kamu \"mati\": satu kelereng hasilmu dikembalikan ke tengah, giliran pindah.",
+        "5. Lingkaran kosong = selesai. Kelereng paling banyak menang."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "count": {
+          "label": "Jumlah lawan",
+          "1": "1",
+          "2": "2"
+        },
+        "opponents": {
+          "label": "Lawan"
+        },
+        "marbles": {
+          "label": "Kelereng taruhan",
+          "7": "7",
+          "9": "9",
+          "13": "13"
+        },
+        "bonus": {
+          "label": "Nyentil lagi kalau dapat",
+          "on": "Ya",
+          "off": "Tidak"
+        }
+      },
+      "ready": "Kelereng siap di tengah!",
+      "yourTurn": "Giliranmu!",
+      "bonus": "Dapat! Sentil lagi dari situ.",
+      "theirTurn": "Giliran {name}",
+      "dead": "{name} mati — gacoannya nyangkut di dalam!",
+      "gotN": "{name} dapat {n}!",
+      "miss": "{name} meleset.",
+      "winMsg": "Kantongmu paling penuh!",
+      "loseMsg": "Kalah kelereng…",
+      "draw": "Seri! Belum ada juaranya.",
+      "chip": "{n} kelereng",
+      "left": "sisa {n}",
+      "prompt": {
+        "aim": "⟲ ⟳ pindah tempat · ◀ ▶ bidik · {key} kunci",
+        "aimBonus": "Bidik dari tempat gacoanmu · {key} kunci",
+        "power": "TENAGA — {key} buat nyentil",
+        "watch": "{name} lagi bidik…"
+      },
+      "btn": {
+        "lock": "KUNCI",
+        "flick": "SENTIL"
+      },
+      "summaryLine": "{name}: {n} kelereng",
+      "winLine": "Kelereng berdenting di kantongmu.",
+      "loseLine": "Bayu menggoyang kantongnya yang berisik."
+    },
+    "tali": {
+      "name": "LOMPAT TALI",
+      "desc": "Putri dan Sari memutar tali karet. Lompat setiap tali lewat di bawah kakimu.",
+      "rules": [
+        "1. Tali berputar lewat atas kepala, turun di depanmu, lalu lewat bawah kaki.",
+        "2. Tekan ✕ / Spasi supaya kamu lagi di udara pas tali lewat di bawah. Zona kuning di meteran = waktu yang pas buat lompat.",
+        "3. Tiap 3 lompatan bersih, talinya diputar makin cepat.",
+        "4. Capai target lompatan buat menang. Nyangkut = kehilangan satu nyawa."
+      ],
+      "options": {
+        "difficulty": {
+          "label": "Tingkat kesulitan",
+          "easy": "Mudah",
+          "normal": "Normal",
+          "hard": "Sulit"
+        },
+        "target": {
+          "label": "Target lompatan",
+          "15": "15",
+          "25": "25",
+          "40": "40"
+        },
+        "lives": {
+          "label": "Nyawa",
+          "1": "1",
+          "3": "3"
+        }
+      },
+      "go": "MULAI!",
+      "ready": "Siap-siap…",
+      "streak": "{n} lompatan!",
+      "winMsg": "Target tercapai!",
+      "snag": "Nyangkut! Sisa nyawa {n}",
+      "snagOut": "Nyangkut! Habis.",
+      "countChip": "{n}/{target} lompatan",
+      "prompt": "{key} pas tali mau lewat bawah kaki",
+      "btn": {
+        "jump": "LOMPAT"
+      },
+      "summary": "Lompatan terbanyak: {n} (target {target})",
+      "winLine": "Sari menghitung keras-keras sampai suaranya serak.",
+      "loseLine": "Talinya nyangkut di sandalmu."
     }
   }
 }

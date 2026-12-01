@@ -10,8 +10,39 @@
 import { TaplakGunung } from './TaplakGunung.js';
 import { Congklak } from './Congklak.js';
 import { GasingArena } from './GasingArena.js';
+import { PetakUmpet } from './PetakUmpet.js';
+import { Kelereng } from './Kelereng.js';
+import { LompatTali } from './LompatTali.js';
 
 export const MINIGAMES = {
+  petak: {
+    id: 'petak', cls: PetakUmpet, host: { episode: 'ep02', level: 'l1' },
+    options: [
+      { id: 'role', values: ['seek', 'hide'], default: 'seek' },
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'hiders', values: [2, 3, 4], default: 3, showIf: { role: ['seek'] } },
+      { id: 'time', values: [60, 90, 120], default: 90 },
+      { id: 'rounds', values: [1, 3], default: 1 },
+    ],
+  },
+  kelereng: {
+    id: 'kelereng', cls: Kelereng, host: { episode: 'ep02', level: 'l1' },
+    options: [
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'count', values: [1, 2], default: 1 },
+      { id: 'opponents', type: 'multi', values: ['bayu', 'dimas', 'raka'], default: ['bayu'], count: (o) => Number(o.count) || 1 },
+      { id: 'marbles', values: [7, 9, 13], default: 9 },
+      { id: 'bonus', values: ['on', 'off'], default: 'on' },
+    ],
+  },
+  tali: {
+    id: 'tali', cls: LompatTali, host: { episode: 'ep02', level: 'l1' },
+    options: [
+      { id: 'difficulty', values: ['easy', 'normal', 'hard'], default: 'normal' },
+      { id: 'target', values: [15, 25, 40], default: 25 },
+      { id: 'lives', values: [1, 3], default: 3 },
+    ],
+  },
   taplak: {
     id: 'taplak', cls: TaplakGunung, host: { episode: 'ep02', level: 'l2' },
     options: [

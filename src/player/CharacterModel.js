@@ -428,6 +428,30 @@ export class CharacterModel {
       AR.sh.rotation.x = -1.0 * k; AR.elbow.rotation.x = -0.1;
       AL.sh.rotation.x = -0.3 * k; AL.elbow.rotation.x = -0.6 * k;
       AL.sh.rotation.z = 0.15; AR.sh.rotation.z = -0.1;
+    } else if (pose === 'rope') {
+      // turning a skipping rope: right arm out front, hand circling (s.ropeAngle)
+      const a = s.ropeAngle || 0;
+      this.hips.position.y = 0.8;
+      L.hip.rotation.x = -0.1; R.hip.rotation.x = 0.1; L.knee.rotation.x = R.knee.rotation.x = 0.08;
+      this.spine.rotation.x = 0.06; this.spine.rotation.y = 0;
+      AR.sh.rotation.x = -0.9 + Math.cos(a) * 0.45; AR.sh.rotation.z = -0.25 + Math.sin(a) * 0.3; AR.elbow.rotation.x = -0.35;
+      AL.sh.rotation.x = 0.05; AL.sh.rotation.z = 0.18; AL.elbow.rotation.x = -0.2;
+    } else if (pose === 'cover') {
+      // seeker counting with eyes covered, leaning on the base
+      this.hips.position.y = 0.8;
+      L.hip.rotation.x = R.hip.rotation.x = 0; L.knee.rotation.x = R.knee.rotation.x = 0.06;
+      this.spine.rotation.x = 0.28 + Math.sin(T * 2.2) * 0.02; this.spine.rotation.y = 0;
+      AR.sh.rotation.x = AL.sh.rotation.x = -2.3; AR.sh.rotation.z = 0.35; AL.sh.rotation.z = -0.35;
+      AR.elbow.rotation.x = AL.elbow.rotation.x = -1.9;
+    } else if (pose === 'flick') {
+      // kneeling marble shot; poseAmt 0 = aiming, 1 = flicked
+      const k = s.poseAmt ?? 0;
+      this.hips.position.y = 0.42;
+      L.hip.rotation.x = -1.5; L.knee.rotation.x = 2.2; R.hip.rotation.x = 0.1; R.knee.rotation.x = 1.9;
+      L.ankle.rotation.x = -0.5;
+      this.spine.rotation.x = 0.75; this.spine.rotation.y = 0;
+      AR.sh.rotation.x = -1.15 - k * 0.15; AR.sh.rotation.z = -0.05; AR.elbow.rotation.x = -0.15 + k * 0.1;
+      AL.sh.rotation.x = -0.9; AL.sh.rotation.z = 0.25; AL.elbow.rotation.x = -0.4;
     } else if (pose === 'wave' || pose === 'cheer' || pose === 'sad') {
       this.hips.position.y = 0.8 + (pose === 'cheer' ? Math.abs(Math.sin(T * 6)) * 0.06 : 0);
       L.hip.rotation.x = R.hip.rotation.x = 0; L.knee.rotation.x = R.knee.rotation.x = 0.05;

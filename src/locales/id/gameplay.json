@@ -3,51 +3,286 @@
     "generic": {
       "seatTaken": "Udah ada yang duduk di situ.",
       "feelsOff": "…ada yang aneh sama ini.",
-      "chair": { "label": "Kursi", "lines": ["Kursi. Masih agak hangat."] },
-      "plant": { "label": "Tanaman", "lines": ["Daunnya berdebu, tapi hidup banget.", "Tanamannya condong ke arahmu. Tanaman kan nggak gitu.", "Plastik? Bukan. Asli. Kayaknya."] },
-      "filingCabinet": { "label": "Lemari arsip", "lines": ["Dikunci. Semua laci, setiap kali.", "Labelnya pakai sistem arsip yang hampir kamu kenal.", "Ada yang bergeser di dalam waktu kamu sentuh."] },
-      "waterCooler": { "label": "Dispenser", "lines": ["Airnya kerasa kayak pagi yang nggak bisa kamu ingat.", "Dingin. Bening. Gelembungnya nggak pernah naik."] },
-      "trashBin": { "label": "Tempat sampah", "lines": ["Kertas remuk. Semuanya bertuliskan 'lagi'.", "Kosong. Selalu ada yang buang sebelum penuh."] },
-      "coatRack": { "label": "Gantungan jaket", "lines": ["Jaket warna teal. Sama persis kayak tali ID-mu.", "Nggak ada satu pun jaket ini punya orang yang kerja di sini."] },
-      "framedPrint": { "label": "Lukisan", "lines": ["Matahari yang posisinya agak kerendahan di atas cakrawala.", "Hiasan kantor. Dipilih supaya gampang dilupain."] },
-      "deskPod": { "label": "Meja kerja", "lines": ["Meja orang lain. Ada mug bertuliskan LUMAYANLAH.", "Kertas tempel: JANGAN MENGALIHKAN PANDANGAN.", "Keyboard-nya hangat. Padahal nggak ada yang duduk di sini."] },
-      "receptionCounter": { "label": "Bel resepsionis", "lines": ["Ting. Nggak ada yang datang. Tapi selalu ada yang datang.", "Gema belnya lebih lama dari seharusnya."] },
-      "supervisorDesk": { "label": "Meja Atasan", "lines": ["Rapi banget. Nggak ada selembar kertas pun yang miring.", "Baki suratnya penuh formulir dengan nomormu."] },
-      "wallClock": { "label": "Jam", "lines": ["Tik. Tik. Tik."] },
-      "archiveRow": { "label": "Rak arsip", "lines": ["Ribuan laci. Kebanyakan berlabel nomor yang lebih kecil dari nomormu.", "Debu, kertas, dan bau kayak hujan.", "Ada laci berlabel 014-B. Terus 014-C. Terus 014-CCC."] },
-      "hiddenDoor": { "label": "Pintu", "lines": ["Tok tok. Nggak ada jawaban, tapi ketukannya terus kedengaran padahal kamu udah berhenti.", "Pintunya terkunci dari arah kamu datang."] },
-      "railing": { "label": "Pagar besi", "lines": ["Besinya dingin. Jangan nyender kejauhan."] },
-      "archiveDesk": { "label": "Meja", "lines": ["Meja dengan terminal. Kursinya menghadap ke kamu."] },
-      "bench": { "label": "Bangku", "lines": ["Bangku kayu. Ada inisial yang diukir: punyamu?"] },
-      "house": { "label": "Rumah", "lines": ["Kamu ngetuk. Ada suara TV dari dalam. Nggak ada yang bukain.", "Baunya kayak tempe goreng sama obat nyamuk bakar.", "Ada yang ketawa di dalam, kayak denger lelucon yang kamu lewatin."] },
-      "cart": { "label": "Gerobak", "lines": ["Bakso. Nggak ada yang jual, tapi uapnya terus mengepul.", "Ada kursi plastik di kolongnya. Kursi yang sama, tiap sore."] },
-      "lantern": { "label": "Lampion", "lines": ["Kaca oranye yang hangat. Laron muter-muter tapi nggak pernah hinggap.", "Udah nyala dari sebelum kamu datang."] },
-      "mural": { "label": "Mural", "lines": ["Dilukis anak-anak rumah pojok. Kamu dulu bantu warnain bunganya.", "Catnya masih basah. Tapi muralnya lebih tua dari kamu."] },
-      "palm": { "label": "Pohon kelapa", "lines": ["Pohon kelapa. Kalau lagi musim angin, nggak boleh berdiri di bawahnya.", "Daunnya gemerisik padahal nggak ada angin."] },
-      "potPlant": { "label": "Pot tanaman", "lines": ["Tanaman Mbah. Disiram tiap sore, nggak pernah absen.", "Potnya bekas kaleng cat. Masih ada tulisan 'PUTIH GLOSSY'."] },
-      "bicycle": { "label": "Sepeda", "lines": ["Sepeda tua punya siapa entah. Belnya masih bunyi.", "Bannya kempes. Dari dulu juga kempes."] },
-      "sandals": { "label": "Sandal jepit", "lines": ["Sandal jepit di depan pintu. Berarti ada orang di rumah.", "Satu biru, satu merah. Klasik."] },
-      "cat": { "label": "Kucing", "lines": ["Dengkurnya kayak motor tua.", "Dia ngedip pelan ke kamu. Artinya dia suka sama kamu.", "Nggak ada yang punya. Dia punya gang ini."] },
-      "ball": { "label": "Bola", "lines": ["Bola plastik."] },
-      "stairs": { "label": "Tangga", "lines": ["Kamu ngitung anak tangganya. Hitunganmu hilang di angka yang nggak ada.", "Ujung tangganya selalu satu langkah lebih jauh.", "Kamu nggak pernah lihat ada orang yang turun dari tangga ini."] },
-      "stream": { "label": "Selokan", "lines": ["Selokan kecil. Tiap sore ada perahu kertas.", "Airnya sempat ngalir ke atas. Terus nggak lagi."] },
-      "lampPost": { "label": "Lampu jalan", "lines": ["Lampunya berdengung kayak lampu plafon kantor."] },
-      "bridge": { "label": "Jembatan", "lines": ["Tiga papan. Dulu kamu takut nyebrang di sini."] },
-      "stool": { "label": "Kursi plastik", "lines": ["Kursi plastik kecil."] },
-      "jerrycan": { "label": "Jeriken", "lines": ["Jeriken hijau. Penuh. Berat."] },
-      "radio": { "label": "Radio", "lines": ["Lagu lama dari stasiun radio yang udah lama berhenti siaran.", "Penyiarnya nyebut jam: 17.47. Selalu 17.47."] },
-      "table": { "label": "Meja", "lines": ["Segelas teh manis, masih hangat. Nggak ada yang minum."] }
+      "chair": {
+        "label": "Kursi",
+        "lines": [
+          "Kursi. Masih agak hangat."
+        ]
+      },
+      "plant": {
+        "label": "Tanaman",
+        "lines": [
+          "Daunnya berdebu, tapi hidup banget.",
+          "Tanamannya condong ke arahmu. Tanaman kan nggak gitu.",
+          "Plastik? Bukan. Asli. Kayaknya."
+        ]
+      },
+      "filingCabinet": {
+        "label": "Lemari arsip",
+        "lines": [
+          "Dikunci. Semua laci, setiap kali.",
+          "Labelnya pakai sistem arsip yang hampir kamu kenal.",
+          "Ada yang bergeser di dalam waktu kamu sentuh."
+        ]
+      },
+      "waterCooler": {
+        "label": "Dispenser",
+        "lines": [
+          "Airnya kerasa kayak pagi yang nggak bisa kamu ingat.",
+          "Dingin. Bening. Gelembungnya nggak pernah naik."
+        ]
+      },
+      "trashBin": {
+        "label": "Tempat sampah",
+        "lines": [
+          "Kertas remuk. Semuanya bertuliskan 'lagi'.",
+          "Kosong. Selalu ada yang buang sebelum penuh."
+        ]
+      },
+      "coatRack": {
+        "label": "Gantungan jaket",
+        "lines": [
+          "Jaket warna teal. Sama persis kayak tali ID-mu.",
+          "Nggak ada satu pun jaket ini punya orang yang kerja di sini."
+        ]
+      },
+      "framedPrint": {
+        "label": "Lukisan",
+        "lines": [
+          "Matahari yang posisinya agak kerendahan di atas cakrawala.",
+          "Hiasan kantor. Dipilih supaya gampang dilupain."
+        ]
+      },
+      "deskPod": {
+        "label": "Meja kerja",
+        "lines": [
+          "Meja orang lain. Ada mug bertuliskan LUMAYANLAH.",
+          "Kertas tempel: JANGAN MENGALIHKAN PANDANGAN.",
+          "Keyboard-nya hangat. Padahal nggak ada yang duduk di sini."
+        ]
+      },
+      "receptionCounter": {
+        "label": "Bel resepsionis",
+        "lines": [
+          "Ting. Nggak ada yang datang. Tapi selalu ada yang datang.",
+          "Gema belnya lebih lama dari seharusnya."
+        ]
+      },
+      "supervisorDesk": {
+        "label": "Meja Atasan",
+        "lines": [
+          "Rapi banget. Nggak ada selembar kertas pun yang miring.",
+          "Baki suratnya penuh formulir dengan nomormu."
+        ]
+      },
+      "wallClock": {
+        "label": "Jam",
+        "lines": [
+          "Tik. Tik. Tik."
+        ]
+      },
+      "archiveRow": {
+        "label": "Rak arsip",
+        "lines": [
+          "Ribuan laci. Kebanyakan berlabel nomor yang lebih kecil dari nomormu.",
+          "Debu, kertas, dan bau kayak hujan.",
+          "Ada laci berlabel 014-B. Terus 014-C. Terus 014-CCC."
+        ]
+      },
+      "hiddenDoor": {
+        "label": "Pintu",
+        "lines": [
+          "Tok tok. Nggak ada jawaban, tapi ketukannya terus kedengaran padahal kamu udah berhenti.",
+          "Pintunya terkunci dari arah kamu datang."
+        ]
+      },
+      "railing": {
+        "label": "Pagar besi",
+        "lines": [
+          "Besinya dingin. Jangan nyender kejauhan."
+        ]
+      },
+      "archiveDesk": {
+        "label": "Meja",
+        "lines": [
+          "Meja dengan terminal. Kursinya menghadap ke kamu."
+        ]
+      },
+      "bench": {
+        "label": "Bangku",
+        "lines": [
+          "Bangku kayu. Ada inisial yang diukir: punyamu?"
+        ]
+      },
+      "house": {
+        "label": "Rumah",
+        "lines": [
+          "Kamu ngetuk. Ada suara TV dari dalam. Nggak ada yang bukain.",
+          "Baunya kayak tempe goreng sama obat nyamuk bakar.",
+          "Ada yang ketawa di dalam, kayak denger lelucon yang kamu lewatin."
+        ]
+      },
+      "cart": {
+        "label": "Gerobak",
+        "lines": [
+          "Bakso. Nggak ada yang jual, tapi uapnya terus mengepul.",
+          "Ada kursi plastik di kolongnya. Kursi yang sama, tiap sore."
+        ]
+      },
+      "lantern": {
+        "label": "Lampion",
+        "lines": [
+          "Kaca oranye yang hangat. Laron muter-muter tapi nggak pernah hinggap.",
+          "Udah nyala dari sebelum kamu datang."
+        ]
+      },
+      "mural": {
+        "label": "Mural",
+        "lines": [
+          "Dilukis anak-anak rumah pojok. Kamu dulu bantu warnain bunganya.",
+          "Catnya masih basah. Tapi muralnya lebih tua dari kamu."
+        ]
+      },
+      "palm": {
+        "label": "Pohon kelapa",
+        "lines": [
+          "Pohon kelapa. Kalau lagi musim angin, nggak boleh berdiri di bawahnya.",
+          "Daunnya gemerisik padahal nggak ada angin."
+        ]
+      },
+      "potPlant": {
+        "label": "Pot tanaman",
+        "lines": [
+          "Tanaman Mbah. Disiram tiap sore, nggak pernah absen.",
+          "Potnya bekas kaleng cat. Masih ada tulisan 'PUTIH GLOSSY'."
+        ]
+      },
+      "bicycle": {
+        "label": "Sepeda",
+        "lines": [
+          "Sepeda tua punya siapa entah. Belnya masih bunyi.",
+          "Bannya kempes. Dari dulu juga kempes."
+        ]
+      },
+      "sandals": {
+        "label": "Sandal jepit",
+        "lines": [
+          "Sandal jepit di depan pintu. Berarti ada orang di rumah.",
+          "Satu biru, satu merah. Klasik."
+        ]
+      },
+      "cat": {
+        "label": "Kucing",
+        "lines": [
+          "Dengkurnya kayak motor tua.",
+          "Dia ngedip pelan ke kamu. Artinya dia suka sama kamu.",
+          "Nggak ada yang punya. Dia punya gang ini."
+        ]
+      },
+      "ball": {
+        "label": "Bola",
+        "lines": [
+          "Bola plastik."
+        ]
+      },
+      "stairs": {
+        "label": "Tangga",
+        "lines": [
+          "Kamu ngitung anak tangganya. Hitunganmu hilang di angka yang nggak ada.",
+          "Ujung tangganya selalu satu langkah lebih jauh.",
+          "Kamu nggak pernah lihat ada orang yang turun dari tangga ini."
+        ]
+      },
+      "stream": {
+        "label": "Selokan",
+        "lines": [
+          "Selokan kecil. Tiap sore ada perahu kertas.",
+          "Airnya sempat ngalir ke atas. Terus nggak lagi."
+        ]
+      },
+      "lampPost": {
+        "label": "Lampu jalan",
+        "lines": [
+          "Lampunya berdengung kayak lampu plafon kantor."
+        ]
+      },
+      "bridge": {
+        "label": "Jembatan",
+        "lines": [
+          "Tiga papan. Dulu kamu takut nyebrang di sini."
+        ]
+      },
+      "stool": {
+        "label": "Kursi plastik",
+        "lines": [
+          "Kursi plastik kecil."
+        ]
+      },
+      "jerrycan": {
+        "label": "Jeriken",
+        "lines": [
+          "Jeriken hijau. Penuh. Berat."
+        ]
+      },
+      "radio": {
+        "label": "Radio",
+        "lines": [
+          "Lagu lama dari stasiun radio yang udah lama berhenti siaran.",
+          "Penyiarnya nyebut jam: 17.47. Selalu 17.47."
+        ]
+      },
+      "table": {
+        "label": "Meja",
+        "lines": [
+          "Segelas teh manis, masih hangat. Nggak ada yang minum."
+        ]
+      }
     },
     "ep01": {
-      "places": { "office": "KANTOR UTAMA", "archive": "RUANG ARSIP", "observation": "RUANG PENGAMATAN" },
+      "places": {
+        "office": "KANTOR UTAMA",
+        "archive": "RUANG ARSIP",
+        "observation": "RUANG PENGAMATAN"
+      },
       "world": {
-        "screen_hello": ["SELAMAT PAGI,", "KARYAWAN 014.", "", "> SIAP_"],
-        "screen_pending": ["", " FRAGMEN", " TERTUNDA: 0"],
-        "screen_filing": ["MENGARSIP...", "██████░░░", "", "JANGAN", "BERPALING"],
-        "screen_archive": ["ARSIP", "AKSES:", "> ____"],
-        "screen_observe": ["SUBJEK 014", "SHIFT 1 / ∞", "", "STATUS: OK"],
+        "screen_hello": [
+          "SELAMAT PAGI,",
+          "KARYAWAN 014.",
+          "",
+          "> SIAP_"
+        ],
+        "screen_pending": [
+          "",
+          " FRAGMEN",
+          " TERTUNDA: 0"
+        ],
+        "screen_filing": [
+          "MENGARSIP...",
+          "██████░░░",
+          "",
+          "JANGAN",
+          "BERPALING"
+        ],
+        "screen_archive": [
+          "ARSIP",
+          "AKSES:",
+          "> ____"
+        ],
+        "screen_observe": [
+          "SUBJEK 014",
+          "SHIFT 1 / ∞",
+          "",
+          "STATUS: OK"
+        ],
         "nameplate": "ATASAN",
-        "directory_board": ["SUBLEVEL 9", "RESEPSIONIS ..... ◀", "KANTOR UTAMA .... ◀", "RUANG ISTIRAHAT . —", "ARSIP ........... —", "PENGAMATAN ...... "],
+        "directory_board": [
+          "SUBLEVEL 9",
+          "RESEPSIONIS ..... ◀",
+          "KANTOR UTAMA .... ◀",
+          "RUANG ISTIRAHAT . —",
+          "ARSIP ........... —",
+          "PENGAMATAN ...... "
+        ],
         "sign_room9": "RUANG 9",
         "sign_observation": "PENGAMATAN",
         "sign_archive": "ARSIP"
@@ -73,9 +308,18 @@
         "talk_sup_end": "Ngobrol sama Atasan"
       },
       "items": {
-        "id_card": { "name": "Kartu ID — 014", "desc": "Fotomu agak buram. Tanggal terbitnya besok." },
-        "memo": { "name": "Memo Selamat Datang", "desc": "Empat aturan. Baris terakhirnya bilang \"lagi\"." },
-        "record": { "name": "Berkas 014-∞", "desc": "Berkasmu sendiri. Halamannya lebih banyak dari seharusnya." }
+        "id_card": {
+          "name": "Kartu ID — 014",
+          "desc": "Fotomu agak buram. Tanggal terbitnya besok."
+        },
+        "memo": {
+          "name": "Memo Selamat Datang",
+          "desc": "Empat aturan. Baris terakhirnya bilang \"lagi\"."
+        },
+        "record": {
+          "name": "Berkas 014-∞",
+          "desc": "Berkasmu sendiri. Halamannya lebih banyak dari seharusnya."
+        }
       },
       "anomalies": {
         "clock": "Jamnya macet di 9:14, tapi jarum detiknya terus jalan.",
@@ -83,20 +327,119 @@
         "repeat": "Wren ngomong kalimat yang sama persis dua kali."
       },
       "crt": {
-        "wake": ["SELAMAT PAGI, KARYAWAN 014.", "SHIFT PERTAMAMU AKAN SEGERA DIMULAI.", "", "SILAKAN AMBIL KARTU IDENTITAS DI RESEPSIONIS."],
-        "noCard": ["IDENTITAS DIPERLUKAN.", "", "TERMINAL INI BELUM KENAL NAMAMU."],
-        "idle": ["TUGAS SELESAI.", "ENAM DARI ENAM FRAGMEN DIARSIPKAN.", "", "TERIMA KASIH, KARYAWAN 014.", "KAMU SELALU BEKERJA DENGAN BAIK."],
-        "doorAppeared": ["PEMBERITAHUAN GEDUNG:", "", "PINTU ITU MEMANG SELALU ADA DI SITU."],
-        "archive_locked": ["TERMINAL ARSIP", "", "ADA TIGA BERKAS YANG SALAH TEMPAT.", "KEMBALIKAN DENGAN CARA MEMBACANYA."],
-        "archive_granted": ["BERKAS SUDAH SESUAI.", "", "RUANG PENGAMATAN: AKSES DIBERIKAN.", "", "MOHON JANGAN MENGETUK KACA."],
-        "obs_monitor": ["SUBJEK: KARYAWAN 014", "SHIFT: 1 DARI ∞", "", "ANOMALI DITEMUKAN: 3", "HASIL: MENJANJIKAN.", "", "MULAI LAGI PUKUL 9:14."]
+        "wake": [
+          "SELAMAT PAGI, KARYAWAN 014.",
+          "SHIFT PERTAMAMU AKAN SEGERA DIMULAI.",
+          "",
+          "SILAKAN AMBIL KARTU IDENTITAS DI RESEPSIONIS."
+        ],
+        "noCard": [
+          "IDENTITAS DIPERLUKAN.",
+          "",
+          "TERMINAL INI BELUM KENAL NAMAMU."
+        ],
+        "idle": [
+          "TUGAS SELESAI.",
+          "ENAM DARI ENAM FRAGMEN DIARSIPKAN.",
+          "",
+          "TERIMA KASIH, KARYAWAN 014.",
+          "KAMU SELALU BEKERJA DENGAN BAIK."
+        ],
+        "doorAppeared": [
+          "PEMBERITAHUAN GEDUNG:",
+          "",
+          "PINTU ITU MEMANG SELALU ADA DI SITU."
+        ],
+        "archive_locked": [
+          "TERMINAL ARSIP",
+          "",
+          "ADA TIGA BERKAS YANG SALAH TEMPAT.",
+          "KEMBALIKAN DENGAN CARA MEMBACANYA."
+        ],
+        "archive_granted": [
+          "BERKAS SUDAH SESUAI.",
+          "",
+          "RUANG PENGAMATAN: AKSES DIBERIKAN.",
+          "",
+          "MOHON JANGAN MENGETUK KACA."
+        ],
+        "obs_monitor": [
+          "SUBJEK: KARYAWAN 014",
+          "SHIFT: 1 DARI ∞",
+          "",
+          "ANOMALI DITEMUKAN: 3",
+          "HASIL: MENJANJIKAN.",
+          "",
+          "MULAI LAGI PUKUL 9:14."
+        ]
       },
       "documents": {
-        "welcome": { "title": "SELAMAT DATANG DI DEPARTEMEN MIMPI", "body": ["Sublevel 9 — Pemrosesan", "", "1. Ambil kartu identitasmu.", "2. Lapor ke atasanmu.", "3. Jangan bawa pulang fragmen.", "4. Kalau kamu ingat mimpi yang bukan milikmu, laporkan ke atasanmu.", "", "Kami senang kamu ada di sini. Lagi."], "stamp": "DITERIMA" },
-        "directory": { "title": "DAFTAR RUANGAN — SUBLEVEL 9", "body": ["RESEPSIONIS ........... DI SINI", "KANTOR UTAMA .......... DI SINI", "RUANG ISTIRAHAT ....... TUTUP, SEDANG DIARSIP ULANG", "ARSIP ................. KHUSUS STAF BERWENANG", "PENGAMATAN ............ ", "", "(Ada yang mencoret baris terakhir, lalu menulisnya lagi.)"] },
-        "rec_a": { "title": "BERKAS 014-A — SHIFT PERTAMA", "body": ["Karyawan datang pukul 9:14.", "Mengambil kartu identitas tanpa perlu disuruh dua kali.", "Mengarsipkan enam dari enam fragmen.", "", "Menyadari soal jam.", "", "Catatan: menjanjikan."], "stamp": "DIARSIPKAN" },
-        "rec_b": { "title": "BERKAS 014-B — SHIFT PERTAMA", "body": ["Karyawan datang pukul 9:14.", "Mengambil kartu identitas.", "Mengarsipkan enam dari enam fragmen. Lebih cepat.", "", "Menyadari soal jam. Menyadari soal foto.", "Bertanya ke rekan kerja apakah dia mengulang omongannya.", "", "Catatan: sangat menjanjikan."], "stamp": "DIARSIPKAN" },
-        "rec_c": { "title": "BERKAS 014-CCXII — SHIFT PERTAMA", "body": ["Karyawan datang pukul 9:14.", "", "Karyawan menemukan ruang arsip.", "Karyawan sedang membaca berkas ini.", "", "Catatan: silakan menuju Ruang Pengamatan.", "Ada yang ingin kami tunjukkan."], "stamp": "MENUNGGU" }
+        "welcome": {
+          "title": "SELAMAT DATANG DI DEPARTEMEN MIMPI",
+          "body": [
+            "Sublevel 9 — Pemrosesan",
+            "",
+            "1. Ambil kartu identitasmu.",
+            "2. Lapor ke atasanmu.",
+            "3. Jangan bawa pulang fragmen.",
+            "4. Kalau kamu ingat mimpi yang bukan milikmu, laporkan ke atasanmu.",
+            "",
+            "Kami senang kamu ada di sini. Lagi."
+          ],
+          "stamp": "DITERIMA"
+        },
+        "directory": {
+          "title": "DAFTAR RUANGAN — SUBLEVEL 9",
+          "body": [
+            "RESEPSIONIS ........... DI SINI",
+            "KANTOR UTAMA .......... DI SINI",
+            "RUANG ISTIRAHAT ....... TUTUP, SEDANG DIARSIP ULANG",
+            "ARSIP ................. KHUSUS STAF BERWENANG",
+            "PENGAMATAN ............ ",
+            "",
+            "(Ada yang mencoret baris terakhir, lalu menulisnya lagi.)"
+          ]
+        },
+        "rec_a": {
+          "title": "BERKAS 014-A — SHIFT PERTAMA",
+          "body": [
+            "Karyawan datang pukul 9:14.",
+            "Mengambil kartu identitas tanpa perlu disuruh dua kali.",
+            "Mengarsipkan enam dari enam fragmen.",
+            "",
+            "Menyadari soal jam.",
+            "",
+            "Catatan: menjanjikan."
+          ],
+          "stamp": "DIARSIPKAN"
+        },
+        "rec_b": {
+          "title": "BERKAS 014-B — SHIFT PERTAMA",
+          "body": [
+            "Karyawan datang pukul 9:14.",
+            "Mengambil kartu identitas.",
+            "Mengarsipkan enam dari enam fragmen. Lebih cepat.",
+            "",
+            "Menyadari soal jam. Menyadari soal foto.",
+            "Bertanya ke rekan kerja apakah dia mengulang omongannya.",
+            "",
+            "Catatan: sangat menjanjikan."
+          ],
+          "stamp": "DIARSIPKAN"
+        },
+        "rec_c": {
+          "title": "BERKAS 014-CCXII — SHIFT PERTAMA",
+          "body": [
+            "Karyawan datang pukul 9:14.",
+            "",
+            "Karyawan menemukan ruang arsip.",
+            "Karyawan sedang membaca berkas ini.",
+            "",
+            "Catatan: silakan menuju Ruang Pengamatan.",
+            "Ada yang ingin kami tunjukkan."
+          ],
+          "stamp": "MENUNGGU"
+        }
       },
       "notes": {
         "clock": "Jam kantor. 9:14.",
@@ -114,30 +457,98 @@
         "obs_window_again": "Dia masih ngetik. Belum sekali pun dia mendongak."
       },
       "narration": {
-        "archive_in": ["Lorong di balik pintu itu lebih panjang dari gedungnya.", "Di ujungnya ada ruang arsip. Baunya kayak hujan di atas kertas."],
-        "obs_reveal": ["Orang di mejamu pakai tali ID yang sama denganmu.", "Dia berhenti ngetik sebentar — tepat waktu kamu menahan napas."]
+        "archive_in": [
+          "Lorong di balik pintu itu lebih panjang dari gedungnya.",
+          "Di ujungnya ada ruang arsip. Baunya kayak hujan di atas kertas."
+        ],
+        "obs_reveal": [
+          "Orang di mejamu pakai tali ID yang sama denganmu.",
+          "Dia berhenti ngetik sebentar — tepat waktu kamu menahan napas."
+        ]
       },
       "interact": {
-        "id_card": { "label": "Kartu ID", "inspect": "Kartu laminasi dengan tali warna teal. Kolom namanya cuma bertuliskan 014." },
-        "memo": { "label": "Memo selamat datang", "inspect": "Memo ketikan di atas kop surat kantor." },
-        "terminal": { "label": "Terminalmu", "inspect": "Terminal warna krem. Tombolnya aus persis di tempat jarimu biasa bertumpu." },
-        "clock": { "label": "Jam dinding", "inspect": "Jam kantor. 9:14.", "focus": "Jarum detiknya jalan. Waktunya nggak. Waktu kamu bangun tadi juga 9:14." },
-        "photo": { "label": "Foto", "inspect": "Foto berbingkai di meja Atasan.", "focus": "Kursi di foto itu udah nggak kosong lagi. Orang yang duduk di situ pakai tali ID-mu." },
-        "elevator": { "label": "Lift", "inspect": "Panelnya bertuliskan SUBLEVEL 9." },
-        "directory": { "label": "Papan petunjuk", "inspect": "Papan huruf dari kain flanel." },
-        "window": { "label": "Jendela", "inspect": "Langitnya biru banget." },
-        "cardigan": { "label": "Meja kosong", "inspect": "Ada kardigan tersampir di sandaran kursi." },
-        "plant": { "label": "Tanaman", "inspect": "Tanaman dalam pot." },
-        "hidden_door": { "label": "Pintu", "inspect": "Pintu polos. Nggak ada gagangnya dari sisi ini — sampai kamu meraihnya." },
-        "cab_a": { "label": "Lemari 014-A", "inspect": "Salah satu lacinya udah kebuka. Label merah: 014-A." },
-        "cab_b": { "label": "Lemari 014-B", "inspect": "Label merah: 014-B." },
-        "cab_c": { "label": "Lemari 014-C", "inspect": "Label merah. Angkanya terus nyambung sampai lewat ujung label." },
-        "cab_empty": { "label": "Lemari", "inspect": "Lemari tua." },
-        "archive_terminal": { "label": "Terminal arsip", "inspect": "Terminal yang nunggu jawaban." },
-        "obs_door": { "label": "Pintu pengamatan", "inspect": "PENGAMATAN. Gagangnya hangat." },
-        "archive_lamp": { "label": "Lampu meja", "inspect": "Lampu meja warna hijau." },
-        "obs_window": { "label": "Jendela pengamatan", "inspect": "Jendela panjang yang menghadap ke bawah, ke lantai kantor." },
-        "obs_monitor": { "label": "Monitor", "inspect": "Monitor yang nampilin data langsung." }
+        "id_card": {
+          "label": "Kartu ID",
+          "inspect": "Kartu laminasi dengan tali warna teal. Kolom namanya cuma bertuliskan 014."
+        },
+        "memo": {
+          "label": "Memo selamat datang",
+          "inspect": "Memo ketikan di atas kop surat kantor."
+        },
+        "terminal": {
+          "label": "Terminalmu",
+          "inspect": "Terminal warna krem. Tombolnya aus persis di tempat jarimu biasa bertumpu."
+        },
+        "clock": {
+          "label": "Jam dinding",
+          "inspect": "Jam kantor. 9:14.",
+          "focus": "Jarum detiknya jalan. Waktunya nggak. Waktu kamu bangun tadi juga 9:14."
+        },
+        "photo": {
+          "label": "Foto",
+          "inspect": "Foto berbingkai di meja Atasan.",
+          "focus": "Kursi di foto itu udah nggak kosong lagi. Orang yang duduk di situ pakai tali ID-mu."
+        },
+        "elevator": {
+          "label": "Lift",
+          "inspect": "Panelnya bertuliskan SUBLEVEL 9."
+        },
+        "directory": {
+          "label": "Papan petunjuk",
+          "inspect": "Papan huruf dari kain flanel."
+        },
+        "window": {
+          "label": "Jendela",
+          "inspect": "Langitnya biru banget."
+        },
+        "cardigan": {
+          "label": "Meja kosong",
+          "inspect": "Ada kardigan tersampir di sandaran kursi."
+        },
+        "plant": {
+          "label": "Tanaman",
+          "inspect": "Tanaman dalam pot."
+        },
+        "hidden_door": {
+          "label": "Pintu",
+          "inspect": "Pintu polos. Nggak ada gagangnya dari sisi ini — sampai kamu meraihnya."
+        },
+        "cab_a": {
+          "label": "Lemari 014-A",
+          "inspect": "Salah satu lacinya udah kebuka. Label merah: 014-A."
+        },
+        "cab_b": {
+          "label": "Lemari 014-B",
+          "inspect": "Label merah: 014-B."
+        },
+        "cab_c": {
+          "label": "Lemari 014-C",
+          "inspect": "Label merah. Angkanya terus nyambung sampai lewat ujung label."
+        },
+        "cab_empty": {
+          "label": "Lemari",
+          "inspect": "Lemari tua."
+        },
+        "archive_terminal": {
+          "label": "Terminal arsip",
+          "inspect": "Terminal yang nunggu jawaban."
+        },
+        "obs_door": {
+          "label": "Pintu pengamatan",
+          "inspect": "PENGAMATAN. Gagangnya hangat."
+        },
+        "archive_lamp": {
+          "label": "Lampu meja",
+          "inspect": "Lampu meja warna hijau."
+        },
+        "obs_window": {
+          "label": "Jendela pengamatan",
+          "inspect": "Jendela panjang yang menghadap ke bawah, ke lantai kantor."
+        },
+        "obs_monitor": {
+          "label": "Monitor",
+          "inspect": "Monitor yang nampilin data langsung."
+        }
       },
       "markings": {
         "m1": "KEMARIN JUGA\nJAM 9:14",
@@ -152,26 +563,76 @@
       "puzzles": {
         "dream_classification": {
           "title": "KLASIFIKASI FRAGMEN MIMPI",
-          "manual": ["BUKU PANDUAN KARYAWAN §3.1", "1. Kalau seharusnya nggak ada, arsipkan di SEHARUSNYA TIDAK ADA.", "2. Kalau bukan, tapi punya nama, arsipkan di PUNYA NAMA.", "3. Sisanya pasti punya bayangan.", "Lihat lebih dekat sebelum mengarsip. Fragmen suka bohong."],
-          "categories": { "shadow": "PUNYA BAYANGAN", "name": "PUNYA NAMA", "void": "SEHARUSNYA TIDAK ADA" },
+          "manual": [
+            "BUKU PANDUAN KARYAWAN §3.1",
+            "1. Kalau seharusnya nggak ada, arsipkan di SEHARUSNYA TIDAK ADA.",
+            "2. Kalau bukan, tapi punya nama, arsipkan di PUNYA NAMA.",
+            "3. Sisanya pasti punya bayangan.",
+            "Lihat lebih dekat sebelum mengarsip. Fragmen suka bohong."
+          ],
+          "categories": {
+            "shadow": "PUNYA BAYANGAN",
+            "name": "PUNYA NAMA",
+            "void": "SEHARUSNYA TIDAK ADA"
+          },
           "fragments": {
-            "umbrella": { "title": "Payung", "desc": "Payung merah, setengah terbuka.", "closer": "Bayangannya jatuh tepat di bawahnya, sebagaimana mestinya." },
-            "key": { "title": "Kunci", "desc": "Kunci kuningan dengan label kertas.", "closer": "Labelnya bertuliskan RUANG 9 pakai pensil, rapi." },
-            "stairs": { "title": "Tangga", "desc": "Tangga pendek.", "closer": "Anak tangga paling atas nyambung lagi ke anak tangga paling bawah." },
-            "balloon": { "title": "Balon", "desc": "Balon kuning bertali.", "closer": "Ada yang nulis MIRA pakai spidol di balonnya. Bayangannya juga ada." },
-            "chair": { "title": "Kursi", "desc": "Kursi kayu di bawah lampu.", "closer": "Bayangannya jatuh ke arah lampu, bukan menjauh." },
-            "boat": { "title": "Perahu kertas", "desc": "Perahu dari lipatan kertas.", "closer": "Bayangannya biasa aja. Kamu yakin pernah melipat yang ini." }
+            "umbrella": {
+              "title": "Payung",
+              "desc": "Payung merah, setengah terbuka.",
+              "closer": "Bayangannya jatuh tepat di bawahnya, sebagaimana mestinya."
+            },
+            "key": {
+              "title": "Kunci",
+              "desc": "Kunci kuningan dengan label kertas.",
+              "closer": "Labelnya bertuliskan RUANG 9 pakai pensil, rapi."
+            },
+            "stairs": {
+              "title": "Tangga",
+              "desc": "Tangga pendek.",
+              "closer": "Anak tangga paling atas nyambung lagi ke anak tangga paling bawah."
+            },
+            "balloon": {
+              "title": "Balon",
+              "desc": "Balon kuning bertali.",
+              "closer": "Ada yang nulis MIRA pakai spidol di balonnya. Bayangannya juga ada."
+            },
+            "chair": {
+              "title": "Kursi",
+              "desc": "Kursi kayu di bawah lampu.",
+              "closer": "Bayangannya jatuh ke arah lampu, bukan menjauh."
+            },
+            "boat": {
+              "title": "Perahu kertas",
+              "desc": "Perahu dari lipatan kertas.",
+              "closer": "Bayangannya biasa aja. Kamu yakin pernah melipat yang ini."
+            }
           }
         }
       },
       "endings": {
-        "complete": { "lines": "SHIFT 1 DARI ∞ — SELESAI.\nJAMNYA NUNJUKIN 9:14.", "title": "AKHIR EPISODE 01", "sub": "Di suatu sudut ruang arsip, ada berkas baru yang sedang ditulis. Episode 02 sudah terbuka." }
+        "complete": {
+          "lines": "SHIFT 1 DARI ∞ — SELESAI.\nJAMNYA NUNJUKIN 9:14.",
+          "title": "AKHIR EPISODE 01",
+          "sub": "Di suatu sudut ruang arsip, ada berkas baru yang sedang ditulis. Episode 02 sudah terbuka."
+        }
       }
     },
     "ep02": {
-      "places": { "kampung": "KAMPUNG\nLAMA" },
-      "world": { "sign_kios": "WARUNG · KELONTONG", "sign_mbah": "WARUNG MBAH SUM", "sign_jajan": "JAJANAN", "sign_bakso": "BAKSO" },
-      "stages": { "arrive": "LEVEL 01 — KAMPUNG LAMA", "taplak": "LEVEL 02 — TAPLAK GUNUNG", "congklak": "LEVEL 03 — CONGKLAK", "gasing": "LEVEL 04 — ARENA GASING" },
+      "places": {
+        "kampung": "KAMPUNG\nLAMA"
+      },
+      "world": {
+        "sign_kios": "WARUNG · KELONTONG",
+        "sign_mbah": "WARUNG MBAH SUM",
+        "sign_jajan": "JAJANAN",
+        "sign_bakso": "BAKSO"
+      },
+      "stages": {
+        "arrive": "LEVEL 01 — KAMPUNG LAMA",
+        "taplak": "LEVEL 02 — TAPLAK GUNUNG",
+        "congklak": "LEVEL 03 — CONGKLAK",
+        "gasing": "LEVEL 04 — ARENA GASING"
+      },
       "objectives": {
         "explore": "Jalan-jalan di gang — ada yang kenal kamu di sini",
         "buy_snack": "Beli jajan di gerobak Mbah Sum",
@@ -184,31 +645,65 @@
         "congklak_retry": "Minta tanding ulang ke Mbah Sum",
         "gasing": "Terima tantangan gasing dari Bayu (di baskom seng)",
         "gasing_win": "Menangin adu gasing",
-        "gasing_retry": "Tantang Bayu lagi di baskom"
+        "gasing_retry": "Tantang Bayu lagi di baskom",
+        "play_three": "Main bareng anak-anak: Petak Umpet (Dimas), Kelereng (Bayu), Lompat Tali (Putri)"
       },
       "items": {
-        "kerupuk": { "name": "Kerupuk", "desc": "Renyah, agak keasinan. Persis kayak yang kamu ingat." },
-        "gaco": { "name": "Gaco", "desc": "Pecahan genteng yang pipih. Gaco keberuntunganmu." },
-        "gasing": { "name": "Gasing", "desc": "Gasing kayu dengan pinggiran merah. Talinya mulai berserabut." }
+        "kerupuk": {
+          "name": "Kerupuk",
+          "desc": "Renyah, agak keasinan. Persis kayak yang kamu ingat."
+        },
+        "gaco": {
+          "name": "Gaco",
+          "desc": "Pecahan genteng yang pipih. Gaco keberuntunganmu."
+        },
+        "gasing": {
+          "name": "Gasing",
+          "desc": "Gasing kayu dengan pinggiran merah. Talinya mulai berserabut."
+        }
       },
       "crt": {
-        "intro": ["FRAGMEN DITERIMA: MASA KECIL.", "KATEGORI: PUNYA NAMA.", "", "PEMILIK: KARYAWAN 014.", "", "SILAKAN PROSES DARI DALAM."]
+        "intro": [
+          "FRAGMEN DITERIMA: MASA KECIL.",
+          "KATEGORI: PUNYA NAMA.",
+          "",
+          "PEMILIK: KARYAWAN 014.",
+          "",
+          "SILAKAN PROSES DARI DALAM."
+        ]
       },
       "notes": {
         "cart_before": "Gerobak jajan Mbah Sum. Mbahnya lagi duduk di sebelah situ.",
         "cart_after": "Toples kerupuknya penuh lagi. Selalu penuh lagi.",
         "court_before": "Lapangan taplak warna pink dan hijau. Kamu butuh teman main.",
         "bale_before": "Papan congklak Mbah. Mungkin habis main sama anak-anak.",
-        "basin_before": "Baskom seng penuh baret. Arena punya Bayu. Belum sekarang."
+        "basin_before": "Baskom seng penuh baret. Arena punya Bayu. Belum sekarang.",
+        "court_wait": "Lapangan taplak. Kata anak-anak, pemanasan dulu."
       },
       "interact": {
-        "mbah_cart": { "label": "Gerobak jajan", "inspect": "Kerupuk, rengginang, permen kecil di toples kaca." },
-        "court": { "label": "Lapangan taplak", "inspect": "Kotak 1 sampai 8, dan setengah lingkaran 'gunung' di ujungnya." },
-        "bale": { "label": "Papan congklak", "inspect": "Papan kayu dengan enam belas lubang, penuh biji." },
-        "basin": { "label": "Arena gasing", "inspect": "Baskom seng yang lebar. Itu arenanya." }
+        "mbah_cart": {
+          "label": "Gerobak jajan",
+          "inspect": "Kerupuk, rengginang, permen kecil di toples kaca."
+        },
+        "court": {
+          "label": "Lapangan taplak",
+          "inspect": "Kotak 1 sampai 8, dan setengah lingkaran 'gunung' di ujungnya."
+        },
+        "bale": {
+          "label": "Papan congklak",
+          "inspect": "Papan kayu dengan enam belas lubang, penuh biji."
+        },
+        "basin": {
+          "label": "Arena gasing",
+          "inspect": "Baskom seng yang lebar. Itu arenanya."
+        }
       },
       "endings": {
-        "complete": { "lines": "LAMPU JALAN MULAI NYALA.\nNGGAK ADA YANG MANGGIL KAMU PULANG.", "title": "AKHIR EPISODE 02", "sub": "Fragmennya sudah diarsipkan: PUNYA NAMA. Episode berikutnya sedang disiapkan." }
+        "complete": {
+          "lines": "LAMPU JALAN MULAI NYALA.\nNGGAK ADA YANG MANGGIL KAMU PULANG.",
+          "title": "AKHIR EPISODE 02",
+          "sub": "Fragmennya sudah diarsipkan: PUNYA NAMA. Episode berikutnya sedang disiapkan."
+        }
       }
     }
   }

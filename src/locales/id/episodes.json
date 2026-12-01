@@ -5,11 +5,26 @@
       "short": "Ep. 01",
       "desc": "Hari pertama kamu di Departemen Mimpi, Sublevel 9. Tugasmu memilah serpihan mimpi yang ketinggalan waktu orang bangun tidur. Semua orang di sini ramah banget. Jamnya nunjukin 9:14.",
       "levels": {
-        "l1": { "title": "Bangun", "desc": "Ambil kartu ID kamu di Resepsionis." },
-        "l2": { "title": "Tugas Pertama", "desc": "Lapor ke Atasan, lalu arsipkan enam fragmen mimpi." },
-        "l3": { "title": "Ada yang Janggal", "desc": "Pakai Mode Fokus. Temukan tiga hal yang nggak seharusnya ada." },
-        "l4": { "title": "Arsip Tersembunyi", "desc": "Ruang arsip di balik Ruang 9 nyimpen berkas dengan nomormu." },
-        "l5": { "title": "Pengamatan", "desc": "Ada yang selama ini mengamati Kantor Utama." }
+        "l1": {
+          "title": "Bangun",
+          "desc": "Ambil kartu ID kamu di Resepsionis."
+        },
+        "l2": {
+          "title": "Tugas Pertama",
+          "desc": "Lapor ke Atasan, lalu arsipkan enam fragmen mimpi."
+        },
+        "l3": {
+          "title": "Ada yang Janggal",
+          "desc": "Pakai Mode Fokus. Temukan tiga hal yang nggak seharusnya ada."
+        },
+        "l4": {
+          "title": "Arsip Tersembunyi",
+          "desc": "Ruang arsip di balik Ruang 9 nyimpen berkas dengan nomormu."
+        },
+        "l5": {
+          "title": "Pengamatan",
+          "desc": "Ada yang selama ini mengamati Kantor Utama."
+        }
       }
     },
     "ep02": {
@@ -17,10 +32,22 @@
       "short": "Ep. 02",
       "desc": "Satu fragmen yang kamu arsipkan ternyata gang tempat kamu tumbuh besar, waktu menjelang magrib. Anak-anak masih nungguin kamu buat main. Mataharinya nggak pernah benar-benar terbenam.",
       "levels": {
-        "l1": { "title": "Kampung Lama", "desc": "Jalan-jalan di gang, sapa Mbah Sum, cari anak-anak." },
-        "l2": { "title": "Taplak Gunung", "desc": "Lempar gaco, lompati kotaknya, jangan injak garis." },
-        "l3": { "title": "Congklak", "desc": "Main congklak bareng Mbah Sum di bale-bale bambu." },
-        "l4": { "title": "Arena Gasing", "desc": "Tantangan dari Bayu: gasing yang terakhir berputar yang menang." }
+        "l1": {
+          "title": "Kampung Lama",
+          "desc": "Jalan-jalan di gang, sapa Mbah Sum, lalu main petak umpet, kelereng, dan lompat tali bareng anak-anak."
+        },
+        "l2": {
+          "title": "Taplak Gunung",
+          "desc": "Lempar gaco, lompati kotaknya, jangan injak garis."
+        },
+        "l3": {
+          "title": "Congklak",
+          "desc": "Main congklak bareng Mbah Sum di bale-bale bambu."
+        },
+        "l4": {
+          "title": "Arena Gasing",
+          "desc": "Tantangan dari Bayu: gasing yang terakhir berputar yang menang."
+        }
       }
     }
   }

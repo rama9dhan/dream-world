@@ -92,6 +92,7 @@ export class Game {
     this.scene.add(this.env.group);
     this.scene.fog = this.env.fog || null;
     this.scene.background = this.env.background || new THREE.Color(PALETTE.ink);
+    this.renderer.setShadeTint(this.env.shadeTint || '#7fa7a4');
     this.player.collision = this.env.collision;
     this.cameraCtl.blockers = this.env.blockers;
     this.cameraCtl.roomHeight = this.env.roomHeight;

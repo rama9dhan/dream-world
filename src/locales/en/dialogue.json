@@ -1,75 +1,465 @@
 {
   "dialogue": {
     "ep01": {
-      "__dev_hello": [["system", "(Developer-spawned NPC. They wave politely.)"]],
-      "sup_noCard": [["supervisor", "Ah. You're awake."], ["supervisor", "Collect your identification from Reception first. We don't speak without names here."]],
+      "__dev_hello": [
+        [
+          "system",
+          "(Developer-spawned NPC. They wave politely.)"
+        ]
+      ],
+      "sup_noCard": [
+        [
+          "supervisor",
+          "Ah. You're awake."
+        ],
+        [
+          "supervisor",
+          "Collect your identification from Reception first. We don't speak without names here."
+        ]
+      ],
       "sup_intro": [
-        ["supervisor", "Employee 014. Welcome to the Dream Department."],
-        ["supervisor", "Every night, people leave things behind when they wake. Fragments."],
-        ["supervisor", "We sort them, so nothing ends up where it doesn't belong."],
-        ["supervisor", "Your terminal is ready. Six fragments. Follow the manual exactly."]
+        [
+          "supervisor",
+          "Employee 014. Welcome to the Dream Department."
+        ],
+        [
+          "supervisor",
+          "Every night, people leave things behind when they wake. Fragments."
+        ],
+        [
+          "supervisor",
+          "We sort them, so nothing ends up where it doesn't belong."
+        ],
+        [
+          "supervisor",
+          "Your terminal is ready. Six fragments. Follow the manual exactly."
+        ]
       ],
-      "sup_waiting": [["supervisor", "Your terminal is waiting. The manual is very clear."]],
-      "sup_after": [["supervisor", "Six for six. You did that faster than last time."], ["supervisor", "...Than the last employee, I mean."], ["supervisor", "Take a short break. Say hello to Wren."]],
-      "sup_idle": [["supervisor", "Is something the matter, 014? No? Good."]],
-      "sup_door": [["supervisor", "That door is part of the building, 014."], ["supervisor", "It has always been part of the building."]],
-      "wren_early": [["coworker", "Oh — hi. Sorry. First day?"], ["coworker", "Don't let me distract you. They watch the numbers."]],
+      "sup_waiting": [
+        [
+          "supervisor",
+          "Your terminal is waiting. The manual is very clear."
+        ]
+      ],
+      "sup_after": [
+        [
+          "supervisor",
+          "Six for six. You did that faster than last time."
+        ],
+        [
+          "supervisor",
+          "...Than the last employee, I mean."
+        ],
+        [
+          "supervisor",
+          "Take a short break. Say hello to Wren."
+        ]
+      ],
+      "sup_idle": [
+        [
+          "supervisor",
+          "Is something the matter, 014? No? Good."
+        ]
+      ],
+      "sup_door": [
+        [
+          "supervisor",
+          "That door is part of the building, 014."
+        ],
+        [
+          "supervisor",
+          "It has always been part of the building."
+        ]
+      ],
+      "wren_early": [
+        [
+          "coworker",
+          "Oh — hi. Sorry. First day?"
+        ],
+        [
+          "coworker",
+          "Don't let me distract you. They watch the numbers."
+        ]
+      ],
       "wren_hint": [
-        ["coworker", "You finished already? ...Okay. Listen."],
-        ["coworker", "If something in here feels wrong, don't ignore it. Stop and really look."],
-        ["coworker", "The clock, for one. Just... look at it.", "focus"]
+        [
+          "coworker",
+          "You finished already? ...Okay. Listen."
+        ],
+        [
+          "coworker",
+          "If something in here feels wrong, don't ignore it. Stop and really look."
+        ],
+        [
+          "coworker",
+          "The clock, for one. Just... look at it.",
+          "focus"
+        ]
       ],
-      "wren_repeat": [["coworker", "You finished already? ...Okay. Listen."], ["system", "You have heard this exact sentence before. Word for word."]],
-      "wren_sorry": [["coworker", "Did I already say that? I... do that sometimes. Sorry."]],
-      "wren_door": [["coworker", "That door wasn't there this morning. Was it?"]],
-      "obs_sup_wait": [["supervisor", "Go on. Look through the glass. It's what the room is for."]],
+      "wren_repeat": [
+        [
+          "coworker",
+          "You finished already? ...Okay. Listen."
+        ],
+        [
+          "system",
+          "You have heard this exact sentence before. Word for word."
+        ]
+      ],
+      "wren_sorry": [
+        [
+          "coworker",
+          "Did I already say that? I... do that sometimes. Sorry."
+        ]
+      ],
+      "wren_door": [
+        [
+          "coworker",
+          "That door wasn't there this morning. Was it?"
+        ]
+      ],
+      "obs_sup_wait": [
+        [
+          "supervisor",
+          "Go on. Look through the glass. It's what the room is for."
+        ]
+      ],
       "obs_sup_end": [
-        ["supervisor", "Every shift, someone has to watch. Every shift, someone has to be watched."],
-        ["supervisor", "You noticed the clock. The photo. Wren. Most never do."],
-        ["supervisor", "That's why you're up here this time, 014."],
-        ["supervisor", "Tomorrow you'll start again at 9:14. You won't remember this. But the records will."]
+        [
+          "supervisor",
+          "Every shift, someone has to watch. Every shift, someone has to be watched."
+        ],
+        [
+          "supervisor",
+          "You noticed the clock. The photo. Wren. Most never do."
+        ],
+        [
+          "supervisor",
+          "That's why you're up here this time, 014."
+        ],
+        [
+          "supervisor",
+          "Tomorrow you'll start again at 9:14. You won't remember this. But the records will."
+        ]
       ]
     },
     "ep02": {
-      "__dev_hello": [["system", "(Developer-spawned NPC. They wave like they've known you forever.)"]],
+      "__dev_hello": [
+        [
+          "system",
+          "(Developer-spawned NPC. They wave like they've known you forever.)"
+        ]
+      ],
       "mbah_intro": [
-        ["mbah", "Well, well! Look at you, all grown up!"],
-        ["mbah", "You haven't been around for ages. Did the city swallow you?"],
-        ["mbah", "Come, buy a snack first. The crackers are still the same ones."]
+        [
+          "mbah",
+          "Well, well! Look at you, all grown up!"
+        ],
+        [
+          "mbah",
+          "You haven't been around for ages. Did the city swallow you?"
+        ],
+        [
+          "mbah",
+          "Come, buy a snack first. The crackers are still the same ones."
+        ]
       ],
-      "mbah_buy_hint": [["mbah", "The crackers are on the cart, dear. Go on, take some."]],
-      "mbah_buy": [["mbah", "Here, crackers. Same price as always — free, for you."], ["mbah", "The kids are in the square. They've been waiting for you forever."]],
-      "mbah_kids": [["mbah", "The kids are over in the square, by the painted boxes."]],
-      "mbah_congklak_invite": [["mbah", "Sit, sit. Let's play congklak, like old times."]],
-      "mbah_congklak": [["mbah", "Come on, sit down. Granny hasn't lost at congklak since... well. Since you."], ["mbah", "Same rules as always. Don't cheat, I can see you."]],
-      "mbah_win": [["mbah", "Hah! You haven't forgotten. Good, good."], ["mbah", "Bayu's been looking for you. Something about his new spinning top."]],
-      "mbah_lose": [["mbah", "Hehe. Granny still has it."], ["mbah", "Want to go again? I've got all evening. I've always got all evening."]],
-      "mbah_idle": [["mbah", "Look at that sky. It's been this exact orange for as long as I can remember."]],
-      "dimas_hungry": [["dimas", "Hey! You're back! But we're starving. Get some crackers from Granny Sum first, yeah?"]],
+      "mbah_buy_hint": [
+        [
+          "mbah",
+          "The crackers are on the cart, dear. Go on, take some."
+        ]
+      ],
+      "mbah_buy": [
+        [
+          "mbah",
+          "Here, crackers. Same price as always — free, for you."
+        ],
+        [
+          "mbah",
+          "The kids are in the square. They've been waiting for you forever."
+        ]
+      ],
+      "mbah_kids": [
+        [
+          "mbah",
+          "The kids are over in the square, by the painted boxes."
+        ]
+      ],
+      "mbah_congklak_invite": [
+        [
+          "mbah",
+          "Sit, sit. Let's play congklak, like old times."
+        ]
+      ],
+      "mbah_congklak": [
+        [
+          "mbah",
+          "Come on, sit down. Granny hasn't lost at congklak since... well. Since you."
+        ],
+        [
+          "mbah",
+          "Same rules as always. Don't cheat, I can see you."
+        ]
+      ],
+      "mbah_win": [
+        [
+          "mbah",
+          "Hah! You haven't forgotten. Good, good."
+        ],
+        [
+          "mbah",
+          "Bayu's been looking for you. Something about his new spinning top."
+        ]
+      ],
+      "mbah_lose": [
+        [
+          "mbah",
+          "Hehe. Granny still has it."
+        ],
+        [
+          "mbah",
+          "Want to go again? I've got all evening. I've always got all evening."
+        ]
+      ],
+      "mbah_idle": [
+        [
+          "mbah",
+          "Look at that sky. It's been this exact orange for as long as I can remember."
+        ]
+      ],
+      "dimas_hungry": [
+        [
+          "dimas",
+          "Hey! You're back! But we're starving. Get some crackers from Granny Sum first, yeah?"
+        ]
+      ],
       "kids_invite": [
-        ["dimas", "Finally! We need one more for Taplak Gunung."],
-        ["putri", "You remember the rules, right? Don't step on the lines!"],
-        ["dimas", "Grab your gaco. Same lucky tile as always."]
+        [
+          "dimas",
+          "Finally! We were one player short."
+        ],
+        [
+          "putri",
+          "Warm-up first: hide and seek, marbles and jump rope."
+        ],
+        [
+          "dimas",
+          "I'm seeker for petak umpet. Putri's on the rope. Bayu… he's itching to flick some marbles."
+        ],
+        [
+          "dimas",
+          "Finish all three, then we go to the taplak court!"
+        ]
       ],
-      "dimas_ready": [["dimas", "Ready? Taplak time!"]],
+      "dimas_ready": [
+        [
+          "dimas",
+          "Ready? Taplak time!"
+        ]
+      ],
       "dimas_rules": [
-        ["dimas", "Throw the gaco into box 1, then hop. One foot on single boxes, two feet on the pairs."],
-        ["dimas", "Skip the box with the gaco. Turn around on the mountain, pick the gaco up on the way back."],
-        ["dimas", "Touch a line, wrong foot, or the gaco misses — it's the next person's turn."]
+        [
+          "dimas",
+          "Throw the gaco into box 1, then hop. One foot on single boxes, two feet on the pairs."
+        ],
+        [
+          "dimas",
+          "Skip the box with the gaco. Turn around on the mountain, pick the gaco up on the way back."
+        ],
+        [
+          "dimas",
+          "Touch a line, wrong foot, or the gaco misses — it's the next person's turn."
+        ]
       ],
-      "dimas_win": [["dimas", "No way! You're still the champion of this alley!"], ["putri", "Granny Sum wants to play congklak with you. She's been practising."]],
-      "dimas_lose": [["dimas", "Ha! Rusty! Come on, one more round!"]],
-      "dimas_idle": [["dimas", "Do you think the streetlights will ever come on?"]],
-      "putri_early": [["putri", "Dimas says you went somewhere really far away. Is it far?"]],
-      "putri_idle": [["putri", "I drew you on the mural! You're the one with the kite."]],
-      "bayu_early": [["bayu", "My spinning top is the strongest in the whole neighbourhood. Wanna see? Later. After you lose at congklak."]],
-      "bayu_gasing": [["bayu", "The basin's ready. Last top spinning wins!"], ["bayu", "Wind it tight, throw it hard. Then steer it into mine — if you dare."]],
-      "bayu_win": [["bayu", "Whoa... my top is wobbling. You win. For real."], ["bayu", "Come back tomorrow? We'll be here. We're always here."]],
-      "bayu_lose": [["bayu", "Hah! Too slow. Rematch whenever you want."]],
-      "bayu_idle": [["bayu", "I painted my top red so it looks faster. It works."]],
-      "sari_idle": [["sari", "There's signal in here, but every message I send arrives yesterday."]],
-      "raka_stairs": [["raka", "Those stairs. Have you ever reached the top?"], ["raka", "Me neither. Nobody has. But every evening, someone tries."]],
-      "raka_idle": [["raka", "My battery's been at 14% for years."]]
+      "dimas_win": [
+        [
+          "dimas",
+          "No way! You're still the champion of this alley!"
+        ],
+        [
+          "putri",
+          "Granny Sum wants to play congklak with you. She's been practising."
+        ]
+      ],
+      "dimas_lose": [
+        [
+          "dimas",
+          "Ha! Rusty! Come on, one more round!"
+        ]
+      ],
+      "dimas_idle": [
+        [
+          "dimas",
+          "Do you think the streetlights will ever come on?"
+        ]
+      ],
+      "putri_early": [
+        [
+          "putri",
+          "Dimas says you went somewhere really far away. Is it far?"
+        ]
+      ],
+      "putri_idle": [
+        [
+          "putri",
+          "I drew you on the mural! You're the one with the kite."
+        ]
+      ],
+      "bayu_early": [
+        [
+          "bayu",
+          "My spinning top is the strongest in the whole neighbourhood. Wanna see? Later. After you lose at congklak."
+        ]
+      ],
+      "bayu_gasing": [
+        [
+          "bayu",
+          "The basin's ready. Last top spinning wins!"
+        ],
+        [
+          "bayu",
+          "Wind it tight, throw it hard. Then steer it into mine — if you dare."
+        ]
+      ],
+      "bayu_win": [
+        [
+          "bayu",
+          "Whoa... my top is wobbling. You win. For real."
+        ],
+        [
+          "bayu",
+          "Come back tomorrow? We'll be here. We're always here."
+        ]
+      ],
+      "bayu_lose": [
+        [
+          "bayu",
+          "Hah! Too slow. Rematch whenever you want."
+        ]
+      ],
+      "bayu_idle": [
+        [
+          "bayu",
+          "I painted my top red so it looks faster. It works."
+        ]
+      ],
+      "sari_idle": [
+        [
+          "sari",
+          "There's signal in here, but every message I send arrives yesterday."
+        ]
+      ],
+      "raka_stairs": [
+        [
+          "raka",
+          "Those stairs. Have you ever reached the top?"
+        ],
+        [
+          "raka",
+          "Me neither. Nobody has. But every evening, someone tries."
+        ]
+      ],
+      "raka_idle": [
+        [
+          "raka",
+          "My battery's been at 14% for years."
+        ]
+      ],
+      "dimas_petak": [
+        [
+          "dimas",
+          "Hide and seek! The lamp post is base. No cheating."
+        ]
+      ],
+      "dimas_petak_win": [
+        [
+          "dimas",
+          "Huh! How do you know everyone's hiding spot?"
+        ],
+        [
+          "dimas",
+          "…Like you've played this a thousand times."
+        ]
+      ],
+      "dimas_petak_lose": [
+        [
+          "dimas",
+          "Hong! Hehe. Again? I'm right here."
+        ]
+      ],
+      "dimas_wait": [
+        [
+          "dimas",
+          "Still some games left. Bayu and Putri are waiting."
+        ]
+      ],
+      "bayu_kelereng": [
+        [
+          "bayu",
+          "I drew the circle. You still have your red marble, right?"
+        ],
+        [
+          "bayu",
+          "Anything that leaves the circle is yours. But if your shooter stops inside — you're out."
+        ]
+      ],
+      "bayu_kel_win": [
+        [
+          "bayu",
+          "Aw, I'm out of marbles…"
+        ],
+        [
+          "bayu",
+          "I'll get you back at the spinning tops!"
+        ]
+      ],
+      "bayu_kel_lose": [
+        [
+          "bayu",
+          "Hehe, my pockets are full! Come on, one more."
+        ]
+      ],
+      "putri_tali": [
+        [
+          "putri",
+          "Sari and I turn the rope. You jump. Don't get caught!"
+        ],
+        [
+          "sari",
+          "It's made of Putri's rubber bands. A thousand of them, she says."
+        ]
+      ],
+      "putri_tali_win": [
+        [
+          "putri",
+          "Wow, your feet are still so light!"
+        ],
+        [
+          "sari",
+          "Like you never went anywhere."
+        ]
+      ],
+      "putri_tali_lose": [
+        [
+          "putri",
+          "Caught! Try again, you can do it."
+        ]
+      ],
+      "kids_all_done": [
+        [
+          "dimas",
+          "Okay, warm-up done!"
+        ],
+        [
+          "putri",
+          "Now the best one… Taplak Gunung!"
+        ],
+        [
+          "dimas",
+          "Grab your gaco. Same lucky tile as always."
+        ]
+      ]
     }
   }
 }

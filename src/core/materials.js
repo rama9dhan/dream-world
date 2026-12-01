@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { PALETTE } from '../data/palette.js';
 
-// Three-band toon ramp: deep shade / mid / lit. Nearest filtering = hard bands.
-const ramp = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
-export const toonRamp = new THREE.DataTexture(ramp, 3, 1, THREE.RGBAFormat);
+// Illustrated cel ramp: one flat shadow tone, one lit tone, and a thin
+// darker core where the surface turns fully away (Messenger-style flats).
+const ramp = new Uint8Array([150, 150, 150, 255, 182, 182, 182, 255, 255, 255, 255, 255, 255, 255, 255, 255]);
+export const toonRamp = new THREE.DataTexture(ramp, 4, 1, THREE.RGBAFormat);
 toonRamp.minFilter = THREE.NearestFilter;
 toonRamp.magFilter = THREE.NearestFilter;
 toonRamp.generateMipmaps = false;

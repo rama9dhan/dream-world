@@ -566,3 +566,7 @@ body:not(.is-touch) .mg-btn.hold, body:not(.is-touch) .mg-dpad { display: none; 
   .ck-pit b { font-size: 9px; min-width: 18px; }
   .mg-chip { min-width: 70px; font-size: 14px; }
 }
+
+/* Lompat Tali: jump window on the rope meter */
+.bar.rope .zone { background: #ffd36b; }
+.bar.rope .cursor { transition: none; }
