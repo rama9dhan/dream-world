@@ -1,6 +1,7 @@
 {
   "gameplay": {
     "generic": {
+      "rideHint": "Hop on! Press A to get off.",
       "seatTaken": "Someone's already sitting there.",
       "feelsOff": "…something about it feels off.",
       "chair": {

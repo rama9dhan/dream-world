@@ -18,7 +18,8 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #111816; color: var(--ink); overscroll-behavior: none; }
 body { font-family: var(--hand); user-select: none; -webkit-user-select: none; touch-action: none; }
-#app, #game { position: fixed; inset: 0; }
+#app, #game { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; }
+html { -webkit-text-size-adjust: 100%; }
 #game { display: block; width: 100%; height: 100%; outline: none; }
 #ui { position: fixed; inset: 0; pointer-events: none; }
 #ui button, #ui input, #ui .modal, #ui .bubble, .vc * { pointer-events: auto; }
@@ -238,28 +239,21 @@ body.touch-ui .hud-loc.show { animation-name: locc; }
 .vc-knob { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(70,78,76,.85), rgba(25,30,29,.85)); border: 2px solid rgba(246,243,234,.55); box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.3); transition: transform .06s; }
 .vc-knob::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255,255,255,.06) 0 2px, transparent 2px 5px); }
 .vc-stick.active .vc-ring { border-color: rgba(125,255,176,.7); }
-.vc-right { position: absolute; right: calc(20px + var(--safe-r)); bottom: calc(20px + var(--safe-b)); width: 250px; height: 250px; pointer-events: none; }
-.vc-face { pointer-events: none; position: absolute; right: 0; top: 0; width: 150px; height: 150px; }
+
+.vc-right { position: absolute; right: calc(24px + var(--safe-r)); bottom: calc(30px + var(--safe-b)); width: 170px; height: 120px; pointer-events: none; }
 .vc-btn { position: absolute; width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(246,243,234,.5); background: radial-gradient(circle at 40% 35%, rgba(60,66,65,.75), rgba(20,24,23,.8)); box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.35); display: grid; place-items: center; padding: 0; touch-action: none; }
 .vc-btn svg { width: 26px; height: 26px; }
 .vc-btn.down { transform: translateY(2px) scale(.95); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.vc-tri { left: 48px; top: 0; color: #7fd4b6; }
-.vc-cir { right: 0; top: 48px; color: #f08a8f; }
-.vc-crs { left: 48px; bottom: 0; color: #8fb4f0; }
-.vc-sqr { left: 0; top: 48px; color: #f0a8d4; }
-.vc-rstick { left: 0; bottom: 0; width: 108px; height: 108px; }
-.vc-rstick .vc-knob { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
-.vc-shoulder { position: absolute; left: calc(24px + var(--safe-l)); bottom: calc(176px + var(--safe-b)); width: 84px; height: 40px; border-radius: 14px 14px 8px 8px; border: 2px solid rgba(246,243,234,.5); background: rgba(20,24,23,.6); color: #e8efe9; font-family: var(--pix); font-size: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; touch-action: none; }
-.vc-shoulder small { font-size: 8px; opacity: .7; margin-top: 2px; }
-.vc-shoulder.down { background: rgba(125,255,176,.35); }
+.vc-btn { font-family: var(--pix); font-size: 22px; color: #f4f1e8; width: 66px; height: 66px; }
+.vc-a { right: 0; top: 0; color: #f08a8f; }
+.vc-b { left: 0; bottom: 0; color: #8fb4f0; }
 .vc-center { position: absolute; left: 50%; bottom: calc(14px + var(--safe-b)); transform: translateX(-50%); display: flex; gap: 14px; }
 .vc-pill { width: 64px; height: 22px; border-radius: 11px; border: 2px solid rgba(246,243,234,.45); background: rgba(20,24,23,.55); color: #e8efe9; font-family: var(--pix); font-size: 8px; letter-spacing: 1px; touch-action: none; padding: 0; }
 .vc-pill.down { background: rgba(125,255,176,.35); }
 @media (max-height: 460px) {
   .vc-stick { width: 112px; height: 112px; }
   .vc-left { left: calc(18px + var(--safe-l)); bottom: calc(16px + var(--safe-b)); }
-  .vc-right { transform: scale(.82); transform-origin: bottom right; right: calc(10px + var(--safe-r)); bottom: calc(8px + var(--safe-b)); }
-  .vc-shoulder { bottom: calc(140px + var(--safe-b)); left: calc(18px + var(--safe-l)); }
+  .vc-right { transform: scale(.85); transform-origin: bottom right; right: calc(14px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); }
   .hud-icons-b { bottom: auto; top: calc(70px + var(--safe-t)); }
   .hud-ic { width: 38px; height: 38px; }
 }
@@ -510,7 +504,7 @@ body:not(.is-touch) .mg-btn.hold, body:not(.is-touch) .mg-dpad { display: none; 
 /* ── adjustable touch controller */
 .vc { opacity: var(--vc-opacity, .85); }
 .vc.editing { opacity: 1; display: block !important; z-index: 60; background: rgba(10,18,15,.45); pointer-events: auto; }
-.vc.editing .vc-stick, .vc.editing .vc-right, .vc.editing .vc-shoulder, .vc.editing .vc-center { pointer-events: auto; outline: 2px dashed rgba(246,243,234,.6); outline-offset: 6px; cursor: move; touch-action: none; }
+.vc.editing .vc-stick, .vc.editing .vc-right, .vc.editing .vc-center { pointer-events: auto; outline: 2px dashed rgba(246,243,234,.6); outline-offset: 6px; cursor: move; touch-action: none; }
 .vc.editing .vc-right *, .vc.editing .vc-center * { pointer-events: none; }
 .vc.editing .vc-sel { outline: 3px solid #ffb35c !important; }
 .vc-editbar { position: fixed; z-index: 61; left: 50%; top: calc(10px + var(--safe-t)); transform: translateX(-50%); width: min(560px, 94vw); background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; padding: 8px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-family: var(--hand); font-size: 17px; box-shadow: 4px 5px 0 rgba(0,0,0,.35); pointer-events: auto; }
@@ -694,3 +688,22 @@ body:not(.is-touch) .mg-btn.hold, body:not(.is-touch) .mg-dpad { display: none; 
 .arc-card.fp small { font-size: 11px; opacity: .7; }
 .mg-tip { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); width: min(560px, 92vw); background: #fff3c4; border: 3px solid var(--ink); border-radius: 12px; padding: 8px 12px; font-family: var(--hand); font-size: 17px; color: var(--ink); box-shadow: 3px 4px 0 rgba(37,48,44,.3); }
 .mg-tip b { font-family: var(--pix); font-size: 11px; letter-spacing: 2px; color: #c0443f; margin-right: 6px; }
+
+.mg-cam { position: absolute; top: calc(66px + var(--safe-t)); right: calc(12px + var(--safe-r)); width: 44px; height: 44px; border: 2px solid var(--ink); background: var(--paper); border-radius: 6px; display: grid; place-items: center; padding: 0; color: #3f4b59; box-shadow: 2px 3px 0 rgba(37,48,44,.35); touch-action: none; pointer-events: auto; }
+.mg-cam.on { background: #ffe9a8; }
+
+.av-panel { width: min(900px, 96vw); max-height: 94vh; overflow: auto; }
+.av-body { display: flex; gap: 14px; align-items: stretch; }
+.av-prev { flex: 0 0 min(300px, 38%); min-height: 300px; background: radial-gradient(circle at 50% 40%, #f2ecd8, #cfc6a8); border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.av-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.av-opts { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: auto; max-height: 62vh; padding-right: 4px; }
+.av-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.av-row > b { flex: 0 0 96px; font-family: var(--pix); font-weight: 400; font-size: 11px; letter-spacing: 1px; color: #59625d; }
+.av-sw, .av-ch { display: flex; flex-wrap: wrap; gap: 6px; }
+.av-c { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 2px solid var(--ink); padding: 0; }
+.av-c.sel { outline: 3px solid #ffb35c; outline-offset: 2px; }
+.av-o { font-family: var(--hand); font-size: 17px; padding: 4px 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 4px; }
+.av-o.sel { background: #7dffb0; color: #10231a; border-color: #7dffb0; }
+.av-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
+@media (max-width: 700px), (max-height: 520px) { .av-body { flex-direction: column; } .av-prev { flex: 0 0 150px; min-height: 150px; } .av-opts { max-height: 46vh; } .av-row > b { flex-basis: 100%; } }
+@media (max-height: 520px) and (min-width: 700px) { .av-body { flex-direction: row; } .av-prev { flex: 0 0 34%; min-height: 180px; } .av-opts { max-height: 66vh; } .av-row > b { flex-basis: 80px; } }

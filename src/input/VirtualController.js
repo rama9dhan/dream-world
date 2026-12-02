@@ -1,4 +1,4 @@
-// Touch "DualShock" overlay: two analog sticks, face buttons, L1, START.
+// Touch overlay: one move stick, A / B buttons, SELECT / START.
 // Semi-transparent, hideable, only auto-shown on touch devices.
 
 const GLYPH = {
@@ -63,32 +63,24 @@ export class VirtualController {
     this.el = document.createElement('div');
     this.el.className = 'vc';
     this.el.innerHTML = `
-      <button class="vc-shoulder vc-l1" data-b="focus"><span>L1</span><small>FOCUS</small></button>
       <div class="vc-center">
         <button class="vc-pill" data-b="inventory-alt" aria-label="Select">SELECT</button>
         <button class="vc-pill" data-b="pause" aria-label="Start">START</button>
       </div>
       <div class="vc-stick vc-left"><div class="vc-ring"></div><div class="vc-knob"></div></div>
       <div class="vc-right">
-        <div class="vc-face">
-          <button class="vc-btn vc-tri" data-b="inventory" aria-label="Inventory">${GLYPH.triangle}</button>
-          <button class="vc-btn vc-cir" data-b="interact" aria-label="Interact">${GLYPH.circle}</button>
-          <button class="vc-btn vc-crs" data-b="jump" aria-label="Jump">${GLYPH.cross}</button>
-          <button class="vc-btn vc-sqr" data-b="inspect" aria-label="Inspect">${GLYPH.square}</button>
-        </div>
-        <div class="vc-stick vc-rstick"><div class="vc-ring"></div><div class="vc-knob"></div></div>
+        <button class="vc-btn vc-a" data-b="interact" aria-label="A">A</button>
+        <button class="vc-btn vc-b" data-b="jump" aria-label="B">B</button>
       </div>`;
     root.appendChild(this.el);
     this.groups = {
       left: this.el.querySelector('.vc-left'),
       right: this.el.querySelector('.vc-right'),
-      l1: this.el.querySelector('.vc-shoulder'),
       center: this.el.querySelector('.vc-center'),
     };
     this.layout = loadLayout();
     this.applyLayout();
     this.left = new Stick(this.el.querySelector('.vc-left'));
-    this.right = new Stick(this.el.querySelector('.vc-rstick'));
 
     this.el.querySelectorAll('[data-b]').forEach((b) => {
       const name = b.dataset.b === 'inventory-alt' ? 'inventory' : b.dataset.b;
@@ -189,7 +181,7 @@ export class VirtualController {
   set visible(v) {
     this._visible = v;
     this.el.classList.toggle('hidden', !v);
-    if (!v) { this.left._up({ pointerId: this.left.id }); this.right._up({ pointerId: this.right.id }); this.buttons = {}; }
+    if (!v) { this.left._up({ pointerId: this.left.id }); this.buttons = {}; }
   }
   get visible() { return this._visible; }
 
@@ -203,8 +195,7 @@ export class VirtualController {
   _read() {
     return {
       moveX: this.left.x, moveY: this.left.y,
-      // right stick → continuous camera turn; magnitude past 0.9 = full speed
-      lookX: this.right.x, lookY: this.right.y,
+      lookX: 0, lookY: 0,
       run: Math.hypot(this.left.x, this.left.y) > 0.92,
       buttons: { ...this.taps, ...Object.fromEntries(Object.entries(this.buttons).filter(([, v]) => v)) },
     };

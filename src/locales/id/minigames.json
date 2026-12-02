@@ -80,7 +80,7 @@
         "npcLine": "{name} nginjek garis!"
       },
       "prompt": {
-        "aim": "BIDIK — tekan {key} buat ngunci arah",
+        "aim": "GESER layar ke atas buat lempar gaco — arah = geser kiri/kanan, tenaga = panjang & cepatnya. Atau tekan {key} buat kunci meteran",
         "power": "TENAGA — tekan {key} pas di dalam pita buat kotak {box}",
         "one": "SATU KAKI — {key} pas di zona",
         "two": "DUA KAKI — {key} pas di zona",
@@ -356,7 +356,7 @@
       "chip": "{n} kelereng",
       "left": "sisa {n}",
       "prompt": {
-        "aim": "⟲ ⟳ pindah tempat · ◀ ▶ bidik · {key} kunci",
+        "aim": "TARIK layar ke bawah (miring buat arah) lalu LEPAS buat nyentil · atau ◀ ▶ bidik + {key}",
         "aimBonus": "Bidik dari tempat gacoanmu · {key} kunci",
         "power": "TENAGA — {key} buat nyentil",
         "watch": "{name} lagi bidik…"

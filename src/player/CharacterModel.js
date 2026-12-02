@@ -53,7 +53,9 @@ export class CharacterModel {
     this.root = new THREE.Group();
     this.body = new THREE.Group();
     this.root.add(this.body);
-    this.body.scale.setScalar(L.height);
+    const slim = L.build === 'slim';
+    this.body.position.y = 0.075 * L.height; // soles reach 6.7 cm below the ankle pivot: lift so shoes rest ON the ground, never in it
+    this.body.scale.set(L.height * (slim ? 0.97 : 1), L.height, L.height * (slim ? 0.97 : 1));
 
     // ── hips & legs ────────────────────────────────────────
     this.hips = new THREE.Group();
@@ -76,7 +78,8 @@ export class CharacterModel {
     const makeLeg = (side) => {
       const hip = new THREE.Group(); hip.position.set(0.085 * side, -0.05, 0);
       const thighMat = skirt ? skin : botM;
-      const thigh = cap(0.074, 0.26, thighMat); thigh.position.y = -0.19; hip.add(thigh);
+      const lk = slim ? 0.96 : 1;
+      const thigh = cap(0.074 * lk, 0.26, thighMat); thigh.position.y = -0.19; hip.add(thigh);
       if (shorts) {
         const leg = cyl(0.088, 0.092, 0.25, botM, 8); leg.position.y = -0.13; hip.add(leg);
         thigh.material = skin;
@@ -86,12 +89,18 @@ export class CharacterModel {
       }
       const knee = new THREE.Group(); knee.position.y = -0.38; hip.add(knee);
       const shinMat = (shorts || skirt) ? skin : botM;
-      const shin = cap(0.064, 0.24, shinMat); shin.position.y = -0.16; knee.add(shin);
+      const shin = cap(0.064 * lk, 0.24, shinMat); shin.position.y = -0.16; knee.add(shin);
       if (L.socks) { const sock = cyl(0.07, 0.068, 0.11, M(L.socks), 8); sock.position.y = -0.3; knee.add(sock); }
       const ankle = new THREE.Group(); ankle.position.y = -0.36; knee.add(ankle);
       const shoe = box(0.13, 0.085, 0.25, shoeM); shoe.position.set(0, -0.01, 0.045); ankle.add(shoe);
       const toe = box(0.12, 0.07, 0.07, shoeM); toe.position.set(0, -0.015, 0.17); ankle.add(toe);
       const sole = box(0.14, 0.035, 0.3, soleM); sole.position.set(0, -0.06, 0.06); ankle.add(sole);
+      if (L.acc.highTop) {
+        const shaft = box(0.118, 0.1, 0.13, shoeM); shaft.position.set(0, 0.06, 0.0); ankle.add(shaft);
+        const collar = deco(box(0.124, 0.022, 0.136, soleM)); collar.position.set(0, 0.112, 0.0); ankle.add(collar);
+        const cap2 = deco(box(0.125, 0.06, 0.075, soleM)); cap2.position.set(0, -0.025, 0.178); ankle.add(cap2);
+        const star = deco(box(0.006, 0.03, 0.03, soleM)); star.position.set(0.062 * side, 0.06, 0.0); ankle.add(star);
+      }
       if (L.acc.laces) { const lace = deco(box(0.08, 0.012, 0.1, M(L.acc.laces))); lace.position.set(0, 0.035, 0.08); ankle.add(lace); }
       this.hips.add(hip);
       return { hip, knee, ankle };
@@ -188,6 +197,10 @@ export class CharacterModel {
           const b = mk(new THREE.TorusGeometry(0.054, 0.009, 4, 10), M(c));
           b.rotation.x = Math.PI / 2; b.position.y = -0.2 + i * 0.016; elbow.add(b);
         });
+      }
+      if (L.acc.watch && side === 1) {
+        const band = mk(new THREE.TorusGeometry(0.056, 0.012, 4, 10), M(L.acc.watch)); band.rotation.x = Math.PI / 2; band.position.y = -0.215; elbow.add(band);
+        const face = deco(box(0.05, 0.012, 0.045, M('#f4f1e8'))); face.position.set(0, -0.215, 0.06); face.rotation.x = 0; elbow.add(face);
       }
       if (L.acc.phone && side === -1) {
         this.phone = box(0.05, 0.09, 0.012, M('#222')); this.phone.position.set(0, -0.31, 0.03); elbow.add(this.phone);
@@ -374,7 +387,7 @@ export class CharacterModel {
       AL.elbow.rotation.x = -0.7 * typing - 0.2 * (1 - typing);
       AR.elbow.rotation.x = -0.7 * typing - 0.2 * (1 - typing);
       AL.sh.rotation.z = 0.12; AR.sh.rotation.z = -0.12;
-      this.body.position.y = Math.sin(T * 1.6) * 0.004;
+      this.body.position.y = 0.075 * L.height + Math.sin(T * 1.6) * 0.004;
     } else if (pose === 'sitFloor') {
       this.hips.position.y = 0.12;
       L.hip.rotation.x = R.hip.rotation.x = -1.35;
@@ -452,6 +465,26 @@ export class CharacterModel {
       this.spine.rotation.x = 0.75; this.spine.rotation.y = 0;
       AR.sh.rotation.x = -1.15 - k * 0.15; AR.sh.rotation.z = -0.05; AR.elbow.rotation.x = -0.15 + k * 0.1;
       AL.sh.rotation.x = -0.9; AL.sh.rotation.z = 0.25; AL.elbow.rotation.x = -0.4;
+    } else if (pose === 'ride') {
+      // seated on the saddle, hands on the bars, legs pedalling (s.pedal = crank angle)
+      const ph = s.pedal || 0;
+      this.hips.position.y = 0.9;
+      L.hip.rotation.x = -1.05 + Math.sin(ph) * 0.55; R.hip.rotation.x = -1.05 - Math.sin(ph) * 0.55;
+      L.knee.rotation.x = 1.15 - Math.cos(ph) * 0.5 + 0.2; R.knee.rotation.x = 1.15 + Math.cos(ph) * 0.5 + 0.2;
+      L.ankle.rotation.x = 0.2; R.ankle.rotation.x = 0.2;
+      this.spine.rotation.x = 0.3; this.spine.rotation.y = 0;
+      AL.sh.rotation.x = AR.sh.rotation.x = -1.2; AL.sh.rotation.z = 0.12; AR.sh.rotation.z = -0.12;
+      AL.elbow.rotation.x = AR.elbow.rotation.x = -0.35;
+    } else if (pose === 'arch') {
+      // gate kid: both hands raised forward-up to clasp the partner's hands (poseAmt 0 = high arch, 1 = dropped)
+      const k = s.poseAmt ?? 0;
+      this.hips.position.y = 0.8;
+      L.hip.rotation.x = R.hip.rotation.x = 0; L.knee.rotation.x = R.knee.rotation.x = 0.05;
+      this.spine.rotation.x = 0.02; this.spine.rotation.y = 0;
+      const sway = Math.sin(T * 3.2) * 0.03 * (1 - k);
+      AR.sh.rotation.x = AL.sh.rotation.x = -2.3 + k * 0.95 + sway;
+      AR.sh.rotation.z = -0.05; AL.sh.rotation.z = 0.05;
+      AR.elbow.rotation.x = AL.elbow.rotation.x = -0.12 - k * 0.25;
     } else if (pose === 'wave' || pose === 'cheer' || pose === 'sad') {
       this.hips.position.y = 0.8 + (pose === 'cheer' ? Math.abs(Math.sin(T * 6)) * 0.06 : 0);
       L.hip.rotation.x = R.hip.rotation.x = 0; L.knee.rotation.x = R.knee.rotation.x = 0.05;

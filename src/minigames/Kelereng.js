@@ -24,6 +24,7 @@ const RIVAL_COLORS = { bayu: '#4a90d9', dimas: '#5fb36a', raka: '#9b6ad9', putri
 
 export class Kelereng extends MiniGame {
   setup() {
+    this.gestures = true; // pull-back + release flick owns one-finger drags
     const g = this.game;
     const L = g.env.layout?.kelereng;
     if (!L) { g.ui.toast(t('common.errors.minigameWorld'), 'hint'); setTimeout(() => this.finish('quit'), 50); return; }
@@ -112,6 +113,18 @@ export class Kelereng extends MiniGame {
         this.introT += dt;
         if (this.introT > 1.2) this._startTurn();
       } else if (this.phase === 'aim' && P.me) {
+        const gs = input.gesture;
+        if (!this.autoplay && gs.down && gs.moved) {
+          // slingshot: pull the screen back (down) and sideways, release to flick
+          this.aim = clamp(-gs.dx / (innerWidth * 0.3) * 0.7, -0.7, 0.7); this.pow = clamp(gs.dy / (innerHeight * 0.4), 0, 1);
+          this._pulling = true; this._renderMeter();
+          if (this.cur?.me) { this.guide && (this.guide.scale.setScalar(0.6 + this.pow * 0.9)); }
+        } else if (this._pulling) {
+          this._pulling = false;
+          const rel = gs.release;
+          if (this.guide) this.guide.scale.setScalar(1);
+          if (rel && rel.moved && rel.y - rel.sy > 40) { this._flick(clamp(this.pow, 0.08, 1)); return; }
+        }
         const ax = this.axis(input);
         this.aim = clamp(this.aim + ax.x * dt * 0.9, -0.7, 0.7);
         if (!this.from && Math.abs(ax.y) > 0.2) this.spotA += ax.y * dt * 0.9;

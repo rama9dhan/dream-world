@@ -62,14 +62,15 @@
     ],
     "touchLines": [
       "Stik kiri buat jalan (dorong penuh buat lari)",
-      "Stik kanan atau geser layar buat lihat sekeliling",
-      "Tombolnya sama kayak gamepad",
+      "Geser layar buat muter kamera, cubit/scroll buat zoom",
+      "A = interaksi / lanjut · B = lompat · SELECT = berkas kasus",
       "Sembunyikan kontroler lewat ikon gamepad"
     ]
   },
   "settings": {
     "master": "Volume utama",
     "ambience": "Suasana",
+    "music": "Musik",
     "sfx": "Efek suara",
     "sensitivity": "Sensitivitas kamera",
     "invertY": "Balik sumbu Y kamera",
@@ -163,5 +164,44 @@
       "resetEpisode": "Episode di-reset.",
       "resetAll": "Semua progres testing di-reset."
     }
+  },
+  "avatar": {
+    "title": "Ubah Karakter",
+    "gender": "Gender",
+    "g_m": "Cowok",
+    "g_f": "Cewek",
+    "skin": "Kulit",
+    "hairStyle": "Model rambut",
+    "hair": "Warna rambut",
+    "topType": "Atasan",
+    "t_tee": "Kaos",
+    "t_shirt": "Kemeja",
+    "outer": "Luaran",
+    "o_none": "Tanpa",
+    "o_jacket": "Jaket",
+    "o_cardigan": "Kardigan",
+    "bottom": "Bawahan",
+    "b_pants": "Celana",
+    "b_shorts": "Pendek",
+    "b_skirt": "Rok",
+    "shoes": "Sepatu",
+    "highTop": "High-top",
+    "extras": "Aksesoris",
+    "watch": "Jam",
+    "glasses": "Kacamata",
+    "cap": "Topi",
+    "backpack": "Ransel",
+    "reset": "Reset",
+    "done": "Selesai",
+    "h_shaggy": "Berantakan",
+    "h_quiff": "Jambul",
+    "h_spiky": "Spiky",
+    "h_neat": "Rapi",
+    "h_bald": "Botak",
+    "h_ponytail": "Kuncir",
+    "h_long": "Panjang",
+    "h_bob": "Bob",
+    "h_bun": "Cepol",
+    "h_pigtails": "Kepang dua"
   }
 }

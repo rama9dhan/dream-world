@@ -24,8 +24,23 @@ export class PlayerController {
     this.frozen = false;
     this.noclip = false;     // dev: God Mode walks through walls
     this.seated = null;      // {x, z, yaw} while sitting on a chair/bench
+    this.bike = null;        // bicycle Group while riding
+    this.pedal = 0;
     this.external = false;   // a mini-game is driving the model
     this._stepPhase = 0;
+  }
+
+  /** Rebuild the model from PLAYER_LOOK (avatar changed). */
+  refreshLook() {
+    const parent = this.object.parent;
+    const pos = this.object.position.clone(), rot = this.object.rotation.y;
+    if (parent) parent.remove(this.object);
+    this.model = new CharacterModel(PLAYER_LOOK);
+    this.model.setCardVisible(false);
+    this.object = this.model.root;
+    this.position = this.object.position;
+    this.position.copy(pos); this.object.rotation.y = rot;
+    if (parent) parent.add(this.object);
   }
 
   sit(seat) {
@@ -45,7 +60,32 @@ export class PlayerController {
     this.position.x = res.x; this.position.z = res.z;
   }
 
+  mount(obj) {
+    if (!obj || this.bike) return;
+    this.bike = obj;
+    this.seated = null;
+    (obj.userData.colliderRefs || []).forEach((c) => (c.enabled = false));
+    this.position.x = obj.position.x; this.position.z = obj.position.z;
+    this.yaw = obj.rotation.y + Math.PI / 2; this.object.rotation.y = this.yaw;
+    this.velocity.set(0, 0, 0);
+  }
+
+  dismount() {
+    const b = this.bike; if (!b) return;
+    this.bike = null;
+    // leave the bike where it stands, step off to its side
+    const side = this.yaw + Math.PI / 2;
+    const res = this.collision.resolve(this.position.x + Math.sin(side) * 0.7, this.position.z + Math.cos(side) * 0.7, RADIUS);
+    this.position.x = res.x; this.position.z = res.z; this.position.y = 0;
+    (b.userData.colliderRefs || []).forEach((c) => {
+      // re-seat the bike's collider where it ended up
+      const fwd = b.rotation.y;
+      c.x = b.position.x; c.z = b.position.z; c.rot = fwd; c.cos = Math.cos(fwd); c.sin = Math.sin(fwd); c.enabled = true;
+    });
+  }
+
   place(x, z, yaw) {
+    if (this.bike) this.dismount();
     this.seated = null;
     this.position.set(x, 0, z);
     this.yaw = yaw; this.object.rotation.y = yaw;
@@ -69,10 +109,11 @@ export class PlayerController {
     const dx = mx * cos - my * sin;
     const dz = -mx * sin - my * cos;
     const mag = Math.min(1, Math.hypot(mx, my));
-    const target = (run ? RUN : WALK) * mag;
+    const rideK = this.bike ? 1 : 0;
+    const target = (this.bike ? (run ? 7.4 : 5.2) : (run ? RUN : WALK)) * mag;
     const tx = mag > 0.01 ? (dx / Math.hypot(dx, dz)) * target : 0;
     const tz = mag > 0.01 ? (dz / Math.hypot(dx, dz)) * target : 0;
-    const k = 1 - Math.exp(-(mag > 0.01 ? ACCEL : DECEL) * dt);
+    const k = 1 - Math.exp(-(mag > 0.01 ? (this.bike ? 4.2 : ACCEL) : (this.bike ? 2.2 : DECEL)) * dt);
     this.velocity.x += (tx - this.velocity.x) * k;
     this.velocity.z += (tz - this.velocity.z) * k;
 
@@ -82,14 +123,14 @@ export class PlayerController {
       const want = Math.atan2(this.velocity.x, this.velocity.z);
       let d = want - this.yaw;
       d = Math.atan2(Math.sin(d), Math.cos(d));
-      this.yaw += d * Math.min(1, TURN * dt);
+      this.yaw += d * Math.min(1, (this.bike ? 3.4 : TURN) * dt);
     }
     this.object.rotation.y = this.yaw;
 
     // integrate + collide
     let nx = this.position.x + this.velocity.x * dt;
     let nz = this.position.z + this.velocity.z * dt;
-    const res = this.noclip ? { x: nx, z: nz, hit: false } : this.collision.resolve(nx, nz, RADIUS);
+    const res = this.noclip ? { x: nx, z: nz, hit: false } : this.collision.resolve(nx, nz, this.bike ? 0.5 : RADIUS);
     // kill velocity into walls so we slide instead of sticking
     const realVx = (res.x - this.position.x) / Math.max(dt, 1e-4);
     const realVz = (res.z - this.position.z) / Math.max(dt, 1e-4);
@@ -97,7 +138,7 @@ export class PlayerController {
     this.position.x = res.x; this.position.z = res.z;
 
     // vertical
-    if (jump && this.grounded) { this.vy = JUMP_V; this.grounded = false; this.audio.play('step'); }
+    if (jump && this.grounded && !this.bike) { this.vy = JUMP_V; this.grounded = false; this.audio.play('step'); }
     this.vy -= GRAVITY * dt;
     this.position.y += this.vy * dt;
     if (this.position.y <= 0) {
@@ -106,6 +147,17 @@ export class PlayerController {
     }
 
     this.speed = Math.hypot(this.velocity.x, this.velocity.z);
+    if (this.bike) {
+      this.pedal += this.speed * dt * 2.4;
+      const b = this.bike;
+      b.position.set(this.position.x, 0, this.position.z);
+      b.rotation.y = this.yaw - Math.PI / 2;
+      b.rotation.z = -THREE.MathUtils.clamp((this.velocity.x * Math.cos(this.yaw) - this.velocity.z * Math.sin(this.yaw)) * 0.0, -0.2, 0.2); // keep upright
+      b.userData.wheelSpin = (b.userData.wheelSpin || 0) + this.speed * dt / 0.3;
+      for (const w of b.userData.wheels || []) w.rotation.z = -b.userData.wheelSpin;
+      this.model.update(dt, { pose: 'ride', pedal: this.pedal, speed: 0 });
+      return;
+    }
     // footsteps synced to the stride
     if (this.grounded && this.speed > 0.4) {
       const prev = this._stepPhase;

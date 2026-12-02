@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { toon, flat } from '../core/materials.js';
+import { kickBall, stepBall } from './BallPhysics.js';
 import { CollisionWorld } from './Collision.js';
 import { t, tr } from '../i18n/i18n.js';
 import { GENERIC } from '../systems/GenericInteractions.js';
@@ -87,11 +88,15 @@ export class Scene {
   _build() {
     const L = this.layout;
     if (L.sky) { this.sky = paintedSkyDome(L.sky); this.group.add(this.sky); }
-    for (const gdef of L.ground || []) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(...gdef.size), toon(gdef.color || '#ffffff', { map: gdef.tex ? groundTex(gdef.tex, gdef.size) : null, unique: true }));
-      m.rotation.x = -Math.PI / 2; m.position.set(gdef.pos?.[0] || 0, gdef.y ?? 0, gdef.pos?.[1] || 0); m.receiveShadow = true;
+    // ground layers stack with a real gap + polygon offset so overlapping
+    // planes (grass under paving, etc.) never z-fight at distance
+    (L.ground || []).forEach((gdef, gi) => {
+      const mat = toon(gdef.color || '#ffffff', { map: gdef.tex ? groundTex(gdef.tex, gdef.size) : null, unique: true });
+      mat.polygonOffset = true; mat.polygonOffsetFactor = -gi; mat.polygonOffsetUnits = -gi * 4;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(...gdef.size), mat);
+      m.rotation.x = -Math.PI / 2; m.position.set(gdef.pos?.[0] || 0, (gdef.y ?? 0) + gi * 0.014, gdef.pos?.[1] || 0); m.receiveShadow = true;
       this.group.add(m);
-    }
+    });
     for (const r of L.rooms || []) this._room(r);
     (L.props || []).forEach((p, i) => this._prop(p, i));
     for (const ln of L.lines || []) this._stringLights(...ln);
@@ -116,7 +121,8 @@ export class Scene {
     const h = r.h || 3.0;
     const wallM = this.B.wall(r.wall || '#e7dcc4');
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(w, d), toon(r.floorColor || '#ffffff', { map: groundTex(r.floor || 'tiles', [w, d]), unique: true }));
-    floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.005, cz); floor.receiveShadow = true; this.group.add(floor);
+    floor.material.polygonOffset = true; floor.material.polygonOffsetFactor = -6; floor.material.polygonOffsetUnits = -24;
+    floor.rotation.x = -Math.PI / 2; floor.position.set(cx, 0.03, cz); floor.receiveShadow = true; this.group.add(floor);
     if (r.ceiling !== false) {
       const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), toon(r.ceiling || '#efe9da'));
       c.rotation.x = Math.PI / 2; c.position.set(cx, h, cz); c.userData.noOutline = true; this.group.add(c);
@@ -247,27 +253,19 @@ export class Scene {
     if (key === 'open' && e.object.userData.setOpen) e.object.userData.setOpen(value);
   }
 
-  kick(dyn, fromX, fromZ, power = 5) {
-    const o = dyn.obj.position;
-    const d = new THREE.Vector2(o.x - fromX, o.z - fromZ);
-    if (d.lengthSq() < 1e-4) d.set(0, 1);
-    d.normalize().multiplyScalar(power);
-    dyn.vel.copy(d);
-  }
+  kick(dyn, fromX, fromZ, power = 5) { kickBall(dyn, fromX, fromZ, power); }
 
-  update(dt) {
+  update(dt, ctx = {}) {
     this.time += dt;
     for (const a of this.animated) a.userData.animate(this.time, dt);
     if (this.sky) this.sky.rotation.y = this.time * 0.003;
     for (const d of this.dynamics) {
-      if (d.vel.lengthSq() < 1e-4) continue;
-      const o = d.obj.position;
-      const nx = o.x + d.vel.x * dt, nz = o.z + d.vel.y * dt;
-      const r = this.collision.resolve(nx, nz, 0.18);
-      if (r.hit) d.vel.multiplyScalar(-0.5);
-      o.x = r.x; o.z = r.z;
-      d.vel.multiplyScalar(Math.exp(-dt * 1.6));
-      d.obj.rotation.x += d.vel.length() * dt * 3;
+      const pl = ctx.player;
+      if (pl && d.type === 'ball') {
+        const p = d.obj.position;
+        if (Math.hypot(p.x - pl.position.x, p.z - pl.position.z) < 0.5 && pl.speed > 0.5 && d.h < 0.35) kickBall(d, pl.position.x, pl.position.z, Math.min(6, pl.speed * 1.3), 0.12);
+      }
+      if (d.vel.lengthSq() > 4e-4 || d.h > 0 || d.vy) stepBall(d, dt, this.collision, ctx.onBounce);
     }
   }
 

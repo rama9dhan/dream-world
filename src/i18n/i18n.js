@@ -47,6 +47,17 @@ function lookup(lang, key) {
   return node;
 }
 
+// Touch devices have A / B buttons instead of PlayStation glyphs: strings that
+// mention ✕ / ○ are rewritten on the fly so every hint matches the real pad.
+let glyphMap = null;
+export function setGlyphMap(m) { glyphMap = m; }
+export function glyphify(v) {
+  if (!glyphMap) return v;
+  if (typeof v === 'string') return v.replace(/[✕○△□]/g, (c) => (glyphMap[c] !== undefined ? glyphMap[c] : c));
+  if (Array.isArray(v)) return v.map(glyphify);
+  return v;
+}
+
 /** Raw value (string, array or object) for a key, falling back to English, then the key. */
 export function tr(key) {
   if (key == null) return '';
@@ -56,7 +67,7 @@ export function tr(key) {
     if (!missing.has(key)) { missing.add(key); console.warn('[i18n] missing key:', key); }
     return key;
   }
-  return v;
+  return glyphify(v);
 }
 
 /** String lookup with {var} interpolation. */

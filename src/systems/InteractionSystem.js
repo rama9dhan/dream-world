@@ -89,6 +89,7 @@ export class InteractionSystem {
 
   async interact(c, focusOn) {
     const g = this.game;
+    if (g.player.bike) { g.player.dismount(); g.audio.play('step'); return; }
     if (!c) return;
     if (c.kind === 'npc') {
       c.npc.talking = true;
@@ -132,6 +133,12 @@ export class InteractionSystem {
       case 'knock': g.audio.play('knock'); break;
       case 'pet': g.audio.play('meow'); break;
       case 'ring': g.audio.play('bell'); break;
+      case 'ride': {
+        g.player.mount(c.gen.object);
+        g.audio.play('bell');
+        g.ui.toast?.(t('gameplay.generic.rideHint'), 'hint');
+        return;
+      }
       case 'kick': {
         if (c.gen.dynamic && g.env.kick) g.env.kick(c.gen.dynamic, g.player.position.x, g.player.position.z, 7);
         g.audio.play('kick');

@@ -46,11 +46,13 @@ export class UlarNaga extends MiniGame {
     const pool = [...KIDS, ['dimas', SD_UNIFORM]].slice(0, n);
     // gate: two models facing each other across the path at u = 0
     const gp = this._pos(this.gateU);
+    // the two gate kids stand on either side of the path, facing each other, hands clasped overhead
+    this.gateX = 0.4;
     this.gateModels = (this.role === 'gate' ? [GATE[1]] : GATE).map(([id, uni], i) => {
       const side = i ? -1 : 1;
-      return this.spawnModel(id, uni, gp.x + 0.55, gp.z + side * 0.62, side > 0 ? Math.PI : 0);
+      return this.spawnModel(id, uni, gp.x + side * this.gateX, gp.z, side > 0 ? -Math.PI / 2 : Math.PI / 2);
     });
-    if (this.role === 'gate') { this.game.player.object.position.set(gp.x + 0.55, 0, gp.z - 0.62); this.game.player.object.rotation.y = 0; }
+    if (this.role === 'gate') { this.game.player.object.position.set(gp.x - this.gateX, 0, gp.z); this.game.player.object.rotation.y = Math.PI / 2; }
     this.snake = pool.map(([id, uni], i) => ({ m: this.spawnModel(id, uni), u: 0.5 - i * 0.07, id }));
     if (this.role === 'tail') this.snake.push({ player: true, u: 0.5 - pool.length * 0.07, lag: 0 });
     this.speed = 0;                // loop units / s (set from tempo)
@@ -194,12 +196,10 @@ export class UlarNaga extends MiniGame {
       const st = { speed: walking ? 1.3 : 0, pose: this.phase === 'drop' ? (s.player ? (this.won > this.lost ? 'cheer' : 'stand') : 'stand') : 'stand' };
       if (s.player) this.game.player.model.update(dt, st); else s.m.update(dt, st);
     }
-    // gate arms: up while singing, down at the drop
-    const down = this.dropped ? Math.min(1, this.dropT * 4) : 0;
-    for (const m of this.gateModels) {
-      m.update(dt, { pose: down > 0.5 ? 'stand' : 'cheer' });
-    }
-    if (this.role === 'gate') this.game.player.model.update(dt, { pose: down > 0.5 ? 'stand' : 'cheer' });
+    // gate arms: raised and clasped while singing, lowered at the drop
+    const down = this.dropped ? Math.min(1, this.dropT * 3.5) : 0;
+    for (const m of this.gateModels) m.update(dt, { pose: 'arch', poseAmt: down });
+    if (this.role === 'gate') this.game.player.model.update(dt, { pose: 'arch', poseAmt: down });
   }
 
   _camera(dt) {

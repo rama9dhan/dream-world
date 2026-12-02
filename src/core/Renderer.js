@@ -171,8 +171,9 @@ export class Renderer {
   }
 
   resize() {
-    const w = Math.max(1, window.innerWidth);
-    const h = Math.max(1, window.innerHeight);
+    const vv = window.visualViewport;
+    const w = Math.max(1, Math.round(Math.max(window.innerWidth, vv ? vv.width : 0) || window.innerWidth));
+    const h = Math.max(1, Math.round(Math.max(window.innerHeight, vv ? vv.height : 0) || window.innerHeight));
     const pw = Math.floor(w * this.pixelRatio);
     const ph = Math.floor(h * this.pixelRatio);
     this.renderer.setSize(pw, ph, false);

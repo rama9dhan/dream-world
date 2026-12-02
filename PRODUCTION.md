@@ -62,3 +62,15 @@ the finale choice records an ending. Nothing has been playtested on a real phone
 - Character art is still procedural blocky (GLB pipeline in ASSETS.md)
 - Audio is synthesised; no voice-over
 - Archive screen scrolls on small landscape phones
+
+## Revision batch 2 (Dec 2026)
+- Touch pad: only stick + **A** (interact) / **B** (jump) + SELECT/START. L1, right stick, △□ removed; hint strings auto-switch ✕/○ → B/A on touch.
+- Camera: one-finger/mouse drag orbits, pinch/wheel zooms, 🎥 button in every mini-game HUD (works over aim layers); `Game._applyMgOrbit` layers user orbit/zoom on top of every mini-game camera.
+- Gestures: Taplak = swipe up to throw (sideways = aim, length+speed = power); Kelereng = pull down + release slingshot. `input.gesture` / `gestureOwner` expose swipe data.
+- Ular Naga: gate kids stand either side of the path, hands clasped overhead (`arch` pose); snake walks under.
+- Ball: `world/BallPhysics.js` (gravity, bounce, friction, wall reflection, sub-steps, blob shadow).
+- Bicycle: interact → ride (A to dismount), wheels spin, pedal pose.
+- Fishing pond: lip, lily pads, bucket with fish, stool, net.
+- New hero (slim, black tousled hair, red tee, black jeans, red/white high-tops, red watch) + Avatar screen (main/pause menu): gender, skin, hair, top, outer, bottom, shoes, accessories; saved in localStorage.
+- Audio: generative per-episode BGM (`AudioManager.setMusic`) + Music slider.
+- Fixes: ground z-fighting (layered offsets), soles 7 cm under ground (all characters), veranda/bridge heights, robust resize (visualViewport/orientation/dvh).

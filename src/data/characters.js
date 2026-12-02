@@ -2,13 +2,16 @@
 // Each entry can later get `model: '/models/<id>.glb'` (see ASSETS.md).
 // `name` is a localisation key (common.json → characters.*).
 
+// Default hero: slim young man, tousled black hair, red tee, black slim jeans,
+// red/white high-top sneakers and a red watch. The avatar screen can change
+// all of it (see data/avatar.js, which rewrites this object in place).
 export const PLAYER_LOOK = {
-  height: 1, skin: '#e8b48f', hair: '#6a3d24', hairStyle: 'shaggy',
-  top: { type: 'tee', color: '#8fd0c9', graphic: 'cassette' },
-  outer: { type: 'jacket', color: '#2f4c75', rolled: true, pocket: true, pins: true },
-  bottom: { type: 'cargo', color: '#6f7a3a' },
-  socks: '#e9b9bd', shoes: '#262626', sole: '#eadfc7',
-  acc: { backpack: '#7a4a2c', backpackFlap: '#6a3e23', bracelet: true, keychain: true, laces: '#d9c8a8', lanyard: true },
+  height: 1.04, build: 'slim', skin: '#e8b48f', hair: '#17171b', hairStyle: 'shaggy', brows: '#17171b',
+  top: { type: 'tee', color: '#d23a34' },
+  outer: null,
+  bottom: { type: 'pants', color: '#1d1d22' },
+  socks: null, shoes: '#c8302f', sole: '#f4f1e8',
+  acc: { highTop: true, watch: '#d23a34', laces: '#f4f1e8' },
 };
 
 export const CHARACTERS = {

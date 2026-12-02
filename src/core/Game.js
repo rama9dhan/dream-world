@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Renderer } from './Renderer.js';
+import { applyAvatar, loadAvatar } from '../data/avatar.js';
 import { InputManager } from '../input/InputManager.js';
 import { CameraController } from '../camera/CameraController.js';
 import { PlayerController } from '../player/PlayerController.js';
@@ -56,12 +57,19 @@ export class Game {
     this.fps = 0;
     this.maxDt = 1 / 20; // tests raise this so slow software rendering still runs in real time
 
+    applyAvatar(loadAvatar());
     this.player = new PlayerController(null, this.audio);
     this.scene.add(this.player.object);
     this.interaction = new InteractionSystem(this);
     this.episodeMgr = new EpisodeManager(this);
 
-    window.addEventListener('resize', () => this._resize());
+    // Robust resize: iOS URL-bar collapse, rotation, split-screen, desktop window drags.
+    let rz = 0; const kick = () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { this._resize(); setTimeout(() => this._resize(), 250); }); };
+    window.addEventListener('resize', kick);
+    window.addEventListener('orientationchange', () => setTimeout(kick, 120));
+    window.visualViewport?.addEventListener('resize', kick);
+    window.addEventListener('pageshow', kick);
+    document.addEventListener('fullscreenchange', kick);
     this.settings.onChange((k) => { if (k === 'touchControls') this._applyTouchVisibility(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.mode === 'play') this.save(); });
     onLangChange(() => this._onLanguageChanged());
@@ -101,6 +109,7 @@ export class Game {
     this.cameraCtl.camera.far = this.env.outdoor ? 120 : 80;
     this.cameraCtl.camera.updateProjectionMatrix();
     this.audio.setAmbience(def.ambience || 'office');
+    this.audio.setMusic(this.mode === 'menu' ? 'menu' : (episode.id || 'menu'));
     this._makeShimmers();
     return true;
   }
@@ -202,10 +211,15 @@ export class Game {
       cam.position.set(mc.center[0] + Math.sin(tt) * mc.radius, mc.center[1] + Math.sin(tt * 2) * 0.2, mc.center[2] + Math.cos(tt) * mc.radius * 0.25);
       cam.lookAt(...mc.look);
     } else if (this.minigame) {
+      this.input.gestureOwner = !!this.minigame.gestures;
+      const cam0 = this.cameraCtl.camera;
+      if (this._mgBase && this.minigame.ownsCamera) { cam0.position.copy(this._mgBase.p); cam0.quaternion.copy(this._mgBase.q); }
       this.minigame.update(dt, this.input);
       if (!this.minigame?.ownsCamera) this.cameraCtl.update(dt, this.input, this.player, { allowLook: !modal });
+      else this._applyMgOrbit(dt, modal);
       this.state.playTime += dt;
     } else if (this.freeCam) {
+      this.input.gestureOwner = false;
       this._updateFreeCam(dt);
     } else {
       const busy = modal || this.episodeMgr.busy || !inPlay;
@@ -219,7 +233,7 @@ export class Game {
     }
 
     for (const n of this.npcs) n.update(dt, this.player);
-    this.env.update(dt, { clockFrozen: this.state.test(this.episode.world?.clockFrozen || ['__never']), player: this.player });
+    this.env.update(dt, { clockFrozen: this.state.test(this.episode.world?.clockFrozen || ['__never']), player: this.player, onBounce: (v) => this.audio.play('kick', v) });
 
     // Focus Mode visuals
     this.focusAmt += ((this.focusOn ? 1 : 0) - this.focusAmt) * Math.min(1, dt * 4);
@@ -477,7 +491,7 @@ export class Game {
     if (this.focusOn) this.toggleFocus(false);
     for (;;) {
       const inst = new def.cls(this, def, opts);
-      this.minigame = inst;
+      this.minigame = inst; this.mgOrbit = { yaw: 0, pitch: 0, zoom: 0 }; this._mgBase = null;
       this._applyTouchVisibility();
       this.dev?.refresh();
       let result;
@@ -539,6 +553,36 @@ export class Game {
     if (!def) return false;
     if (this.devEnabled) return true;
     return this.progress.isLevelUnlocked(def.host.episode, def.host.level) || !!this.progress.data.minigames?.[id];
+  }
+
+  /** User orbit / zoom layered on top of whatever camera pose a mini-game set this frame. */
+  _applyMgOrbit(dt, modal) {
+    const cam = this.cameraCtl.camera, o = this.mgOrbit || (this.mgOrbit = { yaw: 0, pitch: 0, zoom: 0 });
+    const inp = this.input;
+    if (!modal) {
+      o.yaw -= inp.look.x + (this._camDrag?.dx || 0);
+      o.pitch = THREE.MathUtils.clamp(o.pitch + inp.look.y + (this._camDrag?.dy || 0), -0.7, 0.9);
+      o.zoom = THREE.MathUtils.clamp(o.zoom + inp.zoomDelta * 2.2, -0.6, 1.4);
+      if (this._camDrag) this._camDrag.dx = this._camDrag.dy = 0;
+    }
+    this._mgBase = this._mgBase || { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+    this._mgBase.p.copy(cam.position); this._mgBase.q.copy(cam.quaternion);
+    if (!o.yaw && !o.pitch && !o.zoom) return;
+    cam.updateMatrixWorld();
+    const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd);
+    // pivot: where the view ray meets the play-surface (y≈0.5), else 4m ahead
+    let len = 4;
+    if (fwd.y < -0.05) len = THREE.MathUtils.clamp((cam.position.y - 0.5) / -fwd.y, 1.2, 9);
+    const pivot = cam.position.clone().addScaledVector(fwd, len);
+    const off = cam.position.clone().sub(pivot);
+    off.multiplyScalar(Math.exp(-o.zoom));
+    const sph = new THREE.Spherical().setFromVector3(off);
+    sph.theta -= o.yaw;
+    sph.phi = THREE.MathUtils.clamp(sph.phi - o.pitch, 0.25, Math.PI / 2 + 0.25);
+    off.setFromSpherical(sph);
+    cam.position.copy(pivot).add(off);
+    cam.position.y = Math.max(0.2, cam.position.y);
+    cam.lookAt(pivot);
   }
 
   restartMinigame() { this.minigame?.restart?.(); }
@@ -661,6 +705,7 @@ export class Game {
         if (pick.resume && run) return this.loadLevel(pick.episode, run.level, { save: run });
         return this.loadLevel(pick.episode, pick.level, { fresh: true });
       }
+      if (a === 'avatar') await this.ui.avatarScreen();
       if (a === 'settings') await this.ui.settings(this.settings);
       if (a === 'language') await this.ui.languagePicker();
       if (a === 'archive') await this.ui.archive();
@@ -679,6 +724,7 @@ export class Game {
       if (a === 'resume' || a == null) break;
       if (a === 'inventory') await this.ui.inventory(this.state, this.episode);
       if (a === 'archive') await this.ui.archive();
+      if (a === 'avatar') await this.ui.avatarScreen();
       if (a === 'settings') await this.ui.settings(this.settings);
       if (a === 'language') await this.ui.languagePicker();
       if (a === 'controls') await this.ui.controls();

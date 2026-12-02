@@ -1,6 +1,7 @@
 {
   "gameplay": {
     "generic": {
+      "rideHint": "Naik sepeda! Tombol A buat turun.",
       "seatTaken": "Udah ada yang duduk di situ.",
       "feelsOff": "…ada yang aneh sama ini.",
       "chair": {

@@ -3,6 +3,8 @@ import { MEMORY_ART } from './memoryArt.js';
 import { MEMORIES, ACHIEVEMENTS, getMemory } from '../data/memories.js';
 import { ICONS } from './icons.js';
 import { thumb } from './thumbs.js';
+import { AvatarPreview } from './AvatarPreview.js';
+import { AVATAR_OPTIONS, DEFAULT_AVATAR, loadAvatar, saveAvatar, buildLook, applyAvatar } from '../data/avatar.js';
 import { t, tr, has, getLang, setLang, LANGUAGES } from '../i18n/i18n.js';
 import { EPISODES } from '../data/registry.js';
 import { MINIGAMES, defaultOptions } from '../minigames/registry.js';
@@ -490,6 +492,7 @@ export class UI {
         <button class="mbtn" data-nav data-a="episodes">${esc(t('menu.selectEpisode'))}</button>
         <button class="mbtn" data-nav data-a="freeplay">${esc(t('menu.freePlay'))}</button>
         <button class="mbtn" data-nav data-a="archive">${esc(t('memories.title'))}</button>
+        <button class="mbtn" data-nav data-a="avatar">${esc(t('avatar.title'))}</button>
         <button class="mbtn" data-nav data-a="settings">${esc(t('menu.settings'))}</button>
         <button class="mbtn" data-nav data-a="language">${esc(t('menu.language'))} <small class="inline">${esc(LANGUAGES.find((l) => l.id === getLang())?.label || '')}</small></button>
         ${g.devEnabled ? `<button class="mbtn dev" data-nav data-a="dev">${esc(t('dev.openPanel'))}</button>` : ''}
@@ -616,12 +619,63 @@ export class UI {
     });
   }
 
+  /** Character customisation. Resolves true when the look was saved. */
+  avatarScreen() {
+    const g = this.game;
+    let a = loadAvatar();
+    const O = AVATAR_OPTIONS;
+    const prev = new AvatarPreview();
+    const sw = (key, list) => `<div class="av-sw">${list.map((c) => `<button data-nav class="av-c ${a[key] === c ? 'sel' : ''}" data-k="${key}" data-v="${c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}</div>`;
+    const ch = (key, list, label) => `<div class="av-ch">${list.map((v) => `<button data-nav class="av-o ${String(a[key]) === String(v) ? 'sel' : ''}" data-k="${key}" data-v="${v}">${esc(label(v))}</button>`).join('')}</div>`;
+    const tg = (key) => `<button data-nav class="av-o ${a[key] ? 'sel' : ''}" data-tg="${key}">${esc(t(`avatar.${key}`))}</button>`;
+    const html = () => {
+      const f = a.gender === 'f';
+      const hs = O.hairStyle[f ? 'f' : 'm'], bt = O.bottomType[f ? 'f' : 'm'];
+      return `<div class="panel wide av-panel"><div class="panel-h">${esc(t('avatar.title'))}</div>
+        <div class="av-body">
+          <div class="av-prev"></div>
+          <div class="av-opts">
+            <div class="av-row"><b>${esc(t('avatar.gender'))}</b>${ch('gender', O.gender, (v) => t(`avatar.g_${v}`))}</div>
+            <div class="av-row"><b>${esc(t('avatar.skin'))}</b>${sw('skin', O.skin)}</div>
+            <div class="av-row"><b>${esc(t('avatar.hairStyle'))}</b>${ch('hairStyle', hs, (v) => t(`avatar.h_${v}`))}</div>
+            <div class="av-row"><b>${esc(t('avatar.hair'))}</b>${sw('hair', O.hair)}</div>
+            <div class="av-row"><b>${esc(t('avatar.topType'))}</b>${ch('topType', O.topType, (v) => t(`avatar.t_${v}`))}${sw('top', O.top)}</div>
+            <div class="av-row"><b>${esc(t('avatar.outer'))}</b>${ch('outer', O.outer, (v) => t(`avatar.o_${v}`))}${a.outer !== 'none' ? sw('outerColor', O.outerColor) : ''}</div>
+            <div class="av-row"><b>${esc(t('avatar.bottom'))}</b>${ch('bottomType', bt, (v) => t(`avatar.b_${v}`))}${sw('bottom', O.bottom)}</div>
+            <div class="av-row"><b>${esc(t('avatar.shoes'))}</b>${sw('shoes', O.shoes)}${tg('highTop')}</div>
+            <div class="av-row"><b>${esc(t('avatar.extras'))}</b><div class="av-ch">${tg('watch')}${tg('glasses')}${tg('cap')}${tg('backpack')}</div></div>
+          </div>
+        </div>
+        <div class="av-foot"><button class="btn" data-nav data-a="reset">${esc(t('avatar.reset'))}</button><button class="btn" data-nav data-a="done">${esc(t('avatar.done'))}</button></div></div>`;
+    };
+    const update = () => { prev.setLook(buildLook(a)); };
+    return this._menu('sub-menu', html, (el, finish, m) => {
+      el.querySelector('.av-prev').appendChild(prev.canvas);
+      if (!prev.model) update();
+      m.onBack = () => { saveAvatar(a); applyAvatar(a); g.player.refreshLook(); prev.dispose(); finish(true); };
+      const redo = () => { update(); m.rerender(); };
+      el.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.k; let v = b.dataset.v;
+        a[k] = v;
+        if (k === 'gender') { // swap to a sensible default set for the new gender
+          const f = v === 'f';
+          a.hairStyle = f ? 'ponytail' : 'shaggy'; a.bottomType = 'pants'; a.build = undefined;
+        }
+        redo();
+      }));
+      el.querySelectorAll('[data-tg]').forEach((b) => b.addEventListener('click', () => { a[b.dataset.tg] = !a[b.dataset.tg]; redo(); }));
+      el.querySelector('[data-a="reset"]').addEventListener('click', () => { a = { ...DEFAULT_AVATAR }; redo(); });
+      el.querySelector('[data-a="done"]').addEventListener('click', () => m.onBack());
+    });
+  }
+
   pauseMenu() {
     this.dot.classList.add('hidden');
     const html = () => `<div class="panel"><div class="panel-h">${esc(t('pause.title'))}</div>
       <button class="mbtn" data-nav data-a="resume">${esc(t('pause.resume'))}</button>
       <button class="mbtn" data-nav data-a="inventory">${esc(t('pause.caseFile'))}</button>
       <button class="mbtn" data-nav data-a="archive">${esc(t('memories.title'))}</button>
+      <button class="mbtn" data-nav data-a="avatar">${esc(t('avatar.title'))}</button>
       <button class="mbtn" data-nav data-a="settings">${esc(t('menu.settings'))}</button>
       <button class="mbtn" data-nav data-a="language">${esc(t('menu.language'))}</button>
       <button class="mbtn" data-nav data-a="controls">${esc(t('pause.controls'))}</button>
@@ -652,7 +706,7 @@ export class UI {
       const v = settings.values;
       const slider = (k, min, max, step) => `<label class="set-row"><span>${esc(t(`settings.${k}`))}</span><input data-nav type="range" min="${min}" max="${max}" step="${step}" value="${v[k]}" data-k="${k}"></label>`;
       return `<div class="panel"><div class="panel-h">${esc(t('menu.settings'))}</div>
-      ${slider('master', 0, 1, 0.05)}${slider('ambience', 0, 1, 0.05)}${slider('sfx', 0, 1, 0.05)}${slider('sensitivity', 0.3, 2.5, 0.1)}
+      ${slider('master', 0, 1, 0.05)}${slider('ambience', 0, 1, 0.05)}${slider('music', 0, 1, 0.05)}${slider('sfx', 0, 1, 0.05)}${slider('sensitivity', 0.3, 2.5, 0.1)}
       <button class="set-row set-tog" data-nav data-t="invertY"><span>${esc(t('settings.invertY'))}</span><b>${esc(v.invertY ? t('common.on') : t('common.off'))}</b></button>
       <button class="set-row set-tog" data-nav data-t="touchControls"><span>${esc(t('settings.touchControls'))}</span><b>${esc(t(`settings.touch_${v.touchControls}`))}</b></button>
       ${document.fullscreenEnabled ? `<button class="set-row set-tog" data-nav data-fs><span>${esc(t('settings.fullscreen'))}</span><b>${esc(document.fullscreenElement ? t('common.on') : t('common.off'))}</b></button>` : ''}
@@ -826,7 +880,13 @@ export class UI {
     el.className = `mg-hud mg-${id}`;
     el.innerHTML = `<div class="mg-top"></div><div class="mg-msg"></div><div class="mg-board-area"></div>
       <div class="mg-bottom"><div class="mg-prompt"></div><div class="mg-meter"></div><div class="mg-btns"></div></div>
-      <button class="mg-pause" aria-label="${esc(t('hud.menu'))}">${ICONS.menu}</button>`;
+      <button class="mg-pause" aria-label="${esc(t('hud.menu'))}">${ICONS.menu}</button>
+      <button class="mg-cam" aria-label="Kamera" title="Geser untuk putar kamera · scroll/cubit untuk zoom"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>`;
+    const cb = el.querySelector('.mg-cam'); let drag = null;
+    cb.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); cb.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY }; this.game._camDrag = this.game._camDrag || { dx: 0, dy: 0 }; cb.classList.add('on'); });
+    cb.addEventListener('pointermove', (e) => { if (!drag) return; const d = this.game._camDrag; d.dx += (e.clientX - drag.x) * 0.0075; d.dy += (e.clientY - drag.y) * 0.006; drag.x = e.clientX; drag.y = e.clientY; });
+    for (const ev of ['pointerup', 'pointercancel']) cb.addEventListener(ev, () => { drag = null; cb.classList.remove('on'); });
+    el.addEventListener('wheel', (e) => { this.game.input._zoomAcc += -Math.sign(e.deltaY) * 0.09; }, { passive: true });
     el.querySelector('.mg-pause').addEventListener('click', (e) => { e.stopPropagation(); this.game.minigame?.pause(); });
     this.mgLayer.appendChild(el);
     return el;

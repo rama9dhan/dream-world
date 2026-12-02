@@ -57,12 +57,14 @@ export class Environment {
     this.group.add(floor);
     const inset = this.layout.floorInset;
     if (inset) {
-      const lino = new THREE.Mesh(new THREE.PlaneGeometry(inset.w, inset.d), toon('#d9d4c2'));
-      lino.rotation.x = -Math.PI / 2; lino.position.set(inset.x, 0.004, inset.z); lino.receiveShadow = true;
+      const lino = new THREE.Mesh(new THREE.PlaneGeometry(inset.w, inset.d), toon('#d9d4c2', { unique: true }));
+      lino.rotation.x = -Math.PI / 2; lino.material.polygonOffset = true; lino.material.polygonOffsetFactor = -2; lino.material.polygonOffsetUnits = -8;
+      lino.position.set(inset.x, 0.02, inset.z); lino.receiveShadow = true;
       this.group.add(lino);
       for (let i = 0; i < 7; i++) {
-        const line = new THREE.Mesh(new THREE.PlaneGeometry(inset.w, 0.015), flat('#b9b3a0'));
-        line.rotation.x = -Math.PI / 2; line.position.set(inset.x, 0.006, inset.z - inset.d / 2 + i * 1.1); this.group.add(line);
+        const line = new THREE.Mesh(new THREE.PlaneGeometry(inset.w, 0.015), flat('#b9b3a0', { unique: true }));
+        line.rotation.x = -Math.PI / 2; line.material.polygonOffset = true; line.material.polygonOffsetFactor = -3; line.material.polygonOffsetUnits = -12;
+        line.position.set(inset.x, 0.03, inset.z - inset.d / 2 + i * 1.1); this.group.add(line);
       }
     }
 

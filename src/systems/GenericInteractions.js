@@ -11,6 +11,7 @@
 //   pet    – meow + a line
 //   kick   – push a physics prop (ball) + a line
 //   ring   – a bell + a line
+//   ride   – mount the bicycle and ride it (A again to get off)
 
 export const GENERIC = {
   // office / archive
@@ -38,7 +39,7 @@ export const GENERIC = {
   mural: { action: 'note', prompt: 'look', radius: 3.0, anchorY: 0 },
   palm: { action: 'note', prompt: 'look', radius: 1.8 },
   potPlant: { action: 'note', prompt: 'look', radius: 1.3, anchorY: 0.7 },
-  bicycle: { action: 'note', prompt: 'look', radius: 1.6, anchorY: 0.8 },
+  bicycle: { action: 'ride', prompt: 'ride', radius: 1.6, anchorY: 0.8 },
   sandals: { action: 'note', prompt: 'look', radius: 1.2, anchorY: 0.3 },
   cat: { action: 'pet', prompt: 'pet', radius: 1.4, anchorY: 0.6 },
   ball: { action: 'kick', prompt: 'kick', radius: 1.2, anchorY: 0.5 },

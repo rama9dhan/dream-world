@@ -25,6 +25,7 @@ const POWER_MIN = 0.15, POWER_SPAN = 4.55, AIM_SPAN = 1.25;
 
 export class TaplakGunung extends MiniGame {
   setup() {
+    this.gestures = true; // swipe-to-throw owns one-finger drags
     const g = this.game;
     const env = g.env;
     if (!env.court) { g.ui.toast(t('common.errors.minigameWorld'), 'hint'); setTimeout(() => this.finish('quit'), 50); return; }
@@ -313,7 +314,26 @@ export class TaplakGunung extends MiniGame {
     const input = this.game.input;
     if (this.autoplay) this._auto();
     if (this.phase === 'aim') {
-      if (!this.autoplay) { this.aimT += dt * D.aim; this.aimX = Math.sin(this.aimT * 2.2); }
+      const gs = input.gesture;
+      if (!this.autoplay && gs.down && gs.moved) {
+        // finger on screen: aim follows the drag, power follows its length
+        this.aimX = clamp(gs.dx / (innerWidth * 0.28), -1, 1); this.pow = clamp(-gs.dy / (innerHeight * 0.5), 0, 1);
+        this._dragging = true; this._renderHud(false);
+      } else if (!this.autoplay) {
+        if (this._dragging && gs.release && gs.release.moved && gs.release.dist > 60 && gs.release.y < gs.release.sy - 30) {
+          // flick released: direction from sideways travel, power from length + speed
+          const rel = gs.release;
+          const ax = clamp((rel.x - rel.sx) / (innerWidth * 0.28), -1, 1);
+          const pw = clamp(0.55 * (rel.sy - rel.y) / (innerHeight * 0.5) + 0.45 * Math.abs(rel.vy) / 2400, 0, 1);
+          this._dragging = false; this.pow = pw; this.aimX = ax;
+          this.lockV = -ax * this.court.cell * AIM_SPAN;
+          this.phase = 'flight'; this._renderHud(true);
+          this._throw(POWER_MIN + pw * POWER_SPAN, this.lockV);
+          return;
+        }
+        this._dragging = false;
+        this.aimT += dt * D.aim; this.aimX = Math.sin(this.aimT * 2.2);
+      }
       // bar left = the player's left (+v)
       if (this._press()) { this.lockV = -this.aimX * this.court.cell * AIM_SPAN; this.phase = 'power'; this.powT = 0; this.game.audio.play('tick'); this._renderHud(true); }
     } else if (this.phase === 'power') {

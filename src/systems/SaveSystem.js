@@ -155,6 +155,7 @@ export class ProgressStore {
 const DEFAULT_SETTINGS = {
   master: 0.8,
   ambience: 0.6,
+  music: 0.5,
   sfx: 0.8,
   sensitivity: 1,
   invertY: false,

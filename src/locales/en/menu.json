@@ -62,14 +62,15 @@
     ],
     "touchLines": [
       "Left stick moves (push fully to run)",
-      "Right stick or drag the view to look",
-      "Same face buttons as the gamepad",
+      "Drag the view to orbit, pinch/scroll to zoom",
+      "A = interact / continue · B = jump · SELECT = case file",
       "Hide the controller with the pad icon"
     ]
   },
   "settings": {
     "master": "Master volume",
     "ambience": "Ambience",
+    "music": "Music",
     "sfx": "Effects",
     "sensitivity": "Camera sensitivity",
     "invertY": "Invert camera Y",
@@ -163,5 +164,44 @@
       "resetEpisode": "Episode reset.",
       "resetAll": "All test progress reset."
     }
+  },
+  "avatar": {
+    "title": "Customize Character",
+    "gender": "Gender",
+    "g_m": "Male",
+    "g_f": "Female",
+    "skin": "Skin",
+    "hairStyle": "Hairstyle",
+    "hair": "Hair color",
+    "topType": "Top",
+    "t_tee": "Tee",
+    "t_shirt": "Shirt",
+    "outer": "Outerwear",
+    "o_none": "None",
+    "o_jacket": "Jacket",
+    "o_cardigan": "Cardigan",
+    "bottom": "Bottom",
+    "b_pants": "Pants",
+    "b_shorts": "Shorts",
+    "b_skirt": "Skirt",
+    "shoes": "Shoes",
+    "highTop": "High-top",
+    "extras": "Extras",
+    "watch": "Watch",
+    "glasses": "Glasses",
+    "cap": "Cap",
+    "backpack": "Backpack",
+    "reset": "Reset",
+    "done": "Done",
+    "h_shaggy": "Tousled",
+    "h_quiff": "Quiff",
+    "h_spiky": "Spiky",
+    "h_neat": "Neat",
+    "h_bald": "Bald",
+    "h_ponytail": "Ponytail",
+    "h_long": "Long",
+    "h_bob": "Bob",
+    "h_bun": "Bun",
+    "h_pigtails": "Pigtails"
   }
 }

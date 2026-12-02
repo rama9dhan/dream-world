@@ -24,8 +24,15 @@ export class AudioManager {
     this.master.connect(c.destination);
     this.ambBus = c.createGain(); this.ambBus.connect(this.master);
     this.sfxBus = c.createGain(); this.sfxBus.connect(this.master);
+    // music bus: soft low-pass + a simple feedback delay for a roomy, relaxed sound
+    this.musBus = c.createGain(); this.musBus.connect(this.master);
+    const mlp = c.createBiquadFilter(); mlp.type = 'lowpass'; mlp.frequency.value = 3200;
+    const dl = c.createDelay(1.5); dl.delayTime.value = 0.42; const fb = c.createGain(); fb.gain.value = 0.38; const wet = c.createGain(); wet.gain.value = 0.35;
+    this.musIn = c.createGain(); this.musIn.connect(mlp); mlp.connect(this.musBus);
+    mlp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(this.musBus);
     this._applyVolumes();
     this._ambience();
+    if (this.musicKind) setTimeout(() => this.setMusic(this.musicKind), 30);
   }
 
   _applyVolumes() {
@@ -35,6 +42,7 @@ export class AudioManager {
     this.master.gain.setTargetAtTime(s.get('master'), t, 0.05);
     this.ambBus.gain.setTargetAtTime(s.get('ambience') * 0.9, t, 0.05);
     this.sfxBus.gain.setTargetAtTime(s.get('sfx'), t, 0.05);
+    this.musBus.gain.setTargetAtTime((s.get('music') ?? 0.5) * 0.9, t, 0.05);
   }
 
   _noiseBuffer(seconds = 2) {
@@ -57,6 +65,60 @@ export class AudioManager {
     this.roomGain.gain.setTargetAtTime(outdoor ? 0.03 : kind === 'dream' ? 0.02 : 0.08, t, 0.8);
     this.nightGain.gain.setTargetAtTime(['kampung', 'school', 'festival', 'house', 'dream'].includes(kind) ? 0.5 : 0, t, 1.2);
     if (this.pad) this.pad.gain.setTargetAtTime(kind === 'dream' ? 1.2 : kind === 'festival' ? 0.15 : 0.5, t, 2);
+  }
+
+  /**
+   * Relaxed generative background music, a different mood per episode.
+   * kind: ep01..ep06 | menu | null (silence). Notes are scheduled a few
+   * seconds ahead so it never glitches when the tab is busy.
+   */
+  setMusic(kind) {
+    this.musicKind = kind;
+    if (!this.ctx) return;
+    clearInterval(this._musT);
+    if (!kind) return;
+    const SCORES = {
+      // office: slow, dusty minor-pentatonic piano
+      ep01: { bpm: 54, root: 220, scale: [0, 3, 5, 7, 10], oct: [0, 1], type: 'triangle', vol: 0.05, dens: 0.42, chords: [[0, 7, 15], [-4, 3, 10], [-2, 5, 12]], pad: 0.014 },
+      // kampung at dusk: slendro-style bell tones
+      ep02: { bpm: 66, root: 261.6, scale: [0, 2.4, 5.2, 7.2, 9.6], oct: [0, 1], type: 'sine', vol: 0.055, dens: 0.5, chords: [[0, 7.2], [2.4, 9.6], [0, 5.2]], pad: 0.01, bell: true },
+      // school: bouncy major pentatonic marimba
+      ep03: { bpm: 96, root: 293.7, scale: [0, 2, 4, 7, 9], oct: [0, 1], type: 'triangle', vol: 0.055, dens: 0.62, chords: [[0, 4, 7], [-3, 4, 9], [-5, 2, 7]], pad: 0.008, pluck: true },
+      // family house: music-box lullaby
+      ep04: { bpm: 60, root: 329.6, scale: [0, 2, 3, 7, 8], oct: [0, 1, 2], type: 'sine', vol: 0.045, dens: 0.38, chords: [[0, 7, 12], [-4, 3, 8], [-7, 0, 7]], pad: 0.012, bell: true },
+      // pasar malam: warm, lively festival arps
+      ep05: { bpm: 104, root: 246.9, scale: [0, 2, 4, 7, 9], oct: [0, 1], type: 'square', vol: 0.02, dens: 0.72, chords: [[0, 4, 7], [5, 9, 12], [-5, 2, 7]], pad: 0.01, pluck: true },
+      // dream / finale: floating lydian pads
+      ep06: { bpm: 48, root: 196, scale: [0, 2, 4, 6, 7, 11], oct: [0, 1, 2], type: 'sine', vol: 0.05, dens: 0.3, chords: [[0, 7, 11], [2, 9, 14], [-5, 4, 11]], pad: 0.02 },
+      menu: { bpm: 58, root: 261.6, scale: [0, 2, 4, 7, 9], oct: [0, 1], type: 'sine', vol: 0.045, dens: 0.4, chords: [[0, 4, 7], [-3, 4, 9]], pad: 0.012, bell: true },
+    };
+    const S = SCORES[kind] || SCORES.menu;
+    const c = this.ctx; const spb = 60 / S.bpm; let next = c.currentTime + 0.3; let beat = 0; let chordI = 0;
+    const hz = (semi) => S.root * Math.pow(2, semi / 12);
+    const note = (f, t0, dur, vol, type = S.type) => {
+      const o = c.createOscillator(); o.type = type; o.frequency.value = f;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + (S.pluck ? 0.008 : 0.04));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g).connect(this.musIn); o.start(t0); o.stop(t0 + dur + 0.05);
+      if (S.bell) { const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.76; const g2 = c.createGain(); g2.gain.setValueAtTime(0.0001, t0); g2.gain.linearRampToValueAtTime(vol * 0.25, t0 + 0.005); g2.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.4); o2.connect(g2).connect(this.musIn); o2.start(t0); o2.stop(t0 + dur * 0.5); }
+    };
+    const tick = () => {
+      if (!this.ctx || this.musicKind !== kind) return;
+      while (next < c.currentTime + 2.5) {
+        if (beat % 4 === 0) { // a new chord: soft swell pad
+          const ch = S.chords[chordI++ % S.chords.length];
+          ch.forEach((st) => note(hz(st - 12), next, spb * 4.2, S.pad * 1.6, 'sine'));
+        }
+        if (Math.random() < S.dens) {
+          const st = S.scale[Math.floor(Math.random() * S.scale.length)] + 12 * S.oct[Math.floor(Math.random() * S.oct.length)];
+          const dur = (S.pluck ? 0.5 : 1.6) + Math.random() * spb;
+          note(hz(st), next + (Math.random() < 0.3 ? spb * 0.5 : 0), dur, S.vol * (0.6 + Math.random() * 0.5));
+        }
+        next += spb; beat++;
+      }
+    };
+    tick(); this._musT = setInterval(tick, 500);
   }
 
   /** Short recognisable sound motifs (Episode 04 sound puzzle, ambience beds). */

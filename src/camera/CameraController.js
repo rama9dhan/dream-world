@@ -8,7 +8,7 @@ import * as THREE from 'three';
 
 export class CameraController {
   constructor(aspect) {
-    this.camera = new THREE.PerspectiveCamera(66, aspect, 0.1, 80);
+    this.camera = new THREE.PerspectiveCamera(66, aspect, 0.25, 80);
     this.yaw = Math.PI;      // camera sits behind the player
     this.pitch = 0.32;       // radians, looking slightly down
     this.distance = 3.6;

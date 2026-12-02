@@ -116,7 +116,7 @@ export class PropKit {
     gableRoof(g, w, d + 2.2, h, 1.8, roofM, plank, 0.3);
     g.children.slice(-4).forEach((m) => { m.position.z -= d / 2 - 1.1; });
     // veranda posts + floor
-    g.add(box(w, 0.18, 2.0, toon('#c9bfa8'), 0, 0.09, 1.0));
+    g.add(box(w, 0.07, 2.0, toon('#c9bfa8'), 0, 0.035, 1.0));
     for (let x = -w / 2 + 0.3; x <= w / 2 - 0.2; x += (w - 0.6) / Math.max(1, Math.round(w / 2.4))) g.add(box(0.14, h, 0.14, trim, x, h / 2, 1.9));
     const doors = o.doors || [0];
     for (const x of doors) {
@@ -522,6 +522,26 @@ export class PropKit {
       const tail = box(0.1, 0.12, 0.02, col, -0.2, 0, 0); f.add(tail);
       f.position.y = 0.48; g.add(f); fish.push({ f, a: r2() * 6.28, rr: 0.4 + r2() * (r - 0.7), sp: 0.3 + r2() * 0.4 });
     }
+    // pool lip, lily pads, bucket of catches, stool, net, stacked cups — so it reads as a stall, not a water disc
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(r + 0.18, 0.07, 6, 32), toon('#f6f1e4')); lip.rotation.x = Math.PI / 2; lip.position.y = 0.5; lip.castShadow = true; g.add(lip);
+    for (let i = 0; i < 5; i++) { const a = i * 1.26 + 0.4; const pad = cyl(0.16, 0.16, 0.012, toon('#4f9a5c'), Math.cos(a) * (r * 0.62), 0.484, Math.sin(a) * (r * 0.62), 10); pad.castShadow = false; g.add(pad); }
+    const bx = r * 0.8, bz = r + 0.55;
+    const bucket = new THREE.Group(); bucket.position.set(bx, 0, bz);
+    const bucketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.42, 14, 1, true), toon('#d8453c', { side: THREE.DoubleSide })); bucketBody.position.y = 0.21; bucketBody.castShadow = true; bucket.add(bucketBody);
+    bucket.add(cyl(0.2, 0.2, 0.02, toon('#a8332c'), 0, 0.01, 0, 14));
+    const wat = cyl(0.25, 0.25, 0.02, toon('#7ec8e3'), 0, 0.3, 0, 14); wat.castShadow = false; bucket.add(wat);
+    const rimB = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.018, 5, 18), toon('#f6f1e4')); rimB.rotation.x = Math.PI / 2; rimB.position.y = 0.42; bucket.add(rimB);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.014, 5, 14, Math.PI), toon('#cfcac0')); handle.position.y = 0.42; handle.rotation.z = 0; bucket.add(handle);
+    for (let i = 0; i < 2; i++) { const bf = sph(0.09, toon(i ? '#ff8f3a' : '#f2c33d'), (i ? 0.07 : -0.08), 0.31, (i ? -0.05 : 0.05), 8, 6); bf.scale.set(1.5, 0.5, 0.8); bf.rotation.y = i ? 0.6 : -0.4; bucket.add(bf); }
+    g.add(bucket);
+    const stool = new THREE.Group(); stool.position.set(-r * 0.85, 0, r + 0.55);
+    stool.add(cyl(0.2, 0.2, 0.05, toon('#8a5a3a'), 0, 0.42, 0, 10));
+    for (const [sx, sz] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) stool.add(cyl(0.02, 0.02, 0.42, toon('#6d4428'), sx, 0.21, sz, 5));
+    g.add(stool);
+    const net = new THREE.Group(); net.position.set(-r * 0.85 - 0.45, 0, r + 0.2); net.rotation.z = -0.35;
+    net.add(cyl(0.012, 0.012, 1.1, toon('#8a5a3a'), 0, 0.55, 0, 5));
+    const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.01, 4, 12), toon('#cfcac0')); hoop.position.y = 1.12; hoop.rotation.x = Math.PI / 2; net.add(hoop);
+    g.add(net);
     g.userData.fish = fish; g.userData.water = water;
     g.userData.animate = (t) => { for (const q of fish) { const a = q.a + t * q.sp; q.f.position.x = Math.cos(a) * q.rr; q.f.position.z = Math.sin(a) * q.rr; q.f.rotation.y = -a - Math.PI / 2; } };
     return g;

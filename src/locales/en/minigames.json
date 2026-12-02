@@ -80,7 +80,7 @@
         "npcLine": "{name} stepped on a line!"
       },
       "prompt": {
-        "aim": "AIM — press {key} to lock the direction",
+        "aim": "SWIPE up on the screen to throw — sideways = direction, length & speed = power. Or press {key} to lock the meter",
         "power": "POWER — press {key} inside the band for box {box}",
         "one": "ONE FOOT — {key} in the zone",
         "two": "TWO FEET — {key} in the zone",
@@ -356,7 +356,7 @@
       "chip": "{n} marbles",
       "left": "{n} left",
       "prompt": {
-        "aim": "⟲ ⟳ move · ◀ ▶ aim · {key} lock",
+        "aim": "PULL the screen down (angle sideways to aim), then RELEASE to flick · or ◀ ▶ aim + {key}",
         "aimBonus": "Aim from where your shooter stopped · {key} lock",
         "power": "POWER — {key} to flick",
         "watch": "{name} is aiming…"

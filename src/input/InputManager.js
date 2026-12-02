@@ -1,5 +1,6 @@
 import { GamepadManager } from './GamepadManager.js';
 import { VirtualController } from './VirtualController.js';
+import { setGlyphMap } from '../i18n/i18n.js';
 
 // Merges keyboard + mouse, physical gamepad and the touch controller into one
 // per-frame state. Gameplay reads `move`, `look`, `held` and `pressed`.
@@ -22,11 +23,11 @@ export class InputManager {
     this.keys = {};
     this.keyTaps = {};
     this.mouseDX = 0; this.mouseDY = 0;
-    this.dragging = false;
     this.touchLook = { id: null, x: 0, y: 0, dx: 0, dy: 0 };
     this.gamepad = new GamepadManager();
     this.virtual = new VirtualController(uiRoot);
     this.isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    this._device = null;
     this.lastDevice = this.isTouch ? 'touch' : 'keyboard';
     this.prevHeld = {};
     this.held = {}; this.pressed = {};
@@ -46,42 +47,97 @@ export class InputManager {
     window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
     window.addEventListener('blur', () => { this.keys = {}; });
 
-    // Mouse: drag to look (works everywhere, incl. iframes); pointer lock if granted.
-    canvas.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') return this._touchDown(e);
-      this.dragging = true;
-      this.lastDevice = 'keyboard';
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return this._touchMove(e);
-      if (this.dragging || document.pointerLockElement === canvas) {
-        this.mouseDX += e.movementX || 0;
-        this.mouseDY += e.movementY || 0;
-      }
-    });
-    const up = (e) => {
-      if (e.pointerType === 'touch') return this._touchUp(e);
-      this.dragging = false;
-    };
-    canvas.addEventListener('pointerup', up);
-    canvas.addEventListener('pointercancel', up);
+    // Pointer surface (canvas): one finger / left mouse = look (or a game gesture),
+    // two fingers = pinch-zoom + orbit, right mouse = orbit, wheel = zoom.
+    this.pointers = new Map();
+    this.pinchDist = 0; this.pinchCX = 0; this.pinchCY = 0;
+    this.zoomDelta = 0; this._zoomAcc = 0;
+    this.gestureOwner = false;          // set by a mini-game that reads one-finger swipes itself
+    this.cameraMode = false;            // HUD toggle: one finger orbits even when a game owns gestures
+    this.gesture = { down: false, x: 0, y: 0, sx: 0, sy: 0, dx: 0, dy: 0, moved: false, tap: false, release: null, t0: 0 };
+    this.hover = { x: 0, y: 0, valid: false };
+    this.downs = []; this._downs = [];
+    this._gTap = false; this._gRelease = null; this._samples = [];
+    canvas.style.touchAction = 'none';
+    canvas.addEventListener('pointerdown', (e) => this._pDown(e));
+    canvas.addEventListener('pointermove', (e) => this._pMove(e));
+    canvas.addEventListener('pointerup', (e) => this._pUp(e));
+    canvas.addEventListener('pointercancel', (e) => this._pUp(e, true));
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); this._zoomAcc += -Math.sign(e.deltaY) * Math.min(1, Math.abs(e.deltaY) / 100) * 0.09; }, { passive: false });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
-  // touch-drag anywhere on the 3D view also turns the camera
-  _touchDown(e) {
-    this.lastDevice = 'touch';
-    if (this.touchLook.id !== null) return;
-    this.touchLook = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+  get lastDevice() { return this._device; }
+  set lastDevice(d) {
+    if (d === this._device) return;
+    this._device = d;
+    setGlyphMap(d === 'touch' ? { '✕': 'B', '○': 'A', '△': '', '□': '' } : null);
   }
-  _touchMove(e) {
-    const t = this.touchLook;
-    if (e.pointerId !== t.id) return;
-    t.dx += e.clientX - t.x; t.dy += e.clientY - t.y;
-    t.x = e.clientX; t.y = e.clientY;
+
+  get _oneFingerOrbits() { return !this.gestureOwner || this.cameraMode; }
+
+  _pDown(e) {
+    this.lastDevice = e.pointerType === 'mouse' ? 'keyboard' : 'touch';
+    try { this.canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    const p = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t0: performance.now(), moved: false, right: e.pointerType === 'mouse' && e.button === 2, type: e.pointerType };
+    this.pointers.set(e.pointerId, p);
+    this._downs.push({ x: e.clientX, y: e.clientY, type: e.pointerType });
+    if (this.pointers.size === 2) {
+      const [a, b] = [...this.pointers.values()];
+      this.pinchDist = Math.hypot(a.x - b.x, a.y - b.y); this.pinchCX = (a.x + b.x) / 2; this.pinchCY = (a.y + b.y) / 2;
+      a.moved = b.moved = true;
+      if (this.gesture.down) { this.gesture.down = false; this._gRelease = null; } // two fingers cancel a swipe
+    } else if (this.pointers.size === 1 && !p.right) {
+      Object.assign(this.gesture, { down: true, x: p.x, y: p.y, sx: p.x, sy: p.y, dx: 0, dy: 0, moved: false, t0: p.t0 });
+      this._samples = [{ x: p.x, y: p.y, t: p.t0 }];
+    }
   }
-  _touchUp(e) { if (e.pointerId === this.touchLook.id) this.touchLook.id = null; }
+
+  _pMove(e) {
+    this.hover.x = e.clientX; this.hover.y = e.clientY; this.hover.valid = e.pointerType === 'mouse';
+    const p = this.pointers.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (this.pointers.size >= 2) {
+      const [a, b] = [...this.pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      this._zoomAcc += (d - this.pinchDist) * 0.0042;
+      this.touchLook.dx += (cx - this.pinchCX) * 0.5; this.touchLook.dy += (cy - this.pinchCY) * 0.5;
+      this.pinchDist = d; this.pinchCX = cx; this.pinchCY = cy;
+      return;
+    }
+    if (!p.moved && Math.hypot(p.x - p.sx, p.y - p.sy) > 9) p.moved = true;
+    if (p.right) { this.mouseDX += e.movementX || dx; this.mouseDY += e.movementY || dy; return; }
+    const g = this.gesture;
+    if (g.down) {
+      g.x = p.x; g.y = p.y; g.moved = p.moved; g.dx = p.x - g.sx; g.dy = p.y - g.sy;
+      const now = performance.now(); this._samples.push({ x: p.x, y: p.y, t: now });
+      while (this._samples.length > 2 && now - this._samples[0].t > 140) this._samples.shift();
+    }
+    if (p.moved && this._oneFingerOrbits) {
+      if (p.type === 'mouse') { this.mouseDX += e.movementX || dx; this.mouseDY += e.movementY || dy; }
+      else { this.touchLook.dx += dx; this.touchLook.dy += dy; }
+    }
+  }
+
+  _pUp(e, cancel = false) {
+    const p = this.pointers.get(e.pointerId);
+    this.pointers.delete(e.pointerId);
+    if (!p) return;
+    if (this.pointers.size < 2) this.pinchDist = 0;
+    const g = this.gesture;
+    if (g.down && !p.right && this.pointers.size === 0 && !(p.moved && this.pointers.size)) {
+      g.down = false;
+      if (!cancel) {
+        const now = performance.now(), dt = now - p.t0;
+        const first = this._samples[0] || { x: p.sx, y: p.sy, t: p.t0 }, last = this._samples[this._samples.length - 1] || first;
+        const span = Math.max(16, last.t - first.t);
+        this._gRelease = { sx: p.sx, sy: p.sy, x: p.x, y: p.y, dt, dist: Math.hypot(p.x - p.sx, p.y - p.sy), vx: (last.x - first.x) / span * 1000, vy: (last.y - first.y) / span * 1000, moved: p.moved };
+        if (!p.moved && dt < 450) this._gTap = { x: p.x, y: p.y };
+      }
+    }
+  }
 
   update(dt) {
     const k = this.keys;
@@ -113,6 +169,9 @@ export class InputManager {
     this.look.x = lx; this.look.y = ly * inv;
     this.mouseDX = this.mouseDY = 0;
     this.touchLook.dx = this.touchLook.dy = 0;
+    this.zoomDelta = this._zoomAcc; this._zoomAcc = 0;
+    this.gesture.tap = this._gTap; this.gesture.release = this._gRelease; this._gTap = false; this._gRelease = null;
+    this.downs = this._downs; this._downs = [];
 
     // buttons
     const held = {};
@@ -141,7 +200,7 @@ export class InputManager {
     const table = {
       keyboard: { interact: 'E', inspect: 'Q', focus: 'F', inventory: 'TAB', jump: 'SPACE', pause: 'ESC' },
       gamepad: { interact: '○', inspect: '□', focus: 'L1', inventory: '△', jump: '✕', pause: 'START' },
-      touch: { interact: '○', inspect: '□', focus: 'L1', inventory: '△', jump: '✕', pause: 'START' },
+      touch: { interact: 'A', inspect: '', focus: 'FOKUS', inventory: '', jump: 'B', pause: 'START' },
     };
     return (table[dev] || table.keyboard)[action] || '';
   }

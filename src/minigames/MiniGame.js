@@ -1,4 +1,4 @@
-import { t } from '../i18n/i18n.js';
+import { t, glyphify } from '../i18n/i18n.js';
 import { CharacterModel } from '../player/CharacterModel.js';
 import { CHARACTERS } from '../data/characters.js';
 
@@ -97,10 +97,10 @@ export class MiniGame {
    *  data-tap="id" (one-shot) or data-hold="left|right|up|down" (held). */
   controls({ prompt = '', meter = '', buttons = '' } = {}) {
     if (!this.hud) return;
-    this.hud.querySelector('.mg-prompt').innerHTML = prompt;
+    this.hud.querySelector('.mg-prompt').innerHTML = glyphify(prompt);
     this.hud.querySelector('.mg-meter').innerHTML = meter;
     const btns = this.hud.querySelector('.mg-btns');
-    btns.innerHTML = buttons;
+    btns.innerHTML = glyphify(buttons);
     this.hold = this.hold || {};
     for (const k of Object.keys(this.hold)) this.hold[k] = false;
     btns.querySelectorAll('[data-tap]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.tap = b.dataset.tap; }));

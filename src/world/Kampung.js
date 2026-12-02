@@ -6,6 +6,7 @@ import { t, tr } from '../i18n/i18n.js';
 import { GENERIC } from '../systems/GenericInteractions.js';
 import { makeCourt, courtTexture } from '../minigames/taplakCourt.js';
 import { batchStatic } from './batch.js';
+import { kickBall, stepBall } from './BallPhysics.js';
 
 // "kampung" world type: an outdoor dusk neighbourhood built from
 // KAMPUNG_LAYOUT. Same interface as Environment (see Environment.js).
@@ -588,7 +589,8 @@ export class Kampung {
       g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128); const r = rng(2);
       for (let i = 0; i < 600; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.12})`; g.fillRect(r() * 128, r() * 128, 2, 2); }
     }, [4, 4]), unique: true }));
-    earth.rotation.x = -Math.PI / 2; earth.position.set((pz.x[0] + pz.x[1]) / 2, 0.006, (pz.z[0] + pz.z[1]) / 2); earth.receiveShadow = true;
+    earth.material.polygonOffset = true; earth.material.polygonOffsetFactor = -2; earth.material.polygonOffsetUnits = -8;
+    earth.rotation.x = -Math.PI / 2; earth.position.set((pz.x[0] + pz.x[1]) / 2, 0.02, (pz.z[0] + pz.z[1]) / 2); earth.receiveShadow = true;
     this.group.add(earth);
 
     // painted late-afternoon sky (Messenger-style gouache blotches)
@@ -641,7 +643,7 @@ export class Kampung {
     }
     for (const bz of st.bridges) {
       const br = new THREE.Group();
-      br.add(box(1.6, 0.1, 1.3, B.wood('#8a5a3a'), 0, 0.06, 0));
+      br.add(box(1.6, 0.06, 1.3, B.wood('#8a5a3a'), 0, 0.04, 0));
       for (const s of [-1, 1]) br.add(box(1.6, 0.05, 0.06, toon('#5e3a24'), 0, 0.14, s * 0.62));
       this._place(br, 0, bz, 0);
       this._generic('bridge', br, new THREE.Vector3(0, 0.5, bz));
@@ -808,13 +810,7 @@ export class Kampung {
   }
 
   /** Kick a dynamic prop (ball) away from a point. */
-  kick(dyn, fromX, fromZ, power = 5) {
-    const o = dyn.obj.position;
-    const d = new THREE.Vector2(o.x - fromX, o.z - fromZ);
-    if (d.lengthSq() < 1e-4) d.set(0, 1);
-    d.normalize().multiplyScalar(power);
-    dyn.vel.copy(d);
-  }
+  kick(dyn, fromX, fromZ, power = 5) { kickBall(dyn, fromX, fromZ, power); }
 
   update(dt, ctx = {}) {
     this.time += dt;
@@ -822,28 +818,14 @@ export class Kampung {
     if (this.sky) this.sky.rotation.y = this.time * 0.004;
     for (const d of this.dynamics) {
       if (d.type === 'cat') { d.obj.userData.anim?.(this.time); continue; }
-      // ball: roll, slow down, bounce off walls; the player can dribble it
-      const p = d.obj.position;
+      // ball: gravity, bounce, rolling friction, wall reflection; the player can dribble it
       const pl = ctx.player;
       if (pl) {
+        const p = d.obj.position;
         const dx = p.x - pl.position.x, dz = p.z - pl.position.z, dist = Math.hypot(dx, dz);
-        if (dist < 0.45 && pl.speed > 0.5) this.kick(d, pl.position.x, pl.position.z, Math.min(6, pl.speed * 1.3));
+        if (dist < 0.5 && pl.speed > 0.5 && d.h < 0.35) kickBall(d, pl.position.x, pl.position.z, Math.min(6, pl.speed * 1.3), 0.12);
       }
-      if (d.vel.lengthSq() < 1e-4) continue;
-      const nx = p.x + d.vel.x * dt, nz = p.z + d.vel.y * dt;
-      const res = this.collision.resolve(nx, nz, 0.17);
-      if (res.hit) {
-        if (Math.abs(res.x - nx) > 1e-3) d.vel.x *= -0.6;
-        if (Math.abs(res.z - nz) > 1e-3) d.vel.y *= -0.6;
-      }
-      p.x = res.x; p.z = res.z;
-      d.vel.multiplyScalar(Math.exp(-dt * 1.4));
-      const inner = d.obj.userData.inner;
-      const sp = d.vel.length();
-      if (inner && sp > 0.01) {
-        const axis = new THREE.Vector3(d.vel.y, 0, -d.vel.x).normalize();
-        inner.rotateOnWorldAxis(axis, -(sp * dt) / 0.17);
-      }
+      if (d.vel.lengthSq() > 4e-4 || d.h > 0 || d.vy) stepBall(d, dt, this.collision, ctx.onBounce);
     }
   }
 
