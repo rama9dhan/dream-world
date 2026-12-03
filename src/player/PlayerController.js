@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { CharacterModel } from './CharacterModel.js';
+import { HeroModel, heroReady } from './HeroModel.js';
+import { loadAvatar } from '../data/avatar.js';
 import { PLAYER_LOOK } from '../data/characters.js';
 
 // Third-person movement relative to the camera, with acceleration,
@@ -12,7 +14,7 @@ export class PlayerController {
   constructor(collision, audio) {
     this.collision = collision;
     this.audio = audio;
-    this.model = new CharacterModel(PLAYER_LOOK);
+    this.model = PlayerController.makeModel();
     this.model.setCardVisible(false);
     this.object = this.model.root;
     this.position = this.object.position;
@@ -30,12 +32,16 @@ export class PlayerController {
     this._stepPhase = 0;
   }
 
+  static makeModel() {
+    return loadAvatar().hero !== false && heroReady() ? new HeroModel() : new CharacterModel(PLAYER_LOOK);
+  }
+
   /** Rebuild the model from PLAYER_LOOK (avatar changed). */
   refreshLook() {
     const parent = this.object.parent;
     const pos = this.object.position.clone(), rot = this.object.rotation.y;
     if (parent) parent.remove(this.object);
-    this.model = new CharacterModel(PLAYER_LOOK);
+    this.model = PlayerController.makeModel();
     this.model.setCardVisible(false);
     this.object = this.model.root;
     this.position = this.object.position;

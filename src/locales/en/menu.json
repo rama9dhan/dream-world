@@ -166,6 +166,10 @@
     }
   },
   "avatar": {
+    "model": "Model",
+    "m_hero": "Rama (3D)",
+    "m_custom": "Custom",
+    "heroNote": "Using Rama's 3D character. Pick Custom to change gender, outfit and more.",
     "title": "Customize Character",
     "gender": "Gender",
     "g_m": "Male",

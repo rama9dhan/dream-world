@@ -166,6 +166,10 @@
     }
   },
   "avatar": {
+    "model": "Model",
+    "m_hero": "Rama (3D)",
+    "m_custom": "Buat sendiri",
+    "heroNote": "Karakter 3D Rama dipakai. Pilih Buat sendiri buat ubah gender, baju, dll.",
     "title": "Ubah Karakter",
     "gender": "Gender",
     "g_m": "Cowok",

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Renderer } from './Renderer.js';
 import { applyAvatar, loadAvatar } from '../data/avatar.js';
+import { preloadHero } from '../player/HeroModel.js';
 import { InputManager } from '../input/InputManager.js';
 import { CameraController } from '../camera/CameraController.js';
 import { PlayerController } from '../player/PlayerController.js';
@@ -152,6 +153,7 @@ export class Game {
   }
 
   async boot() {
+    try { await preloadHero(); this.player.refreshLook(); } catch (e) { console.warn('[hero]', e); }
     // show the world of the last run behind the menu (or Episode 01)
     const last = this.progress.lastRun();
     const ep = (last && getEpisode(last.episode)) || EPISODES[0];

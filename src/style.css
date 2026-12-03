@@ -707,3 +707,5 @@ body:not(.is-touch) .mg-btn.hold, body:not(.is-touch) .mg-dpad { display: none; 
 .av-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; }
 @media (max-width: 700px), (max-height: 520px) { .av-body { flex-direction: column; } .av-prev { flex: 0 0 150px; min-height: 150px; } .av-opts { max-height: 46vh; } .av-row > b { flex-basis: 100%; } }
 @media (max-height: 520px) and (min-width: 700px) { .av-body { flex-direction: row; } .av-prev { flex: 0 0 34%; min-height: 180px; } .av-opts { max-height: 66vh; } .av-row > b { flex-basis: 80px; } }
+
+.av-note{margin:6px 2px;font-size:13px;line-height:1.4;opacity:.8}

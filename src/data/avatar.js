@@ -20,7 +20,7 @@ export const AVATAR_OPTIONS = {
 };
 
 export const DEFAULT_AVATAR = {
-  gender: 'm', skin: '#e8b48f', hairStyle: 'shaggy', hair: '#17171b', top: '#d23a34', topType: 'tee',
+  hero: true, gender: 'm', skin: '#e8b48f', hairStyle: 'shaggy', hair: '#17171b', top: '#d23a34', topType: 'tee',
   bottomType: 'pants', bottom: '#1d1d22', shoes: '#c8302f', outer: 'none', outerColor: '#2f4c75',
   highTop: true, watch: true, glasses: false, cap: false, backpack: false,
 };

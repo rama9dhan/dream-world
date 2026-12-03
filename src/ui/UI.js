@@ -635,6 +635,8 @@ export class UI {
         <div class="av-body">
           <div class="av-prev"></div>
           <div class="av-opts">
+            <div class="av-row"><b>${esc(t('avatar.model'))}</b><div class="av-ch"><button data-nav class="av-o ${a.hero !== false ? 'sel' : ''}" data-md="hero">${esc(t('avatar.m_hero'))}</button><button data-nav class="av-o ${a.hero === false ? 'sel' : ''}" data-md="custom">${esc(t('avatar.m_custom'))}</button></div></div>
+            ${a.hero !== false ? `<p class="av-note">${esc(t('avatar.heroNote'))}</p>` : `
             <div class="av-row"><b>${esc(t('avatar.gender'))}</b>${ch('gender', O.gender, (v) => t(`avatar.g_${v}`))}</div>
             <div class="av-row"><b>${esc(t('avatar.skin'))}</b>${sw('skin', O.skin)}</div>
             <div class="av-row"><b>${esc(t('avatar.hairStyle'))}</b>${ch('hairStyle', hs, (v) => t(`avatar.h_${v}`))}</div>
@@ -643,12 +645,12 @@ export class UI {
             <div class="av-row"><b>${esc(t('avatar.outer'))}</b>${ch('outer', O.outer, (v) => t(`avatar.o_${v}`))}${a.outer !== 'none' ? sw('outerColor', O.outerColor) : ''}</div>
             <div class="av-row"><b>${esc(t('avatar.bottom'))}</b>${ch('bottomType', bt, (v) => t(`avatar.b_${v}`))}${sw('bottom', O.bottom)}</div>
             <div class="av-row"><b>${esc(t('avatar.shoes'))}</b>${sw('shoes', O.shoes)}${tg('highTop')}</div>
-            <div class="av-row"><b>${esc(t('avatar.extras'))}</b><div class="av-ch">${tg('watch')}${tg('glasses')}${tg('cap')}${tg('backpack')}</div></div>
+            <div class="av-row"><b>${esc(t('avatar.extras'))}</b><div class="av-ch">${tg('watch')}${tg('glasses')}${tg('cap')}${tg('backpack')}</div></div>`}
           </div>
         </div>
         <div class="av-foot"><button class="btn" data-nav data-a="reset">${esc(t('avatar.reset'))}</button><button class="btn" data-nav data-a="done">${esc(t('avatar.done'))}</button></div></div>`;
     };
-    const update = () => { prev.setLook(buildLook(a)); };
+    const update = () => { prev.setLook(buildLook(a), a.hero !== false); };
     return this._menu('sub-menu', html, (el, finish, m) => {
       el.querySelector('.av-prev').appendChild(prev.canvas);
       if (!prev.model) update();
@@ -663,6 +665,7 @@ export class UI {
         }
         redo();
       }));
+      el.querySelectorAll('[data-md]').forEach((b) => b.addEventListener('click', () => { a.hero = b.dataset.md === 'hero'; redo(); }));
       el.querySelectorAll('[data-tg]').forEach((b) => b.addEventListener('click', () => { a[b.dataset.tg] = !a[b.dataset.tg]; redo(); }));
       el.querySelector('[data-a="reset"]').addEventListener('click', () => { a = { ...DEFAULT_AVATAR }; redo(); });
       el.querySelector('[data-a="done"]').addEventListener('click', () => m.onBack());

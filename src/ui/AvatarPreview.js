@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CharacterModel } from '../player/CharacterModel.js';
+import { HeroModel, heroReady } from '../player/HeroModel.js';
 
 // Tiny self-contained 3D preview for the avatar screen (own WebGL context so
 // it never touches the game's renderer). Drag to turn the character.
@@ -36,9 +37,9 @@ export class AvatarPreview {
     loop();
   }
 
-  setLook(look) {
+  setLook(look, hero = false) {
     if (this.model) this.scene.remove(this.model.root);
-    this.model = new CharacterModel(look);
+    this.model = hero && heroReady() ? new HeroModel() : new CharacterModel(look);
     this.model.setCardVisible?.(false);
     this.scene.add(this.model.root);
   }

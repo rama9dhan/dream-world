@@ -387,7 +387,7 @@ export class CharacterModel {
       AL.elbow.rotation.x = -0.7 * typing - 0.2 * (1 - typing);
       AR.elbow.rotation.x = -0.7 * typing - 0.2 * (1 - typing);
       AL.sh.rotation.z = 0.12; AR.sh.rotation.z = -0.12;
-      this.body.position.y = 0.075 * L.height + Math.sin(T * 1.6) * 0.004;
+      this.body.position.y = 0.075 * this.look.height + Math.sin(T * 1.6) * 0.004;
     } else if (pose === 'sitFloor') {
       this.hips.position.y = 0.12;
       L.hip.rotation.x = R.hip.rotation.x = -1.35;
