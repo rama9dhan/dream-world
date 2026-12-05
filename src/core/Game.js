@@ -224,6 +224,7 @@ export class Game {
       this.input.gestureOwner = false;
       this._updateFreeCam(dt);
     } else {
+      this.input.gestureOwner = false; // a finished mini-game must not keep owning one-finger drags (camera lock)
       const busy = modal || this.episodeMgr.busy || !inPlay;
       this.player.frozen = busy;
       this.player.update(dt, this.input, this.cameraCtl.yaw);

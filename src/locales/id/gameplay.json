@@ -701,6 +701,15 @@
         "basin": {
           "label": "Arena gasing",
           "inspect": "Baskom seng yang lebar. Itu arenanya."
+        },
+        "tali_spot": {
+          "label": "Lompat tali"
+        },
+        "kelereng_spot": {
+          "label": "Lingkaran kelereng"
+        },
+        "petak_spot": {
+          "label": "Pos jaga petak umpet"
         }
       },
       "endings": {
@@ -939,6 +948,32 @@
           "lines": "BEL PULANG BUNYI.\nNOMOR 14: BIMA.",
           "title": "AKHIR EPISODE 03",
           "sub": "Fragmennya diarsipkan: TIDAK HADIR. Episode 04 sudah terbuka."
+        }
+      },
+      "interact": {
+        "notice": {
+          "label": "Pengumuman sekolah"
+        },
+        "flag": {
+          "label": "Tiang bendera"
+        },
+        "canteen": {
+          "label": "Kantin"
+        },
+        "my_desk": {
+          "label": "Bangkumu"
+        },
+        "attendance": {
+          "label": "Buku absen"
+        },
+        "empty_desk": {
+          "label": "Bangku kosong"
+        },
+        "library_shelf": {
+          "label": "Rak buku kelas"
+        },
+        "class_photo": {
+          "label": "Foto kelas"
         }
       }
     },
@@ -1208,6 +1243,62 @@
           "title": "AKHIR EPISODE 04",
           "sub": "Fragmennya diarsipkan: MENUNGGU. Episode 05 sudah terbuka."
         }
+      },
+      "interact": {
+        "pot_a": {
+          "label": "Pot tanaman"
+        },
+        "pot_b": {
+          "label": "Pot tanaman"
+        },
+        "pot_c": {
+          "label": "Pot tanaman"
+        },
+        "front_door": {
+          "label": "Pintu depan"
+        },
+        "first_photo": {
+          "label": "Foto lama"
+        },
+        "clock": {
+          "label": "Jam dinding"
+        },
+        "radio": {
+          "label": "Radio"
+        },
+        "bufet": {
+          "label": "Bufet"
+        },
+        "drawer_a": {
+          "label": "Laci"
+        },
+        "drawer_b": {
+          "label": "Laci"
+        },
+        "wardrobe": {
+          "label": "Lemari baju"
+        },
+        "height_marks": {
+          "label": "Garis tinggi badan"
+        },
+        "stove": {
+          "label": "Kompor"
+        },
+        "photo_a": {
+          "label": "Foto"
+        },
+        "photo_b": {
+          "label": "Foto"
+        },
+        "photo_c": {
+          "label": "Foto"
+        },
+        "photo_d": {
+          "label": "Foto"
+        },
+        "code_box": {
+          "label": "Kotak kode"
+        }
       }
     },
     "ep05": {
@@ -1360,6 +1451,44 @@
           "lines": "LAMPU-LAMPU PASAR MALAM PADAM SATU PER SATU.\nMBAH MENGGANDENG TANGANMU.",
           "title": "AKHIR EPISODE 05",
           "sub": "Fragmennya diarsipkan: TERSESAT. Kenangan Terakhir sudah terbuka."
+        }
+      },
+      "interact": {
+        "map": {
+          "label": "Peta festival"
+        },
+        "poster_board": {
+          "label": "Papan poster"
+        },
+        "loket": {
+          "label": "Loket tiket"
+        },
+        "booth_ring": {
+          "label": "Lempar cincin"
+        },
+        "booth_target": {
+          "label": "Tembak target"
+        },
+        "booth_balloon": {
+          "label": "Pecah balon"
+        },
+        "pond": {
+          "label": "Kolam ikan"
+        },
+        "stage": {
+          "label": "Panggung"
+        },
+        "balloon_cart": {
+          "label": "Gerobak balon"
+        },
+        "clue_sandal": {
+          "label": "Sandal tertinggal"
+        },
+        "clue_lantern": {
+          "label": "Lampion"
+        },
+        "clue_ticket": {
+          "label": "Sobekan tiket"
         }
       }
     },
@@ -1550,6 +1679,32 @@
           "lines": "KAMU BANGUN.\nDI LUAR, AYAM TETANGGA BERKOKOK KECEPETAN.\nHARI INI HARI KAMIS.",
           "title": "PULANG",
           "sub": "Bima naik kereta pagi ke kampung. Di bale-bale, ada dua gelas teh — satu untuknya."
+        }
+      },
+      "interact": {
+        "door_014": {
+          "label": "Pintu 014"
+        },
+        "board": {
+          "label": "Papan arsip"
+        },
+        "frag_gaco": {
+          "label": "Gaco"
+        },
+        "frag_chalk": {
+          "label": "Kapur"
+        },
+        "frag_radio": {
+          "label": "Radio tua"
+        },
+        "frag_horse": {
+          "label": "Kuda mainan"
+        },
+        "portal": {
+          "label": "Gerbang"
+        },
+        "bale": {
+          "label": "Bale-bale"
         }
       }
     }

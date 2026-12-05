@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { t, tr } from '../i18n/i18n.js';
+import { t, tr, has } from '../i18n/i18n.js';
 import { GENERIC } from './GenericInteractions.js';
 
 // Picks the single best thing to interact with: close, in front of the
@@ -75,7 +75,8 @@ export class InteractionSystem {
     const g = this.game;
     if (c.kind === 'npc') return t(c.npc.nameKey || `characters.${c.npc.id}`);
     if (c.kind === 'generic') return t(`gameplay.generic.${c.gen.type}.label`);
-    return t(`gameplay.${g.episode.id}.interact.${c.def.id}.label`);
+    const k = `gameplay.${g.episode.id}.interact.${c.def.id}.label`;
+    return has(k) ? t(k) : String(c.def.id).replace(/_/g, ' ');
   }
 
   promptFor(c, focusOn) {

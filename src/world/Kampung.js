@@ -258,8 +258,11 @@ export class KampungBuilder {
   }
   marbleRing() {
     const g = new THREE.Group();
-    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.75, depthWrite: false });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.78, 0.82, 48), chalk); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.012; ring.userData.noOutline = true; g.add(ring);
+    const po = { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -24 };
+    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.92, depthWrite: false, ...po });
+    const fill = new THREE.Mesh(new THREE.CircleGeometry(0.8, 40), new THREE.MeshBasicMaterial({ color: '#fff6dc', transparent: true, opacity: 0.2, depthWrite: false, ...po }));
+    fill.rotation.x = -Math.PI / 2; fill.position.y = 0.016; fill.renderOrder = 2; fill.userData.noOutline = true; g.add(fill);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.765, 0.835, 56), chalk); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.018; ring.renderOrder = 3; ring.userData.noOutline = true; g.add(ring);
     const r = rng(12);
     ['#7ec8e3', '#f2c33d', '#9be37e', '#f29bb8', '#c8a8ff'].forEach((c, i) => g.add(sph(0.045, toon(c), (r() - 0.5) * 0.3, 0.045, (r() - 0.5) * 0.3, 8, 6)));
     g.userData.colliders = [];

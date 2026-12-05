@@ -701,6 +701,15 @@
         "basin": {
           "label": "Spin-top arena",
           "inspect": "A wide tin basin. The arena."
+        },
+        "tali_spot": {
+          "label": "Jump rope"
+        },
+        "kelereng_spot": {
+          "label": "Marble circle"
+        },
+        "petak_spot": {
+          "label": "Hide-and-seek base"
         }
       },
       "endings": {
@@ -939,6 +948,32 @@
           "lines": "THE HOME-TIME BELL RINGS.\nNUMBER 14: BIMA.",
           "title": "END OF EPISODE 03",
           "sub": "Fragment archived: ABSENT. Episode 04 is now open."
+        }
+      },
+      "interact": {
+        "notice": {
+          "label": "School notice"
+        },
+        "flag": {
+          "label": "Flagpole"
+        },
+        "canteen": {
+          "label": "Canteen"
+        },
+        "my_desk": {
+          "label": "Your desk"
+        },
+        "attendance": {
+          "label": "Attendance book"
+        },
+        "empty_desk": {
+          "label": "Empty desk"
+        },
+        "library_shelf": {
+          "label": "Class bookshelf"
+        },
+        "class_photo": {
+          "label": "Class photo"
         }
       }
     },
@@ -1208,6 +1243,62 @@
           "title": "END OF EPISODE 04",
           "sub": "Fragment archived: WAITING. Episode 05 is now open."
         }
+      },
+      "interact": {
+        "pot_a": {
+          "label": "Plant pot"
+        },
+        "pot_b": {
+          "label": "Plant pot"
+        },
+        "pot_c": {
+          "label": "Plant pot"
+        },
+        "front_door": {
+          "label": "Front door"
+        },
+        "first_photo": {
+          "label": "Old photo"
+        },
+        "clock": {
+          "label": "Wall clock"
+        },
+        "radio": {
+          "label": "Radio"
+        },
+        "bufet": {
+          "label": "Sideboard"
+        },
+        "drawer_a": {
+          "label": "Drawer"
+        },
+        "drawer_b": {
+          "label": "Drawer"
+        },
+        "wardrobe": {
+          "label": "Wardrobe"
+        },
+        "height_marks": {
+          "label": "Height marks"
+        },
+        "stove": {
+          "label": "Stove"
+        },
+        "photo_a": {
+          "label": "Photo"
+        },
+        "photo_b": {
+          "label": "Photo"
+        },
+        "photo_c": {
+          "label": "Photo"
+        },
+        "photo_d": {
+          "label": "Photo"
+        },
+        "code_box": {
+          "label": "Code box"
+        }
       }
     },
     "ep05": {
@@ -1360,6 +1451,44 @@
           "lines": "THE FAIR LIGHTS GO OUT ONE BY ONE.\nGRANNY TAKES YOUR HAND.",
           "title": "END OF EPISODE 05",
           "sub": "Fragment archived: LOST. The Final Memory is now open."
+        }
+      },
+      "interact": {
+        "map": {
+          "label": "Festival map"
+        },
+        "poster_board": {
+          "label": "Poster board"
+        },
+        "loket": {
+          "label": "Ticket booth"
+        },
+        "booth_ring": {
+          "label": "Ring toss"
+        },
+        "booth_target": {
+          "label": "Target shooting"
+        },
+        "booth_balloon": {
+          "label": "Balloon pop"
+        },
+        "pond": {
+          "label": "Fishing pond"
+        },
+        "stage": {
+          "label": "Stage"
+        },
+        "balloon_cart": {
+          "label": "Balloon cart"
+        },
+        "clue_sandal": {
+          "label": "Lost sandal"
+        },
+        "clue_lantern": {
+          "label": "Lantern"
+        },
+        "clue_ticket": {
+          "label": "Torn ticket"
         }
       }
     },
@@ -1550,6 +1679,32 @@
           "lines": "YOU WAKE UP.\nOUTSIDE, THE NEIGHBOUR'S ROOSTER CROWS TOO EARLY.\nTODAY IS THURSDAY.",
           "title": "HOME",
           "sub": "Bima takes the morning train home. On the bamboo bench there are two glasses of tea — one is his."
+        }
+      },
+      "interact": {
+        "door_014": {
+          "label": "Door 014"
+        },
+        "board": {
+          "label": "Archive board"
+        },
+        "frag_gaco": {
+          "label": "Gaco stone"
+        },
+        "frag_chalk": {
+          "label": "Chalk"
+        },
+        "frag_radio": {
+          "label": "Old radio"
+        },
+        "frag_horse": {
+          "label": "Toy horse"
+        },
+        "portal": {
+          "label": "Gateway"
+        },
+        "bale": {
+          "label": "Bale bench"
         }
       }
     }

@@ -81,7 +81,7 @@ export class InputManager {
     try { this.canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     const p = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t0: performance.now(), moved: false, right: e.pointerType === 'mouse' && (e.button === 2 || e.button === 1), type: e.pointerType };
     // mini-games that own one-finger drags still get a free-look strip: dragging the top of the screen orbits
-    if (this.gestureOwner && !this.cameraMode && !p.right && e.clientY < innerHeight * 0.2) p.orbit = true;
+    if (this.gestureOwner && !this.cameraMode && !p.right && e.clientY < innerHeight * 0.3) p.orbit = true;
     this.pointers.set(e.pointerId, p);
     this._downs.push({ x: e.clientX, y: e.clientY, type: e.pointerType });
     if (this.pointers.size === 2) {
