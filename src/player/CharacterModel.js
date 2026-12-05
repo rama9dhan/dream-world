@@ -33,6 +33,20 @@ function sph(r, mat, sx = 1, sy = 1, sz = 1, ws = 12, hs = 9) {
 function cone(r, h, mat, seg = 5) { return mk(new THREE.ConeGeometry(r, h, seg), mat); }
 function deco(m) { m.userData.noOutline = true; m.castShadow = false; return m; }
 
+// Face presets. brow: eyebrow lift (1 = 0.01 units), tilt: inner end down (+) / up (-), open: eyelid openness.
+const EXPR = {
+  neutral:    { open: 1,    brow: 0,   tilt: -0.08, mouth: 'line' },
+  happy:      { open: 0.85, brow: 0.3, tilt: -0.12, mouth: 'smile', pupil: 1.1 },
+  cheer:      { arc: true,  brow: 0.8, tilt: -0.1,  mouth: 'grin' },
+  sad:        { open: 0.75, brow: 0.2, tilt: -0.42, mouth: 'frown', gy: -1 },
+  worried:    { open: 1.05, brow: 0.7, tilt: -0.5,  mouth: 'frown', pupil: 0.9 },
+  surprised:  { open: 1.3,  brow: 1.4, tilt: 0,     mouth: 'o', pupil: 0.8 },
+  determined: { open: 0.85, brow: -0.5, tilt: 0.35, mouth: 'line' },
+  sleepy:     { open: 0.4,  brow: -0.2, tilt: -0.18, mouth: 'line', gy: -0.6 },
+  smug:       { open: 0.72, browL: -0.2, browR: 1.0, tilt: 0.12, tiltR: -0.25, mouth: 'smirk' },
+};
+export const EXPRESSIONS = Object.keys(EXPR);
+
 export class CharacterModel {
   constructor(lookOverrides = {}) {
     const L = (this.look = {
@@ -222,17 +236,82 @@ export class CharacterModel {
   _face(L, skin, ink) {
     const h = this.head;
     const white = toon('#fbf8f0');
-    this.pupils = [];
+    this.pupils = []; this.eyes = []; this.brows = [];
     for (const s of [-1, 1]) {
       const eyeW = deco(sph(0.026, white, 0.9, 1.1, 0.4, 8, 6)); eyeW.position.set(0.052 * s, 0.012, 0.133); h.add(eyeW);
       const pupil = deco(sph(0.017, ink, 0.9, 1.15, 0.5, 8, 6)); pupil.position.set(0.051 * s, 0.008, 0.143); h.add(pupil);
       const glint = deco(sph(0.005, white, 1, 1, 0.5, 5, 4)); glint.position.set(0.045 * s, 0.016, 0.151); h.add(glint);
+      // closed "happy" eye: a little upward arc that replaces the open eye
+      const arc = deco(mk(new THREE.TorusGeometry(0.02, 0.0045, 4, 8, Math.PI), ink)); arc.position.set(0.052 * s, 0.004, 0.146); arc.visible = false; h.add(arc);
       const brow = deco(box(0.05, 0.012, 0.01, toon(L.brows || L.hair))); brow.position.set(0.054 * s, 0.054, 0.138); brow.rotation.z = -0.12 * s; h.add(brow);
       if (L.blush) { const b = deco(sph(0.018, toon('#e9a08a'), 1.3, 0.7, 0.3, 6, 4)); b.position.set(0.085 * s, -0.035, 0.12); h.add(b); }
-      this.pupils.push(pupil);
+      this.pupils.push(pupil); this.brows.push({ m: brow, s, y: 0.054 });
+      this.eyes.push({ w: eyeW, p: pupil, g: glint, arc, s });
     }
     const nose = sph(0.014, skin, 0.9, 1, 0.9, 6, 4); nose.position.set(0, -0.02, 0.148); h.add(nose);
-    this.mouth = deco(box(0.04, 0.008, 0.008, toon('#8a4a3e'))); this.mouth.position.set(0, -0.07, 0.14); h.add(this.mouth);
+    // mouth: one group, a few interchangeable shapes
+    const lip = toon('#8a4a3e'), dark = toon('#4a1f1f');
+    this.mouth = new THREE.Group(); this.mouth.position.set(0, -0.07, 0.14); h.add(this.mouth);
+    const arcM = (r) => deco(mk(new THREE.TorusGeometry(r, 0.0055, 4, 10, Math.PI), lip));
+    const parts = {
+      line: deco(box(0.04, 0.008, 0.008, lip)),
+      smile: arcM(0.024), frown: arcM(0.02), smirk: deco(box(0.036, 0.008, 0.008, lip)),
+      open: deco(sph(0.022, dark, 1.25, 0.9, 0.5, 8, 6)), o: deco(sph(0.014, dark, 1, 1.25, 0.5, 8, 6)),
+      grin: deco(sph(0.027, dark, 1.3, 0.8, 0.5, 8, 6)),
+    };
+    parts.smile.rotation.z = Math.PI; parts.smile.position.y = 0.014;
+    parts.frown.position.y = -0.008;
+    parts.smirk.rotation.z = 0.28; parts.smirk.position.x = 0.006;
+    // grin: dark mouth with a white tooth strip
+    const teeth = deco(box(0.04, 0.007, 0.004, white)); teeth.position.set(0, 0.009, 0.014); parts.grin.add(teeth);
+    for (const k in parts) { parts[k].visible = false; this.mouth.add(parts[k]); }
+    this.mouthParts = parts;
+    // expression state (smoothed each frame)
+    this.exprName = null; this.exprT = 0; this.baseExpr = L.face || 'neutral';
+    this._ex = { open: 1, bl: 0, br: 0, tl: -0.1, tr: -0.1, shape: 'line', gx: 0, gy: 0 };
+    this._showMouth('line');
+  }
+
+  _showMouth(k) {
+    if (this._mouthKey === k) return;
+    this._mouthKey = k;
+    for (const n in this.mouthParts) this.mouthParts[n].visible = n === k;
+  }
+
+  /** Switch the face for `secs` seconds (0 = until changed). Falls back to the avatar's resting face. */
+  setExpression(name, secs = 0) { this.exprName = EXPR[name] ? name : null; this.exprT = secs; }
+
+  _updateFace(dt, s, T) {
+    if (!this.eyes) return;
+    let name = this.exprName || this.baseExpr;
+    if (this.exprName && this.exprT > 0) { this.exprT -= dt; if (this.exprT <= 0) this.exprName = null; }
+    if (s.pose === 'cheer' && !this.exprName) name = 'cheer';
+    const X = EXPR[name] || EXPR.neutral;
+    const e = this._ex, k = Math.min(1, dt * 12);
+    e.open += (X.open - e.open) * k;
+    e.bl += ((X.browL ?? X.brow) - e.bl) * k; e.br += ((X.browR ?? X.brow) - e.br) * k;
+    e.tl += (X.tilt - e.tl) * k; e.tr += ((X.tiltR ?? X.tilt) - e.tr) * k;
+    e.gy += ((X.gy || 0) - e.gy) * k;
+    // lazy eyes: tiny drift + follow the head's look target
+    e.gx += ((s.lookAt ? Math.sign(s.lookAt) * 0.004 : Math.sin(T * 0.6) * 0.002) - e.gx) * Math.min(1, dt * 5);
+    const blink = (T % 3.7) < 0.12 ? 0.15 : 1;
+    for (const ey of this.eyes) {
+      const closed = X.arc;
+      ey.w.visible = ey.p.visible = ey.g.visible = !closed; ey.arc.visible = !!closed;
+      const o = Math.max(0.05, e.open * blink);
+      ey.w.scale.y = 1.1 * Math.min(1.25, o + (o > 1 ? 0 : 0.0)); ey.p.scale.y = 1.15 * Math.min(1.1, o); ey.p.scale.x = 0.9 * (X.pupil || 1);
+      ey.p.position.x = 0.051 * ey.s + e.gx; ey.p.position.y = 0.008 + e.gy * 0.01;
+    }
+    for (const b of this.brows) {
+      const left = b.s < 0;
+      b.m.position.y = b.y + (left ? e.bl : e.br) * 0.01;
+      b.m.rotation.z = (left ? e.tl : e.tr) * b.s;
+    }
+    let shape = X.mouth;
+    if (s.talking) shape = X.mouth === 'line' || X.mouth === 'smirk' ? 'open' : X.mouth;
+    this._showMouth(shape);
+    if (s.talking && shape === 'open') this.mouthParts.open.scale.y = 0.5 + Math.abs(Math.sin(T * 14)) * 0.9;
+    else if (this.mouthParts.open) this.mouthParts.open.scale.y = 0.9;
   }
 
   _hair(style, mat, L) {
@@ -292,6 +371,60 @@ export class CharacterModel {
       base(0.78, 0.06);
       add(box(0.25, 0.045, 0.13, mat), 0.01, 0.11, 0.05, 0, 0, 0.08);
       for (const s of [-1, 1]) add(box(0.04, 0.09, 0.14, mat), 0.142 * s, 0.0, -0.02);
+    } else if (style === 'curly') {
+      // keriting: a cloud of overlapping curls, tighter at the front
+      base(0.9, 0.04);
+      const r = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+      for (let i = 0; i < 18; i++) {
+        const a = r(i) * Math.PI * 2, e = 0.25 + r(i + 40) * 1.0;
+        const R = 0.14;
+        add(sph(0.055 + r(i + 7) * 0.02, mat, 1, 0.95, 1, 7, 5), Math.cos(a) * Math.sin(e) * R * 1.05, 0.03 + Math.cos(e) * R * 0.95, Math.sin(a) * Math.sin(e) * R * 0.95 - 0.02);
+      }
+      for (const s of [-1, 1]) { add(sph(0.045, mat, 1, 1.2, 1, 7, 5), 0.135 * s, 0.0, -0.03); add(sph(0.04, mat, 1, 1, 1, 7, 5), 0.128 * s, -0.06, -0.06); }
+      for (const x of [-0.07, 0, 0.065]) add(sph(0.038, mat, 1, 0.9, 0.9, 7, 5), x, 0.105 - Math.abs(x) * 0.2, 0.105);
+    } else if (style === 'belahtengah') {
+      // 90s middle-part curtains, ears half covered
+      base(0.88, 0.04);
+      add(sph(0.158, mat, 1.04, 0.95, 0.9, 10, 7), 0, -0.03, -0.05);
+      for (const s of [-1, 1]) {
+        add(box(0.095, 0.05, 0.06, mat), 0.065 * s, 0.1, 0.118, -0.55, 0, -0.55 * s);   // swept away from the part
+        add(box(0.05, 0.085, 0.06, mat), 0.118 * s, 0.062, 0.1, -0.15, 0, -0.3 * s);
+        add(box(0.045, 0.17, 0.15, mat), 0.138 * s, -0.035, -0.01, 0, 0, -0.05 * s);
+      }
+    } else if (style === 'undercut') {
+      // shaved sides, textured top pushed back
+      const dark = M('#' + new THREE.Color(L.hair).multiplyScalar(0.55).getHexString());
+      base(0.7, 0.05);
+      for (const s of [-1, 1]) add(box(0.02, 0.08, 0.13, dark), 0.134 * s, 0.015, -0.03);
+      add(box(0.19, 0.075, 0.24, mat), 0, 0.125, -0.005);
+      add(box(0.18, 0.06, 0.1, mat), 0, 0.13, 0.1, -0.5);
+      for (let i = -1; i <= 1; i++) add(cone(0.035, 0.08, mat, 4), i * 0.06, 0.185, 0.0, -0.3, 0, i * 0.15);
+    } else if (style === 'braid') {
+      // side-parted, one long plait down the back
+      base(0.92, 0.04);
+      add(sph(0.158, mat, 1.04, 0.95, 0.9, 10, 7), 0, -0.03, -0.045);
+      add(box(0.17, 0.065, 0.07, mat), -0.05, 0.095, 0.115, -0.4, 0, 0.3);
+      add(box(0.09, 0.05, 0.06, mat), 0.09, 0.09, 0.105, -0.35, 0, -0.5);
+      const plait = new THREE.Group(); plait.position.set(0, -0.06, -0.15); h.add(plait);
+      for (let i = 0; i < 5; i++) { const seg = sph(0.04, mat, 1, 1.25, 0.9, 7, 5); seg.position.set(Math.sin(i * 1.4) * 0.018, -i * 0.065, -i * 0.014); plait.add(seg); }
+      const tie = sph(0.026, M(L.acc.tie2 || '#e9c64f'), 1, 0.7, 1, 6, 4); tie.position.set(0, -0.34, -0.07); plait.add(tie);
+      this.tail = plait;
+    } else if (style === 'twinbun') {
+      base(0.88, 0.04);
+      add(box(0.25, 0.06, 0.07, mat), 0, 0.1, 0.112, -0.45);
+      for (const s of [-1, 1]) {
+        add(sph(0.065, mat, 1, 0.95, 1, 8, 6), 0.1 * s, 0.17, -0.03);
+        add(sph(0.022, M(L.acc.tie2 || '#c0443f'), 1, 0.6, 1, 6, 4), 0.1 * s, 0.125, -0.03);
+      }
+    } else if (style === 'hijab') {
+      // kerudung: wrap over head + neck, face stays open
+      const sc = M(L.acc.hijab || L.hair);
+      add(sph(0.168, sc, 1.02, 0.98, 1.0, 10, 7), 0, 0.03, -0.025);
+      add(box(0.25, 0.04, 0.05, sc), 0, 0.085, 0.125, -0.25);                       // forehead edge
+      for (const s of [-1, 1]) {
+        add(box(0.045, 0.2, 0.13, sc), 0.14 * s, -0.05, 0.04, 0, 0, -0.05 * s);    // cheek drape
+      }
+      add(sph(0.17, sc, 1.0, 0.7, 0.85, 9, 6), 0, -0.17, -0.04);                           // under the chin, over the shoulders
     } else if (style === 'buzz') {
       base(0.72, 0.06);
     } else {
@@ -539,9 +672,6 @@ export class CharacterModel {
     this.headYaw += (want - this.headYaw) * Math.min(1, dt * 4);
     this.neck.rotation.y = this.headYaw;
     this.head.rotation.x = s.talking ? Math.sin(T * 9) * 0.03 : (s.phone ? 0.35 : Math.sin(T * 0.7) * 0.02);
-    if (this.mouth) this.mouth.scale.y = s.talking ? 1 + Math.abs(Math.sin(T * 14)) * 2.5 : 1;
-    // blink
-    const blink = (T % 3.7) < 0.12 ? 0.15 : 1;
-    if (this.pupils) this.pupils.forEach((pp) => (pp.scale.y = 1.15 * blink));
+    this._updateFace?.(dt, s, T);
   }
 }

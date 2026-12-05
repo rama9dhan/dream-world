@@ -79,7 +79,9 @@ export class InputManager {
   _pDown(e) {
     this.lastDevice = e.pointerType === 'mouse' ? 'keyboard' : 'touch';
     try { this.canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-    const p = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t0: performance.now(), moved: false, right: e.pointerType === 'mouse' && e.button === 2, type: e.pointerType };
+    const p = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t0: performance.now(), moved: false, right: e.pointerType === 'mouse' && (e.button === 2 || e.button === 1), type: e.pointerType };
+    // mini-games that own one-finger drags still get a free-look strip: dragging the top of the screen orbits
+    if (this.gestureOwner && !this.cameraMode && !p.right && e.clientY < innerHeight * 0.2) p.orbit = true;
     this.pointers.set(e.pointerId, p);
     this._downs.push({ x: e.clientX, y: e.clientY, type: e.pointerType });
     if (this.pointers.size === 2) {
@@ -87,7 +89,7 @@ export class InputManager {
       this.pinchDist = Math.hypot(a.x - b.x, a.y - b.y); this.pinchCX = (a.x + b.x) / 2; this.pinchCY = (a.y + b.y) / 2;
       a.moved = b.moved = true;
       if (this.gesture.down) { this.gesture.down = false; this._gRelease = null; } // two fingers cancel a swipe
-    } else if (this.pointers.size === 1 && !p.right) {
+    } else if (this.pointers.size === 1 && !p.right && !p.orbit) {
       Object.assign(this.gesture, { down: true, x: p.x, y: p.y, sx: p.x, sy: p.y, dx: 0, dy: 0, moved: false, t0: p.t0 });
       this._samples = [{ x: p.x, y: p.y, t: p.t0 }];
     }
@@ -103,7 +105,8 @@ export class InputManager {
       const [a, b] = [...this.pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
       this._zoomAcc += (d - this.pinchDist) * 0.0042;
-      this.touchLook.dx += (cx - this.pinchCX) * 0.5; this.touchLook.dy += (cy - this.pinchCY) * 0.5;
+      const pk = this.gestureOwner ? 1.1 : 0.5;
+      this.touchLook.dx += (cx - this.pinchCX) * pk; this.touchLook.dy += (cy - this.pinchCY) * pk;
       this.pinchDist = d; this.pinchCX = cx; this.pinchCY = cy;
       return;
     }
@@ -115,9 +118,9 @@ export class InputManager {
       const now = performance.now(); this._samples.push({ x: p.x, y: p.y, t: now });
       while (this._samples.length > 2 && now - this._samples[0].t > 140) this._samples.shift();
     }
-    if (p.moved && this._oneFingerOrbits) {
+    if (p.moved && (p.orbit || this._oneFingerOrbits)) {
       if (p.type === 'mouse') { this.mouseDX += e.movementX || dx; this.mouseDY += e.movementY || dy; }
-      else { this.touchLook.dx += dx; this.touchLook.dy += dy; }
+      else { const k = p.orbit ? 1.4 : 1; this.touchLook.dx += dx * k; this.touchLook.dy += dy * k; }
     }
   }
 

@@ -34,14 +34,17 @@ export class Kelereng extends MiniGame {
     this.group = new THREE.Group();
     g.scene.add(this.group);
     // chalk circle + shooting ring
-    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.85, depthWrite: false });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(R_CIRCLE - 0.02, R_CIRCLE + 0.02, 64), chalk);
-    ring.rotation.x = -Math.PI / 2; ring.position.set(this.c.x, 0.012, this.c.z); ring.userData.noOutline = true; this.group.add(ring);
+    const PO = { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -24 };
+    const chalk = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.9, depthWrite: false, ...PO });
+    const fill = new THREE.Mesh(new THREE.CircleGeometry(R_CIRCLE, 48), new THREE.MeshBasicMaterial({ color: '#fff6dc', transparent: true, opacity: 0.2, depthWrite: false, ...PO }));
+    fill.rotation.x = -Math.PI / 2; fill.position.set(this.c.x, 0.016, this.c.z); fill.renderOrder = 2; fill.userData.noOutline = true; this.group.add(fill);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(R_CIRCLE - 0.035, R_CIRCLE + 0.035, 64), chalk);
+    ring.rotation.x = -Math.PI / 2; ring.position.set(this.c.x, 0.018, this.c.z); ring.renderOrder = 3; ring.userData.noOutline = true; this.group.add(ring);
     for (let i = 0; i < 40; i++) {
       if (i % 2) continue;
       const a0 = (i / 40) * Math.PI * 2;
-      const dash = new THREE.Mesh(new THREE.RingGeometry(R_LINE - 0.015, R_LINE + 0.015, 6, 1, a0, (Math.PI * 2) / 40), chalk);
-      dash.rotation.x = -Math.PI / 2; dash.position.set(this.c.x, 0.012, this.c.z); dash.userData.noOutline = true; this.group.add(dash);
+      const dash = new THREE.Mesh(new THREE.RingGeometry(R_LINE - 0.025, R_LINE + 0.025, 6, 1, a0, (Math.PI * 2) / 40), chalk);
+      dash.rotation.x = -Math.PI / 2; dash.position.set(this.c.x, 0.018, this.c.z); dash.renderOrder = 3; dash.userData.noOutline = true; this.group.add(dash);
     }
     // players
     const opp = (Array.isArray(this.opts.opponents) ? this.opts.opponents : [this.opts.opponents || 'bayu']).slice(0, Number(this.opts.count) || 1);
@@ -50,7 +53,17 @@ export class Kelereng extends MiniGame {
     // spread NPCs around the outside
     this.players.forEach((p, i) => {
       p.homeA = Math.PI / 2 + (i / this.players.length) * Math.PI * 2;
-      if (p.npc) { const a = p.homeA; p.npc.setPosition(this.c.x + Math.cos(a) * 2.4, this.c.z + Math.sin(a) * 2.4); this.faceTo(p.npc.object, this.c.x, this.c.z); p.npc.drive = { pose: 'stand' }; }
+      if (p.npc) {
+        // stand around the circle, but never in the gasing pond / on a prop
+        const bs = g.env.layout?.basin, br = (bs?.radius || 1.35) + 0.9;
+        let a = p.homeA, x = 0, z = 0;
+        for (let k = 0; k < 24; k++) {
+          x = this.c.x + Math.cos(a) * 2.4; z = this.c.z + Math.sin(a) * 2.4;
+          if (!bs || Math.hypot(x - bs.pos[0], z - bs.pos[1]) > br) break;
+          a += 0.4;
+        }
+        p.npc.setPosition(x, z); this.faceTo(p.npc.object, this.c.x, this.c.z); p.npc.drive = { pose: 'stand' };
+      }
     });
     this.clearArea(this.c.x, this.c.z, 3.0);
     // target marbles in a tight cross/cluster in the middle

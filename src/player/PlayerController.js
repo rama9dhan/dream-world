@@ -70,6 +70,7 @@ export class PlayerController {
     if (!obj || this.bike) return;
     this.bike = obj;
     this.seated = null;
+    this.model.setExpression?.('happy');
     (obj.userData.colliderRefs || []).forEach((c) => (c.enabled = false));
     this.position.x = obj.position.x; this.position.z = obj.position.z;
     this.yaw = obj.rotation.y + Math.PI / 2; this.object.rotation.y = this.yaw;
@@ -79,6 +80,7 @@ export class PlayerController {
   dismount() {
     const b = this.bike; if (!b) return;
     this.bike = null;
+    this.model.setExpression?.(null);
     // leave the bike where it stands, step off to its side
     const side = this.yaw + Math.PI / 2;
     const res = this.collision.resolve(this.position.x + Math.sin(side) * 0.7, this.position.z + Math.cos(side) * 0.7, RADIUS);

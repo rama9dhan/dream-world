@@ -8,8 +8,9 @@ const KEY = 'dreamworld.avatar.v1';
 export const AVATAR_OPTIONS = {
   gender: ['m', 'f'],
   skin: ['#f3d2b8', '#e8b48f', '#d4a07c', '#b9835d', '#8a5a3c', '#5f3d2a'],
-  hairStyle: { m: ['shaggy', 'quiff', 'spiky', 'neat', 'bald'], f: ['ponytail', 'long', 'bob', 'bun', 'pigtails'] },
-  hair: ['#17171b', '#3a261c', '#6a3d24', '#a8794a', '#d9b45a', '#8b8a86', '#c0443f', '#4a6fb5'],
+  hairStyle: { m: ['shaggy', 'belahtengah', 'curly', 'undercut', 'quiff', 'spiky', 'neat', 'bald'], f: ['ponytail', 'braid', 'twinbun', 'hijab', 'long', 'bob', 'bun', 'pigtails'] },
+  face: ['neutral', 'happy', 'smug', 'determined', 'sleepy', 'worried'],
+  hair: ['#17171b', '#3a261c', '#6a3d24', '#a8794a', '#d9b45a', '#8b8a86', '#c0443f', '#4a6fb5', '#2f8f6a', '#e98aa8', '#f6f3ea'],
   top: ['#d23a34', '#2f6fb5', '#2f8f6a', '#f2c33d', '#f6f3ea', '#8a4fb0', '#e98aa8', '#2c2f36'],
   topType: ['tee', 'shirt'],
   bottomType: { m: ['pants', 'shorts'], f: ['pants', 'skirt', 'shorts'] },
@@ -20,7 +21,7 @@ export const AVATAR_OPTIONS = {
 };
 
 export const DEFAULT_AVATAR = {
-  hero: true, gender: 'm', skin: '#e8b48f', hairStyle: 'shaggy', hair: '#17171b', top: '#d23a34', topType: 'tee',
+  hero: true, gender: 'm', skin: '#e8b48f', hairStyle: 'shaggy', face: 'neutral', hair: '#17171b', top: '#d23a34', topType: 'tee',
   bottomType: 'pants', bottom: '#1d1d22', shoes: '#c8302f', outer: 'none', outerColor: '#2f4c75',
   highTop: true, watch: true, glasses: false, cap: false, backpack: false,
 };
@@ -40,8 +41,9 @@ export function buildLook(a) {
     bottom: { type: a.bottomType || 'pants', color: a.bottom },
     socks: a.bottomType === 'skirt' ? '#f6f3ea' : null,
     shoes: a.shoes, sole: '#f4f1e8', blush: f,
-    acc: { laces: '#f4f1e8' },
+    acc: { laces: '#f4f1e8' }, face: a.face || 'neutral',
   };
+  if (a.hairStyle === 'hijab') look.acc.hijab = a.hair;
   if (a.highTop) look.acc.highTop = true;
   if (a.watch) look.acc.watch = f ? '#e98aa8' : '#d23a34';
   if (a.glasses) { look.acc.glasses = true; look.acc.glassesColor = '#2b2b2b'; }

@@ -167,9 +167,9 @@
   },
   "avatar": {
     "model": "Model",
-    "m_hero": "Rama (3D)",
+    "m_hero": "3D Character",
     "m_custom": "Custom",
-    "heroNote": "Using Rama's 3D character. Pick Custom to change gender, outfit and more.",
+    "heroNote": "Using the 3D character. Pick Custom to change gender, outfit, hairstyle and more.",
     "title": "Customize Character",
     "gender": "Gender",
     "g_m": "Male",
@@ -206,6 +206,19 @@
     "h_long": "Long",
     "h_bob": "Bob",
     "h_bun": "Bun",
-    "h_pigtails": "Pigtails"
+    "h_pigtails": "Pigtails",
+    "face": "Expression",
+    "h_belahtengah": "Center part",
+    "h_curly": "Curly",
+    "h_undercut": "Undercut",
+    "h_braid": "Single braid",
+    "h_twinbun": "Twin buns",
+    "h_hijab": "Hijab",
+    "f_neutral": "Calm",
+    "f_happy": "Cheerful",
+    "f_smug": "Smug",
+    "f_determined": "Determined",
+    "f_sleepy": "Sleepy",
+    "f_worried": "Worried"
   }
 }

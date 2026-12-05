@@ -167,9 +167,9 @@
   },
   "avatar": {
     "model": "Model",
-    "m_hero": "Rama (3D)",
+    "m_hero": "Karakter 3D",
     "m_custom": "Buat sendiri",
-    "heroNote": "Karakter 3D Rama dipakai. Pilih Buat sendiri buat ubah gender, baju, dll.",
+    "heroNote": "Pakai karakter 3D bawaan. Pilih Buat sendiri buat ubah gender, baju, gaya rambut, dll.",
     "title": "Ubah Karakter",
     "gender": "Gender",
     "g_m": "Cowok",
@@ -206,6 +206,19 @@
     "h_long": "Panjang",
     "h_bob": "Bob",
     "h_bun": "Cepol",
-    "h_pigtails": "Kepang dua"
+    "h_pigtails": "Kepang dua",
+    "face": "Ekspresi",
+    "h_belahtengah": "Belah tengah",
+    "h_curly": "Keriting",
+    "h_undercut": "Undercut",
+    "h_braid": "Kepang satu",
+    "h_twinbun": "Cepol dua",
+    "h_hijab": "Hijab",
+    "f_neutral": "Kalem",
+    "f_happy": "Ceria",
+    "f_smug": "Jahil",
+    "f_determined": "Tegas",
+    "f_sleepy": "Ngantuk",
+    "f_worried": "Cemas"
   }
 }

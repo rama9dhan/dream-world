@@ -74,9 +74,3 @@ the finale choice records an ending. Nothing has been playtested on a real phone
 - New hero (slim, black tousled hair, red tee, black jeans, red/white high-tops, red watch) + Avatar screen (main/pause menu): gender, skin, hair, top, outer, bottom, shoes, accessories; saved in localStorage.
 - Audio: generative per-episode BGM (`AudioManager.setMusic`) + Music slider.
 - Fixes: ground z-fighting (layered offsets), soles 7 cm under ground (all characters), veranda/bridge heights, robust resize (visualViewport/orientation/dvh).
-
-## Hero GLB (rigged character from Rama's reference)
-- `public/models/hero.glb` (2.9 MB, WebP textures): Rama's uploaded `boy.glb` (116 MB, unrigged) cleaned, rigged (Hips/Spine/Chest/Neck/Head, arms, legs, feet) and exported with Idle/Walk/Run clips.
-- `src/player/HeroModel.js` loads it, swaps in toon materials, and retargets CharacterModel's procedural pose pivots onto the skeleton, so every pose (sit, ride, throw, arch, flick, …) works unchanged.
-- Avatar screen: "Model" chips — Rama (3D, default) / Buat sendiri (the old procedural custom avatar).
-- Fix: `CharacterModel.update` used `L.height` (undefined) in the sit pose, producing NaN body height.

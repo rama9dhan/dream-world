@@ -641,6 +641,7 @@ export class UI {
             <div class="av-row"><b>${esc(t('avatar.skin'))}</b>${sw('skin', O.skin)}</div>
             <div class="av-row"><b>${esc(t('avatar.hairStyle'))}</b>${ch('hairStyle', hs, (v) => t(`avatar.h_${v}`))}</div>
             <div class="av-row"><b>${esc(t('avatar.hair'))}</b>${sw('hair', O.hair)}</div>
+            <div class="av-row"><b>${esc(t('avatar.face'))}</b>${ch('face', O.face, (v) => t(`avatar.f_${v}`))}</div>
             <div class="av-row"><b>${esc(t('avatar.topType'))}</b>${ch('topType', O.topType, (v) => t(`avatar.t_${v}`))}${sw('top', O.top)}</div>
             <div class="av-row"><b>${esc(t('avatar.outer'))}</b>${ch('outer', O.outer, (v) => t(`avatar.o_${v}`))}${a.outer !== 'none' ? sw('outerColor', O.outerColor) : ''}</div>
             <div class="av-row"><b>${esc(t('avatar.bottom'))}</b>${ch('bottomType', bt, (v) => t(`avatar.b_${v}`))}${sw('bottom', O.bottom)}</div>

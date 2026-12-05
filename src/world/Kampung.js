@@ -408,7 +408,8 @@ export class KampungBuilder {
   bicycle() {
     const g = new THREE.Group();
     const frame = toon('#3a6fb5'), tyre = toon('#222');
-    for (const x of [-0.5, 0.5]) { const w = mk(new THREE.TorusGeometry(0.3, 0.035, 6, 16), tyre); w.position.set(x, 0.32, 0); g.add(w); }
+    g.userData.wheels = [];
+    for (const x of [-0.5, 0.5]) { const w = mk(new THREE.TorusGeometry(0.3, 0.035, 6, 16), tyre); w.position.set(x, 0.32, 0); g.add(w); g.userData.wheels.push(w); const sp = box(0.5, 0.012, 0.012, toon('#999'), 0, 0, 0); w.add(sp); }
     const bar = (x1, y1, x2, y2) => { const len = Math.hypot(x2 - x1, y2 - y1); const m = box(len, 0.035, 0.035, frame, (x1 + x2) / 2, (y1 + y2) / 2, 0); m.rotation.z = Math.atan2(y2 - y1, x2 - x1); g.add(m); };
     bar(-0.5, 0.32, -0.05, 0.75); bar(-0.05, 0.75, 0.45, 0.75); bar(-0.05, 0.75, 0.05, 0.32); bar(0.05, 0.32, 0.45, 0.75); bar(0.45, 0.75, 0.5, 0.32); bar(-0.5, 0.32, 0.05, 0.32);
     g.add(box(0.2, 0.05, 0.1, toon('#2c2a28'), -0.08, 0.82, 0));
@@ -590,7 +591,7 @@ export class Kampung {
       for (let i = 0; i < 600; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.12})`; g.fillRect(r() * 128, r() * 128, 2, 2); }
     }, [4, 4]), unique: true }));
     earth.material.polygonOffset = true; earth.material.polygonOffsetFactor = -2; earth.material.polygonOffsetUnits = -8;
-    earth.rotation.x = -Math.PI / 2; earth.position.set((pz.x[0] + pz.x[1]) / 2, 0.02, (pz.z[0] + pz.z[1]) / 2); earth.receiveShadow = true;
+    earth.rotation.x = -Math.PI / 2; earth.position.set((pz.x[0] + pz.x[1]) / 2, 0.006, (pz.z[0] + pz.z[1]) / 2); earth.receiveShadow = true;
     this.group.add(earth);
 
     // painted late-afternoon sky (Messenger-style gouache blotches)
@@ -751,6 +752,7 @@ export class Kampung {
     }[p.type];
     if (!build) { console.warn('Unknown kampung prop', p.type); return; }
     const obj = build();
+    if (p.type === 'bicycle') obj.userData.keep = true; // rideable: must stay a live object, not merged into the static batch
     const [x, a, b] = p.pos;
     const y = p.pos.length === 3 ? a : 0, z = p.pos.length === 3 ? b : a;
     this._place(obj, x, z, p.rot || 0, { tag: p.entity || p.type, y });

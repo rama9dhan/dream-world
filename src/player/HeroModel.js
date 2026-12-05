@@ -4,7 +4,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { toonRamp } from '../core/materials.js';
 import { CharacterModel } from './CharacterModel.js';
 
-// The hero: a rigged GLB (public/models/hero.glb, made from Rama's character
+// The hero: a rigged GLB (public/models/hero.glb, made from the supplied character
 // reference) wearing the game's toon material. It reuses CharacterModel's whole
 // pose library (walk, run, sit, ride, throw, arch, flick…): update() runs the
 // same procedural pivot logic on invisible proxy pivots, then each pivot's

@@ -506,6 +506,7 @@ export class Game {
       if (token !== this.runToken) return 'quit';
       if (result === 'quit') { this.player.external = false; return 'quit'; }
       this.progress.recordMinigame(id, result);
+      this.player.model?.setExpression?.(result === 'win' ? 'cheer' : 'sad', 3.5);
       if (result === 'win') { const a = ACHIEVEMENTS.find((x) => x.minigame === id); if (a) this.achieve(a.id); }
       const again = await this.ui.minigameResult(def, result, summary);
       this.player.external = false;
